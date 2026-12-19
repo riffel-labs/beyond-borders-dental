@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { STEPS } from '../data/content';
+---
+
+<BaseLayout
+  title="How it works"
+  description="From your first phone call to your trip home: how Beyond Borders Dental helps you get dental care in Mexico, step by step, at no cost to you."
+>
+  <PageHero
+    eyebrow="How it works"
+    title="We guide you from the first call to the trip home"
+    intro="You never have to figure this out alone. Here is what working with us looks like."
+  />
+
+  <section class="mx-auto max-w-4xl px-5 py-14">
+    <ol class="space-y-8">
+      {
+        STEPS.map((step, i) => (
+          <li class="flex gap-5">
+            <span class="shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-brand-contrast font-bold text-xl">
+              {i + 1}
+            </span>
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold text-ink">{step.title}</h2>
+              <p class="mt-2 text-xl text-muted leading-relaxed">{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="bg-white border-y border-ink/10">
+    <div class="mx-auto max-w-4xl px-5 py-14">
+      <h2 class="text-3xl font-bold text-brand">What to have ready when you call</h2>
+      <ul class="mt-6 space-y-3 text-xl list-disc pl-6">
+        <li>Any treatment plan or estimate from your dentist at home</li>
+        <li>Recent x-rays, if you have them (a phone photo is fine to start)</li>
+        <li>Roughly when you would like to travel</li>
+        <li>Which part of the country you are coming from</li>
+      </ul>
+      <p class="mt-6 text-lg text-muted">
+        Do not have any of this yet? That is fine. Call us anyway and we will help you work out
+        the next step.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    <Disclosure />
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { CONTACT, DISCLOSURE } from '../data/content';
+---
+
+<BaseLayout
+  title="About us"
+  description="Beyond Borders Dental is a free referral service that has helped US and Canadian patients reach trusted dental clinics in Mexico since 2016."
+>
+  <PageHero
+    eyebrow="About us"
+    title="A small team that treats you like family"
+    intro="Since 2016 we have helped people from the United States and Canada get the dental care they need at clinics in Mexico we know and trust."
+  />
+
+  <section class="mx-auto max-w-4xl px-5 py-14 space-y-12">
+    <div>
+      <h2 class="text-3xl font-bold text-brand">Why we do this</h2>
+      <p class="mt-4 text-xl leading-relaxed">
+        Dental care in the United States and Canada can cost more than many families, retirees and
+        people on fixed incomes can manage. Mexico has skilled dentists and lower costs, but finding
+        the right clinic in another country, and feeling safe doing it, is hard on your own. We
+        close that gap.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-brand">What we do</h2>
+      <ul class="mt-4 space-y-3 text-xl list-disc pl-6">
+        <li>Listen to what you need and answer your questions</li>
+        <li>Refer you to a partner clinic we know personally</li>
+        <li>Help arrange your appointments and plan your trip</li>
+        <li>Stay in touch before, during and after your treatment</li>
+      </ul>
+      <p class="mt-4 text-lg text-muted">
+        We are a referral service, not a dental clinic. Your dentist decides your treatment.
+      </p>
+    </div>
+
+    <div class="rounded-card bg-white border border-ink/10 p-7">
+      <h2 class="text-3xl font-bold text-brand">How we're paid</h2>
+      <p class="mt-4 text-xl leading-relaxed">{DISCLOSURE}</p>
+      <p class="mt-3 text-lg text-muted leading-relaxed">
+        We believe you should know exactly how we earn our living. Our partner clinics pay us for
+        referrals. That is why we only work with clinics we would send our own family to: our
+        reputation depends on your experience.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-brand">Meet {CONTACT.caseWorker}</h2>
+      <p class="mt-4 text-xl leading-relaxed">
+        {CONTACT.caseWorker} is our case worker and the person you will talk to when you call.
+        {CONTACT.caseWorker} gets to know your situation and is your point of contact from start
+        to finish.
+      </p>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>

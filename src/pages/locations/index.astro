@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { CITIES } from '../../data/content';
+---
+
+<BaseLayout
+  title="Dental clinic locations in Mexico"
+  description="Our partner dental clinics are in Los Algodones, Tijuana, Ciudad Juárez and Playa del Carmen. Find the city that is easiest for you to reach."
+>
+  <PageHero
+    eyebrow="Locations"
+    title="Four cities, close to home"
+    intro="We work with partner clinics in four cities. We will help you pick the one that suits your treatment and is easiest for you to reach."
+  />
+
+  <section class="mx-auto max-w-6xl px-5 py-14">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {
+        CITIES.map((c) => (
+          <li class="rounded-card bg-white border border-ink/10 p-7 flex flex-col">
+            <h2 class="text-3xl font-bold text-brand">{c.name}</h2>
+            <p class="mt-1 text-lg text-muted">{c.region}</p>
+            <p class="mt-4 text-lg leading-relaxed flex-1">{c.gettingThere}</p>
+            <a
+              href={`/locations/${c.slug}/`}
+              class="mt-5 self-start rounded-card bg-brand text-brand-contrast font-semibold px-5 py-3 hover:opacity-90"
+            >
+              More about {c.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 pb-12">
+    <Disclosure />
+  </section>
+
+  <ContactCTA heading="Not sure which city is best for you?" />
+</BaseLayout>

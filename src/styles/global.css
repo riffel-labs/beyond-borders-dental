@@ -3,6 +3,9 @@
 
 @layer base {
   html {
+    /* Larger base text: easier reading for our audience. */
+    font-size: 112.5%;
+    line-height: 1.6;
     font-family: var(--font-body);
     color: var(--color-ink);
     background: var(--color-surface);

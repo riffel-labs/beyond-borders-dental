@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { CITIES, TREATMENTS, type City } from '../../data/content';
+
+export const getStaticPaths = (() =>
+  CITIES.map((city) => ({ params: { city: city.slug }, props: { city } }))) satisfies GetStaticPaths;
+
+interface Props {
+  city: City;
+}
+
+const { city } = Astro.props;
+const others = CITIES.filter((c) => c.slug !== city.slug);
+---
+
+<BaseLayout
+  title={`Dentists in ${city.name}, Mexico`}
+  description={`Trusted dental clinics in ${city.name}, ${city.region}. Free referrals and trip planning help for US and Canadian patients.`}
+>
+  <PageHero
+    eyebrow="Locations"
+    title={`Dental care in ${city.name}`}
+    intro={city.region}
+  />
+
+  <section class="mx-auto max-w-4xl px-5 py-14 space-y-10">
+    <div>
+      <h2 class="text-3xl font-bold text-brand">Getting there</h2>
+      <p class="mt-3 text-xl leading-relaxed">{city.gettingThere}</p>
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-brand">A good fit for</h2>
+      <p class="mt-3 text-xl leading-relaxed">{city.goodFor}</p>
+    </div>
+
+    <div>
+      <h2 class="text-3xl font-bold text-brand">Treatments</h2>
+      <p class="mt-3 text-xl leading-relaxed">
+        Ask us which of these our partner clinic in {city.name} offers for your situation:
+      </p>
+      <ul class="mt-4 grid gap-2 sm:grid-cols-2 text-lg list-disc pl-6">
+        {TREATMENTS.map((t) => <li><a href={`/treatments/#${t.slug}`} class="underline underline-offset-4 hover:text-brand">{t.name}</a></li>)}
+      </ul>
+    </div>
+
+    <Disclosure />
+
+    <div>
+      <h2 class="text-2xl font-bold text-ink">Other locations</h2>
+      <ul class="mt-3 flex flex-wrap gap-3">
+        {
+          others.map((c) => (
+            <li>
+              <a href={`/locations/${c.slug}/`} class="inline-block rounded-card bg-white border border-ink/15 px-4 py-2 font-semibold text-brand hover:ring-2 hover:ring-brand">
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ContactCTA heading={`Thinking about ${city.name}?`} />
+</BaseLayout>

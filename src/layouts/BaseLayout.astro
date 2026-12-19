@@ -1,11 +1,13 @@
 ---
 import '../styles/global.css';
 import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import { SITE_ENV } from '../lib/site';
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
   image?: string;
 }
 
@@ -35,11 +37,10 @@ const envLabel =
         </div>
       )
     }
+    <Header />
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <footer class="text-center text-sm text-muted py-6">
-      &copy; {new Date().getFullYear()} Beyond Borders Dental
-    </footer>
+    <Footer />
   </body>
 </html>

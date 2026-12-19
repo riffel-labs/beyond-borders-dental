@@ -1,0 +1,77 @@
+---
+import { NAV, CONTACT } from '../data/content';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="bg-white border-b border-ink/10">
+  <div class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-4">
+    <a href="/" class="font-heading text-xl sm:text-2xl font-bold text-brand leading-tight">
+      Beyond Borders<span class="text-accent"> Dental</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-6 text-base">
+        {
+          NAV.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class="py-2 text-ink hover:text-brand aria-[current=page]:text-brand aria-[current=page]:font-semibold"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={CONTACT.phoneHref}
+        class="hidden sm:inline-flex items-center rounded-card bg-accent text-white font-semibold px-4 py-2.5 hover:opacity-90"
+      >
+        Call {CONTACT.phoneDisplay}
+      </a>
+
+      <!-- Mobile menu: works without JavaScript -->
+      <details class="lg:hidden relative group">
+        <summary
+          class="list-none cursor-pointer rounded-card border border-ink/20 px-4 py-2.5 font-semibold text-brand [&::-webkit-details-marker]:hidden"
+        >
+          <span class="group-open:hidden">Menu</span>
+          <span class="hidden group-open:inline">Close</span>
+        </summary>
+        <nav
+          aria-label="Main"
+          class="absolute right-0 mt-2 w-64 rounded-card bg-white shadow-lg border border-ink/10 z-40"
+        >
+          <ul class="py-2 text-lg">
+            <li><a href="/" class="block px-5 py-3 hover:bg-surface">Home</a></li>
+            {
+              NAV.map((item) => (
+                <li>
+                  <a href={item.href} class="block px-5 py-3 hover:bg-surface">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li><a href="/contact/" class="block px-5 py-3 hover:bg-surface">Contact us</a></li>
+            <li class="px-5 pt-2 pb-3">
+              <a
+                href={CONTACT.phoneHref}
+                class="block text-center rounded-card bg-accent text-white font-semibold px-4 py-3"
+              >
+                Call {CONTACT.phoneDisplay}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

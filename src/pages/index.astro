@@ -1,15 +1,147 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
 ---
 
 <BaseLayout
   title="Beyond Borders Dental"
-  description="Beyond Borders Dental connects patients with trusted dental clinics in Mexico, at no cost to you."
+  description="Free help finding trusted dental clinics in Mexico. We connect US and Canadian patients with vetted dentists and guide you every step of the way."
 >
-  <section class="bg-brand text-brand-contrast px-6 py-20 sm:py-28 text-center">
-    <h1 class="text-4xl sm:text-5xl font-bold">Hi, Terri!</h1>
-    <p class="mt-4 text-lg max-w-xl mx-auto opacity-90">
-      Beyond Borders Dental: a new site, coming soon.
+  <!-- Hero -->
+  <section class="bg-brand text-brand-contrast">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:py-24 grid gap-10 lg:grid-cols-5 items-center">
+      <div class="lg:col-span-3">
+        <p class="font-semibold uppercase tracking-wide text-sm opacity-80">
+          Helping patients since 2016
+        </p>
+        <h1 class="mt-3 text-4xl sm:text-6xl font-bold leading-tight">
+          Dental care you can afford, with someone you trust by your side.
+        </h1>
+        <p class="mt-6 text-xl leading-relaxed opacity-90 max-w-2xl">
+          If dental costs at home are out of reach, we connect you with trusted, vetted dental
+          clinics in Mexico and help you every step of the way. Our help is free to you.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a
+            href={CONTACT.phoneHref}
+            class="text-center rounded-card bg-accent text-white font-semibold text-lg px-7 py-4 hover:opacity-90"
+          >
+            Call {CONTACT.phoneDisplay}
+          </a>
+          <a
+            href="/how-it-works/"
+            class="text-center rounded-card border-2 border-white/70 font-semibold text-lg px-7 py-4 hover:bg-white/10"
+          >
+            See how it works
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-2 rounded-card bg-white text-ink p-7 shadow-xl">
+        <p class="font-heading text-2xl font-bold text-brand">What you can count on</p>
+        <ul class="mt-5 space-y-4 text-lg">
+          <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>No fee to you, ever</li>
+          <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>Clinics we know personally</li>
+          <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>A real person who answers your call</li>
+          <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>Help with planning your trip</li>
+          <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>Support after you get home</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we help -->
+  <section class="mx-auto max-w-4xl px-5 py-16 sm:py-20">
+    <h2 class="text-3xl sm:text-4xl font-bold text-brand">Is this for you?</h2>
+    <p class="mt-5 text-xl leading-relaxed">
+      Many of the people we help are retired or living on a fixed income. They have been told they
+      need implants, dentures or crowns, and the estimate at home was simply more than they could
+      manage. Going to another country for dental work can feel like a big step. That is why we
+      are here.
+    </p>
+    <p class="mt-4 text-xl leading-relaxed">
+      We do the homework for you. We know the clinics, we know the cities, and we stay in touch
+      with you from your first question until well after you are back home.
     </p>
   </section>
+
+  <!-- How it works -->
+  <section class="bg-white border-y border-ink/10">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <h2 class="text-3xl sm:text-4xl font-bold text-brand text-center">How it works</h2>
+      <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          STEPS.map((step, i) => (
+            <li class="rounded-card bg-surface p-6">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-brand-contrast font-bold text-xl">
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-2xl font-bold text-ink">{step.title}</h3>
+              <p class="mt-2 text-lg text-muted leading-relaxed">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-10 text-center">
+        <a href="/how-it-works/" class="text-lg font-semibold text-brand underline underline-offset-4">
+          More about how it works
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Treatments -->
+  <section class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+    <h2 class="text-3xl sm:text-4xl font-bold text-brand">Treatments our partner clinics offer</h2>
+    <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        TREATMENTS.map((t) => (
+          <li class="rounded-card bg-white border border-ink/10 p-6">
+            <h3 class="text-2xl font-bold text-ink">{t.name}</h3>
+            <p class="mt-2 text-lg text-muted leading-relaxed">{t.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8">
+      <a href="/treatments/" class="text-lg font-semibold text-brand underline underline-offset-4">
+        Learn about each treatment
+      </a>
+    </p>
+  </section>
+
+  <!-- Locations -->
+  <section class="bg-white border-y border-ink/10">
+    <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <h2 class="text-3xl sm:text-4xl font-bold text-brand">Four cities, close to home</h2>
+      <p class="mt-4 text-xl text-muted max-w-3xl">
+        Choose the place that is easiest for you to reach, by car, on foot across the border, or
+        with a short flight.
+      </p>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          CITIES.map((c) => (
+            <li>
+              <a
+                href={`/locations/${c.slug}/`}
+                class="block h-full rounded-card bg-surface p-6 hover:ring-2 hover:ring-brand"
+              >
+                <h3 class="text-2xl font-bold text-ink">{c.name}</h3>
+                <p class="mt-1 text-lg text-muted">{c.region}</p>
+                <span class="mt-3 inline-block font-semibold text-brand">Read about {c.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-5 py-12">
+    <Disclosure />
+  </section>
+
+  <ContactCTA />
 </BaseLayout>
