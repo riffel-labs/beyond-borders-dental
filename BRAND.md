@@ -1,0 +1,22 @@
+# Beyond Borders Dental: brand guide
+
+> Placeholder. Fill in each section; `src/styles/tokens.css` must match it.
+
+## Logo
+_TBD: files, minimum size, clear space, what not to do._
+
+## Colors
+_TBD: primary, accent, text, background (with hex values)._
+
+## Type
+_TBD: heading font, body font, sizes._
+
+## Spacing
+_TBD: spacing scale, max content width, corner radius._
+
+## Voice
+_TBD: how we sound. Warm, reassuring, plain English. Who we're talking to._
+
+## Photography
+_TBD: style, subjects, what to avoid. Only photos we have rights to; patient
+photos only with written consent._

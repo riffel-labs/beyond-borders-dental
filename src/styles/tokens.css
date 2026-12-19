@@ -1,0 +1,19 @@
+/*
+  Design tokens: the ONLY place brand colors, fonts and spacing are defined.
+  PLACEHOLDER values: replace them with the real brand (see BRAND.md).
+  Tailwind v4 turns each --color-* / --font-* into utilities such as
+  bg-brand, text-ink, font-heading.
+*/
+@theme {
+  --color-brand: #0f4c5c;
+  --color-brand-contrast: #ffffff;
+  --color-accent: #e36414;
+  --color-ink: #1f2933;
+  --color-muted: #52606d;
+  --color-surface: #f7f5f2;
+
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-card: 0.75rem;
+}

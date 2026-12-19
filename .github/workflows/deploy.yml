@@ -1,0 +1,83 @@
+name: Build and deploy
+
+# Every push to any branch builds the site and deploys it to Cloudflare Pages:
+#   main          -> production  https://beyond-borders-dental.pages.dev
+#   qa            -> QA          https://qa.beyond-borders-dental.pages.dev
+#   anything else -> its own preview URL (shown in the run summary)
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_NAME: beyond-borders-dental
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Pick environment from branch
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) echo "SITE_ENV=prod" >> "$GITHUB_ENV" ;;
+            qa)   echo "SITE_ENV=qa" >> "$GITHUB_ENV" ;;
+            *)    echo "SITE_ENV=preview" >> "$GITHUB_ENV" ;;
+          esac
+
+      - run: npm ci
+      - run: npx astro check
+      - run: npx astro build
+        env:
+          # Flip to 'true' (repo variable) only when the site is launched for real.
+          SITE_LAUNCHED: ${{ vars.SITE_LAUNCHED || 'false' }}
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Cloudflare secrets are not set; cannot deploy."
+            exit 1
+          fi
+          npx wrangler pages deploy dist \
+            --project-name="$PROJECT_NAME" \
+            --branch="$GITHUB_REF_NAME" \
+            --commit-hash="$GITHUB_SHA" \
+            --commit-dirty=true | tee deploy.log
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' deploy.log | tail -n1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        run: |
+          case "${GITHUB_REF_NAME}" in
+            main) alias="https://${PROJECT_NAME}.pages.dev" ;;
+            *)    alias="https://$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28).${PROJECT_NAME}.pages.dev" ;;
+          esac
+          {
+            echo "## Deployed \`${GITHUB_REF_NAME}\` (${SITE_ENV})"
+            echo ""
+            echo "- Branch address: $alias"
+            echo "- This exact deploy: ${{ steps.deploy.outputs.url }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # TODO: quality gates to add later, run before deploy:
+  #   - Lighthouse CI on mobile, fail below 95 in any category
+  #   - Link checker (e.g. lychee) over dist/
+  #   - Image size budget (fail on any image over ~300 KB)
+  #   - Basic accessibility check (e.g. pa11y-ci / axe)
