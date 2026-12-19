@@ -32,11 +32,21 @@ A push to a branch deploys it automatically in about two minutes.
 5. If a build fails, fix it before telling her it's ready. Never leave `main`
    broken.
 
+## Standards (read before every change)
+
+The `standards/` folder holds the locked design rules: color themes
+(`standards/themes.md`) and typography (`standards/typography.md`).
+**Before any change to the site, read every file in `standards/`. Before you
+say a change is ready, run the review checklist in `standards/README.md`**
+(including `npm run check:contrast`) and tell her what you checked. If a
+request would break a standard, say so and ask before doing it. Change the
+standards only when Jason or Terri asks.
+
 ## Site rules
 
 - Every page uses `BaseLayout` and gives it a unique `title` and `description`.
-- Colors, fonts and spacing come only from `src/styles/tokens.css` and
-  `BRAND.md`. Never invent new ones; ask her.
+- Colors, fonts and spacing come only from `src/styles/tokens.css`, as set
+  out in `standards/`. Never invent new ones; ask her.
 - Mobile first. No client-side JavaScript unless it's truly needed.
 - Images go through `astro:assets` (`<Image />`) so they're resized
   automatically.

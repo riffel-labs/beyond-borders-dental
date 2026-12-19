@@ -8,10 +8,10 @@ interface Props {
 const { eyebrow, title, intro } = Astro.props;
 ---
 
-<section class="bg-white border-b border-ink/10">
+<section class="bg-card border-b border-ink/10">
   <div class="mx-auto max-w-4xl px-5 py-12 sm:py-16">
     {eyebrow && <p class="text-accent font-semibold uppercase tracking-wide text-sm">{eyebrow}</p>}
-    <h1 class="mt-2 text-4xl sm:text-5xl font-bold text-brand leading-tight">{title}</h1>
+    <h1 class="mt-2 text-4xl sm:text-5xl font-bold text-heading leading-tight">{title}</h1>
     {intro && <p class="mt-5 text-xl text-muted leading-relaxed">{intro}</p>}
   </div>
 </section>

@@ -6,10 +6,10 @@
 _TBD: files, minimum size, clear space, what not to do._
 
 ## Colors
-_TBD: primary, accent, text, background (with hex values)._
+See [standards/themes.md](standards/themes.md).
 
 ## Type
-_TBD: heading font, body font, sizes._
+See [standards/typography.md](standards/typography.md).
 
 ## Spacing
 _TBD: spacing scale, max content width, corner radius._

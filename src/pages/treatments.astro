@@ -19,8 +19,8 @@ import { TREATMENTS } from '../data/content';
   <section class="mx-auto max-w-4xl px-5 py-14 space-y-6">
     {
       TREATMENTS.map((t) => (
-        <article id={t.slug} class="rounded-card bg-white border border-ink/10 p-7 scroll-mt-6">
-          <h2 class="text-3xl font-bold text-brand">{t.name}</h2>
+        <article id={t.slug} class="rounded-card bg-card border border-ink/10 p-7 scroll-mt-6">
+          <h2 class="text-3xl font-bold text-heading">{t.name}</h2>
           <p class="mt-3 text-xl leading-relaxed">{t.summary}</p>
           <p class="mt-3 text-lg text-muted leading-relaxed">{t.detail}</p>
         </article>

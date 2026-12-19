@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SEO from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ThemePicker from '../components/ThemePicker.astro';
 import { SITE_ENV } from '../lib/site';
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 }
 
 const { title, description, image } = Astro.props;
+const showThemePicker = SITE_ENV === 'qa';
 const envLabel =
   SITE_ENV === 'qa' ? 'QA preview' : SITE_ENV === 'preview' ? 'Draft preview' : null;
 ---
@@ -22,6 +24,18 @@ const envLabel =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SEO title={title} description={description} image={image} />
+    {
+      showThemePicker && (
+        <script is:inline>
+          try {
+            const p = localStorage.getItem('bbd-palette');
+            const m = localStorage.getItem('bbd-mode');
+            if (p) document.documentElement.dataset.palette = p;
+            if (m && m !== 'auto') document.documentElement.dataset.mode = m;
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body class="min-h-screen flex flex-col">
     <a
@@ -32,8 +46,11 @@ const envLabel =
     </a>
     {
       envLabel && (
-        <div class="bg-accent text-white text-center text-sm font-semibold py-1">
-          {envLabel}: not the live site
+        <div class="bg-preview text-preview-ink text-sm">
+          <div class="mx-auto max-w-6xl px-5 py-1.5 flex flex-wrap items-center justify-between gap-x-5 gap-y-1">
+            <p class="font-semibold">{envLabel}: not the live site</p>
+            {showThemePicker && <ThemePicker />}
+          </div>
         </div>
       )
     }

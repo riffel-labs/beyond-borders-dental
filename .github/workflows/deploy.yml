@@ -40,6 +40,7 @@ jobs:
 
       - run: npm ci
       - run: npx astro check
+      - run: npm run check:contrast
       - run: npx astro build
         env:
           # Flip to 'true' (repo variable) only when the site is launched for real.

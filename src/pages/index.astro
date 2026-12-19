@@ -26,21 +26,21 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
         <div class="mt-8 flex flex-col sm:flex-row gap-3">
           <a
             href={CONTACT.phoneHref}
-            class="text-center rounded-card bg-accent text-white font-semibold text-lg px-7 py-4 hover:opacity-90"
+            class="text-center rounded-card bg-action text-action-contrast font-semibold text-lg px-7 py-4 hover:opacity-90"
           >
             Call {CONTACT.phoneDisplay}
           </a>
           <a
             href="/how-it-works/"
-            class="text-center rounded-card border-2 border-white/70 font-semibold text-lg px-7 py-4 hover:bg-white/10"
+            class="text-center rounded-card border-2 border-white/70 font-semibold text-lg px-7 py-4 hover:bg-card/10"
           >
             See how it works
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-2 rounded-card bg-white text-ink p-7 shadow-xl">
-        <p class="font-heading text-2xl font-bold text-brand">What you can count on</p>
+      <div class="lg:col-span-2 rounded-card bg-card text-ink p-7 shadow-xl">
+        <p class="font-heading text-2xl font-bold text-heading">What you can count on</p>
         <ul class="mt-5 space-y-4 text-lg">
           <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>No fee to you, ever</li>
           <li class="flex gap-3"><span aria-hidden="true" class="text-accent font-bold">✓</span>Clinics we know personally</li>
@@ -54,7 +54,7 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
 
   <!-- Who we help -->
   <section class="mx-auto max-w-4xl px-5 py-16 sm:py-20">
-    <h2 class="text-3xl sm:text-4xl font-bold text-brand">Is this for you?</h2>
+    <h2 class="text-3xl sm:text-4xl font-bold text-heading">Is this for you?</h2>
     <p class="mt-5 text-xl leading-relaxed">
       Many of the people we help are retired or living on a fixed income. They have been told they
       need implants, dentures or crowns, and the estimate at home was simply more than they could
@@ -68,9 +68,9 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
   </section>
 
   <!-- How it works -->
-  <section class="bg-white border-y border-ink/10">
+  <section class="bg-card border-y border-ink/10">
     <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-      <h2 class="text-3xl sm:text-4xl font-bold text-brand text-center">How it works</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-heading text-center">How it works</h2>
       <ol class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {
           STEPS.map((step, i) => (
@@ -85,7 +85,7 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
         }
       </ol>
       <p class="mt-10 text-center">
-        <a href="/how-it-works/" class="text-lg font-semibold text-brand underline underline-offset-4">
+        <a href="/how-it-works/" class="text-lg font-semibold text-heading underline underline-offset-4">
           More about how it works
         </a>
       </p>
@@ -94,11 +94,11 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
 
   <!-- Treatments -->
   <section class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-    <h2 class="text-3xl sm:text-4xl font-bold text-brand">Treatments our partner clinics offer</h2>
+    <h2 class="text-3xl sm:text-4xl font-bold text-heading">Treatments our partner clinics offer</h2>
     <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
         TREATMENTS.map((t) => (
-          <li class="rounded-card bg-white border border-ink/10 p-6">
+          <li class="rounded-card bg-card border border-ink/10 p-6">
             <h3 class="text-2xl font-bold text-ink">{t.name}</h3>
             <p class="mt-2 text-lg text-muted leading-relaxed">{t.summary}</p>
           </li>
@@ -106,16 +106,16 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
       }
     </ul>
     <p class="mt-8">
-      <a href="/treatments/" class="text-lg font-semibold text-brand underline underline-offset-4">
+      <a href="/treatments/" class="text-lg font-semibold text-heading underline underline-offset-4">
         Learn about each treatment
       </a>
     </p>
   </section>
 
   <!-- Locations -->
-  <section class="bg-white border-y border-ink/10">
+  <section class="bg-card border-y border-ink/10">
     <div class="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-      <h2 class="text-3xl sm:text-4xl font-bold text-brand">Four cities, close to home</h2>
+      <h2 class="text-3xl sm:text-4xl font-bold text-heading">Four cities, close to home</h2>
       <p class="mt-4 text-xl text-muted max-w-3xl">
         Choose the place that is easiest for you to reach, by car, on foot across the border, or
         with a short flight.
@@ -126,11 +126,11 @@ import { CONTACT, STEPS, TREATMENTS, CITIES } from '../data/content';
             <li>
               <a
                 href={`/locations/${c.slug}/`}
-                class="block h-full rounded-card bg-surface p-6 hover:ring-2 hover:ring-brand"
+                class="block h-full rounded-card bg-surface p-6 hover:ring-2 hover:ring-heading"
               >
                 <h3 class="text-2xl font-bold text-ink">{c.name}</h3>
                 <p class="mt-1 text-lg text-muted">{c.region}</p>
-                <span class="mt-3 inline-block font-semibold text-brand">Read about {c.name}</span>
+                <span class="mt-3 inline-block font-semibold text-heading">Read about {c.name}</span>
               </a>
             </li>
           ))
