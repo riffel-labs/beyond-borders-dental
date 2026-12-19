@@ -46,6 +46,8 @@ jobs:
           # Flip to 'true' (repo variable) only when the site is launched for real.
           SITE_LAUNCHED: ${{ vars.SITE_LAUNCHED || 'false' }}
 
+      - run: npm run check:seo
+
       - name: Deploy to Cloudflare Pages
         id: deploy
         env:

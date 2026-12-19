@@ -8,6 +8,7 @@ change here.
 |---|---|
 | [themes.md](themes.md) | The color themes, what each color is for, light and dark mode, contrast |
 | [typography.md](typography.md) | Font, sizes, spacing, line length, links, buttons, readability |
+| [seo.md](seo.md) | Search and sharing: speed targets, page header tags, structured data, addresses, content, trust |
 
 The target is **WCAG 2.2 level AA** everywhere, and AAA where these
 documents say so. Our visitors are mostly middle-aged and older, so when in
@@ -32,11 +33,14 @@ Before you say a change is ready, check it against each standard:
 6. Zoom the page to 200%: nothing is cut off, overlaps, or scrolls sideways.
 7. Tab through the page with the keyboard: every link and button shows a
    visible focus ring, in order.
-8. In your reply, say which standards you checked and anything that does not
+8. SEO: `npm run check:seo` passes, and the checklist at the end of
+   [seo.md](seo.md) is done (PageSpeed 100 on mobile for new or changed
+   pages).
+9. In your reply, say which standards you checked and anything that does not
    comply yet.
 
-Automatic checks in the deploy workflow: `astro check` and
-`npm run check:contrast`. Everything else is a manual review.
+Automatic checks in the deploy workflow: `astro check`,
+`npm run check:contrast` and `npm run check:seo`. Everything else is a manual review.
 
 ## Adding a standard
 

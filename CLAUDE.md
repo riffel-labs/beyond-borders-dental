@@ -35,7 +35,8 @@ A push to a branch deploys it automatically in about two minutes.
 ## Standards (read before every change)
 
 The `standards/` folder holds the locked design rules: color themes
-(`standards/themes.md`) and typography (`standards/typography.md`).
+(`standards/themes.md`), typography (`standards/typography.md`) and SEO
+(`standards/seo.md`).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**
 (including `npm run check:contrast`) and tell her what you checked. If a
