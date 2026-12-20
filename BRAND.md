@@ -3,8 +3,11 @@
 > Placeholder. Fill in each section; `src/styles/tokens.css` must match it.
 
 ## Logo
-_TBD. For now the logo is text only (no image files; see
-[standards/performance.md](standards/performance.md))._
+Terri's tooth-and-implant mark, traced to SVG (`src/components/LogoMark.astro`;
+master copy in project files `logo/`). Drawn inline next to the name, in theme
+colors: purple = heading color, green = action color. Never as an image file
+on pages (see [standards/performance.md](standards/performance.md)). The
+traced source was a small JPG; ask Terri for a vector original.
 
 ## Colors
 See [standards/themes.md](standards/themes.md).

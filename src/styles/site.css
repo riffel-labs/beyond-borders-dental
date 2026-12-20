@@ -110,17 +110,28 @@ strong, b { font-weight: 700; }
 
 /* Header */
 .hdr { background: var(--color-card); border-bottom: 1px solid var(--line); }
-.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; }
-.logo { font-size: 1.15rem; font-weight: 700; color: var(--color-heading); text-decoration: none; line-height: 1.2; padding-block: 0.4rem; }
-.logo span { color: var(--color-accent); }
-.logo small { display: block; max-width: 16rem; font-size: 0.7rem; font-weight: 400; color: var(--color-muted); letter-spacing: 0.02em; }
-@media (min-width: 48rem) { .logo { font-size: 1.35rem; } }
+.hdr .wrap { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4rem; }
+.logo { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-weight: 700; color: var(--color-heading); text-decoration: none; line-height: 1.15; padding-block: 0.4rem; }
+.mark { flex: none; width: clamp(1.8rem, 11vw, 2.4rem); height: auto; }
+.mk-p { fill: var(--color-heading); }
+.mk-g { fill: var(--color-action); }
+.logo-name { display: block; white-space: nowrap; font-size: clamp(0.8rem, 5.3vw, 1.1rem); }
+.logo-name span { color: var(--color-accent); }
+.logo small { display: none; font-size: 0.7rem; font-weight: 400; color: var(--color-muted); letter-spacing: 0.02em; white-space: nowrap; }
+@media (min-width: 48rem) { .logo-name { font-size: 1.35rem; } .mark { width: 2.9rem; } .logo small { display: block; } }
 .nav ul { list-style: none; padding: 0; display: flex; gap: 0.25rem 1rem; }
 .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-ink); text-decoration: none; font-weight: 400; }
 .nav a:hover, .nav a[aria-current] { color: var(--color-heading); text-decoration: underline; }
 .nav a[aria-current] { font-weight: 700; }
 .hdr-desk { display: none; }
-@media (min-width: 75rem) { .hdr-desk { display: flex; align-items: center; gap: 1.25rem; } .menu { display: none; } }
+/* Desktop: two rows. Logo and Call button on top, the menu on its own row, so nothing ever squeezes the name. */
+@media (min-width: 64rem) {
+  .hdr .wrap { flex-wrap: wrap; row-gap: 0; }
+  .hdr-desk { display: contents; }
+  .hdr-desk .nav { order: 3; flex-basis: 100%; border-top: 1px solid var(--line); }
+  .hdr-desk .nav ul { gap: 0 1.75rem; }
+  .menu { display: none; }
+}
 .hdr .btn { white-space: nowrap; }
 .hdr-desk .nav a { white-space: nowrap; }
 .menu .nav ul { flex-wrap: wrap; }
@@ -128,6 +139,12 @@ strong, b { font-weight: 700; }
 .menu summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 2px solid var(--line); border-radius: var(--radius-card); font-weight: 700; color: var(--color-heading); }
 .menu summary::-webkit-details-marker { display: none; }
 .menu[open] summary .o, .menu:not([open]) summary .c { display: none; }
+.menu summary { gap: 0.5rem; }
+.menu .ico { font-size: 1.2rem; line-height: 1; }
+@media (max-width: 29.99rem) {
+  .menu summary { padding: 0; width: 2.75rem; justify-content: center; }
+  .mtxt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .menu .nav { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 50; width: min(18rem, calc(100vw - 2rem)); padding: 0.5rem 0; background: var(--color-card); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: 0 10px 30px rgb(0 0 0 / 0.18); }
 .menu .nav ul { display: block; }
 .menu .nav a { display: flex; padding: 0.4rem 1.25rem; font-size: 1.1rem; }
@@ -255,7 +272,7 @@ blockquote.rv footer { margin-top: 0.75rem; font-weight: 700; color: var(--color
 /* Sticky contact bar (phones). On wide screens the header has the phone number. */
 .bar { position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; padding: 0.5rem 0.6rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--color-card); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgb(0 0 0 / 0.1); }
 .bar .btn { min-height: 2.9rem; padding-inline: 0.4rem; font-size: 1rem; }
-@media (min-width: 75rem) { .bar { display: none; } .ftr { padding-bottom: 0; } }
+@media (min-width: 64rem) { .bar { display: none; } .ftr { padding-bottom: 0; } }
 @media print { .bar, .hdr, .ftr, .qa { display: none; } }
 .plain { list-style: none; padding: 0; }
 tbody th { font-weight: 400; }
@@ -270,3 +287,14 @@ tbody th { font-weight: 400; }
   th, td { padding: 0.5rem 0.6rem; }
   td.num, th.num { white-space: normal; }
 }
+
+/* Home C: intro + "Talk with me" card */
+.h3 { font-size: 1.25rem; }
+@media (min-width: 60rem) {
+  .split-top { align-items: start; }
+  .split-hero { grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr); align-items: center; }
+  .split-hero > aside { position: static; }
+}
+.talk { border-top: 6px solid var(--color-action); }
+.talk-list li + li { border-top: 1px solid var(--line); }
+.talk-list a { display: flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }

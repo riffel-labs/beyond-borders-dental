@@ -9,7 +9,7 @@ weak signal**. We get there by controlling exactly what every page downloads.
 |---|---|---|
 | One page (HTML with all CSS inside, before compression) | **under 50 KB** | **75 KB** |
 | Font files, all pages together | 2 files | 2 files, **24 KB** total |
-| Images, video, audio, SVG files | none (this pass) | any one fails the build |
+| Images, video, audio, SVG | none, except the inline logo mark | any other one fails the build |
 | JavaScript on the live site | none | any `<script>` other than JSON-LD fails |
 | Requests to other websites (CDNs, Google Fonts, trackers) | none | any one fails the build |
 
@@ -23,9 +23,14 @@ Jason's call.
 - **One file per page.** All CSS is inlined in the page (`inlineStylesheets:
   'always'`). The only other files are the two font files, which are cached
   for a year after the first visit.
-- **No images in this first pass, logo included.** The logo is text. Icons
-  are text characters. When images come back, they will get their own budget
-  here first.
+- **No images in this first pass.** Icons are text characters. When images
+  come back, they will get their own budget here first.
+- **One exception: the logo mark** (Dec 20, Jason). It is drawn inline in the
+  header (`src/components/LogoMark.astro`, about 3.5 KB, about 1.5 KB
+  compressed), so it is part of the page, not a separate download, and it
+  takes its colors from the theme (purple = heading, green = action),
+  dark mode included. `check:pages` allows exactly one `<svg class="mark">`
+  per page and nothing else.
 - **No JavaScript on the live site.** Menus and FAQ answers use the browser's
   built-in `<details>` element. The theme picker script exists only on QA.
 - **No Tailwind, no CSS framework.** All styles are hand-written in

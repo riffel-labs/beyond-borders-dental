@@ -49,7 +49,12 @@ for (const file of pages) {
   if (kb > HARD_KB) errors.push(`${page}: ${kb.toFixed(1)} KB is over the ${HARD_KB} KB hard limit`);
   else if (kb > GOAL_KB) warnings.push(`${page}: ${kb.toFixed(1)} KB is over the ${GOAL_KB} KB goal`);
 
-  if (/<(img|picture|svg|video|audio|iframe|canvas|object|embed)\b/i.test(html)) errors.push(`${page}: has an image or embedded media (no images in this pass)`);
+  // The one allowed graphic is the inline logo mark (<svg class="mark">, about 3.5 KB):
+  // it is part of the page, not a download. See standards/performance.md.
+  const svgs = html.match(/<svg\b[^>]*>/gi) ?? [];
+  const otherSvg = svgs.filter((t) => !/class="?mark"?/.test(t));
+  if (otherSvg.length || svgs.length > 1) errors.push(`${page}: has an SVG other than the one inline logo mark`);
+  if (/<(img|picture|video|audio|iframe|canvas|object|embed)\b/i.test(html)) errors.push(`${page}: has an image or embedded media (no images in this pass)`);
   if (/<link[^>]+rel="?stylesheet/i.test(html)) errors.push(`${page}: links an external stylesheet (CSS must be inlined)`);
   if (/<script[^>]+\bsrc=/i.test(html)) errors.push(`${page}: loads a script file`);
   for (const m of html.matchAll(/<(?:link|script|img|source)\b[^>]*\b(?:href|src)="(https?:)?\/\/[^"]+"/gi))

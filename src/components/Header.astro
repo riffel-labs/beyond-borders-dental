@@ -1,12 +1,16 @@
 ---
 import { NAV, CONTACT } from '../data/content';
+import LogoMark from './LogoMark.astro';
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string): 'page' | undefined => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
 const links = NAV.map((n) => ({ ...n, current: current(n.href) }));
 ---
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="/">Beyond Borders <span>Dental</span><small>Dental care in Mexico, with someone on your side</small></a>
+    <a class="logo" href="/" aria-label="Beyond Borders Dental, home">
+      <LogoMark />
+      <span class="logo-txt"><span class="logo-name">Beyond Borders <span>Dental</span></span><small>Dental care in Mexico, with someone on your side</small></span>
+    </a>
     <div class="hdr-desk">
       <nav class="nav" aria-label="Main">
         <ul>{links.map((n) => <li><a href={n.href} aria-current={n.current}>{n.label}</a></li>)}</ul>
@@ -14,7 +18,7 @@ const links = NAV.map((n) => ({ ...n, current: current(n.href) }));
       <a class="btn btn-action btn-sm" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
     </div>
     <details class="menu">
-      <summary><span class="o">Menu</span><span class="c">Close</span></summary>
+      <summary><span class="ico" aria-hidden="true"><span class="o">☰</span><span class="c">✕</span></span><span class="mtxt"><span class="o">Menu</span><span class="c">Close</span></span></summary>
       <nav class="nav" aria-label="Main menu">
         <ul>
           <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
