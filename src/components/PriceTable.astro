@@ -1,0 +1,20 @@
+---
+import { PRICES, PRICES_CONFIRMED, type Price } from '../data/content';
+interface Props { rows?: Price[]; links?: boolean; caption?: string }
+const { rows = PRICES, links = false, caption = `Typical ranges in Mexico, confirmed ${PRICES_CONFIRMED}. Prices belong to the dentists; your quote is based on your own treatment plan.` } = Astro.props;
+---
+<div class="tbl">
+  <table>
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">Treatment</th><th scope="col" class="num">Typical US price</th><th scope="col" class="num">Typical price in Mexico</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{links && r.href ? <a href={r.href}>{r.name}</a> : r.name}</th>
+          <td>{r.us}</td>
+          <td class="mx num">{r.mx}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

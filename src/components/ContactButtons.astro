@@ -1,0 +1,11 @@
+---
+import { CONTACT } from '../data/content';
+interface Props { onBrand?: boolean; quote?: boolean }
+const { onBrand = false, quote = false } = Astro.props;
+---
+<div class="btns">
+  <a class:list={['btn', onBrand ? 'btn-white' : 'btn-action']} href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
+  {quote
+    ? <a class:list={['btn', onBrand ? 'btn-ghost' : 'btn-outline']} href="/free-quote">Get a free quote</a>
+    : <a class:list={['btn', onBrand ? 'btn-ghost' : 'btn-outline']} href={CONTACT.whatsappHref}>WhatsApp us</a>}
+</div>

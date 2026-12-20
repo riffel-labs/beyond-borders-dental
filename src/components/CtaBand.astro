@@ -1,0 +1,17 @@
+---
+import { CONTACT } from '../data/content';
+import ContactButtons from './ContactButtons.astro';
+interface Props { title?: string; body?: string }
+const {
+  title = 'Ready for a real number?',
+  body = 'Send us your x-rays or treatment plan and get the dentist’s own plan and price. A real person answers, and our help is free to you.',
+} = Astro.props;
+---
+<section class="bg-brand sec" aria-labelledby="cta">
+  <div class="wrap">
+    <h2 id="cta">{title}</h2>
+    <p class="lead mt">{body}</p>
+    <ContactButtons onBrand />
+    <p class="mt">Or email <a href={CONTACT.emailHref}>{CONTACT.email}</a>, or see <a href="/free-quote">how to get a free quote</a>.</p>
+  </div>
+</section>

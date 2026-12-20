@@ -38,7 +38,7 @@ const PAIRS = [
 ];
 
 const themeIds = [...new Set(blocks.flatMap((b) => [...b.sel.matchAll(/data-palette="(\w+)"/g)].map((m) => m[1])))];
-const base = blocks.find((b) => b.sel === '@theme')?.vars ?? {};
+const base = blocks.find((b) => b.sel === ':root')?.vars ?? {};
 let failures = 0;
 const pick = (want) => blocks.filter((b) => b.sel.split(',').some((s) => want(s.trim())));
 

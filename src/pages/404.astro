@@ -1,13 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-
-<BaseLayout title="Page not found" description="Sorry, we couldn't find that page.">
-  <section class="px-6 py-24 text-center">
-    <h1 class="text-3xl font-bold text-heading">Page not found</h1>
-    <p class="mt-4 text-muted">Sorry, we couldn't find that page.</p>
-    <a href="/" class="inline-block mt-8 bg-brand text-brand-contrast px-6 py-3 rounded-card">
-      Back to home
-    </a>
+<BaseLayout title="Page Not Found" description="Sorry, we couldn't find that page on the Beyond Borders Dental website. Try our home page, prices, treatments or guides, or call us at 720-954-8905.">
+  <section class="sec">
+    <div class="wrap narrow">
+      <h1>Sorry, we couldn’t find that page</h1>
+      <p class="lead mt">It may have moved when we rebuilt our site. These are the pages people look for most:</p>
+      <ul class="more mt">
+        <li><a href="/">Home</a></li>
+        <li><a href="/prices">Dental prices in Mexico</a></li>
+        <li><a href="/treatments">Treatments</a></li>
+        <li><a href="/locations">Our five cities</a></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><a href="/contact">Contact us</a></li>
+      </ul>
+    </div>
   </section>
 </BaseLayout>

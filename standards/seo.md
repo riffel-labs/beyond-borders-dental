@@ -95,9 +95,14 @@ they help Google understand and display pages and support trust.
 ## 3. Addresses (URLs)
 
 - Short, lowercase, words joined by hyphens, in the words patients search:
-  `/los-algodones`, `/blog/dental-implants-101`.
+  `/los-algodones`, `/guides/dental-implants-101`. No trailing slash:
+  `/prices`, never `/prices/` (the build rejects links with one).
 - Once launched, an address never changes. If one must, add a permanent
-  (301) redirect in the same change.
+  (301) redirect in the same change: edit `seo/redirect-map.csv`, run
+  `npm run redirects` (writes `public/_redirects`). `npm run check:pages`
+  fails if a redirect points nowhere or hides a real page.
+- Legal pages (privacy, terms, cancellation) are `noindex, follow` after
+  launch: findable from the footer, not in search results.
 - Every page is in the sitemap (automatic at launch) and linked from at least
   one other page. No orphan pages.
 
@@ -142,13 +147,16 @@ clicks for everyone.
 Monthly: check Search Console for errors and dropped pages. Refresh the top
 5 articles at least once a year (prices, dates, facts).
 
-## Not yet compliant (Dec 19, 2026)
+## Not yet compliant (Dec 20, 2026)
 
-- No site-wide default share image (`og:image`) yet: waiting on the logo.
-- `Organization` has no logo, contact or `sameAs` yet; no `BreadcrumbList`
-  or `Article` markup yet (no articles on the site yet).
-- No author or reviewer bylines yet: waiting on Terri for names and
+- No share image (`og:image`): this pass has no images at all
+  ([performance.md](performance.md)). Shares show a text card.
+- `Organization` has contact details but no logo or `sameAs` yet.
+- Articles are signed "The Beyond Borders Dental team" (Terri prefers not to
+  be named). No dentist reviewer yet: waiting on Terri for a real name and
   credentials.
+- Pages marked draft (written by Claude, not yet checked by Terri) show a
+  "Draft copy" note on QA.
 - Speed targets not yet measured on the deployed site.
 
 ## Checklist (add to every review)

@@ -1,66 +1,43 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Disclosure from '../components/Disclosure.astro';
+import Crumbs from '../components/Crumbs.astro';
 import { CONTACT } from '../data/content';
-
-const ways = [
-  {
-    label: 'Call us',
-    value: CONTACT.phoneDisplay,
-    href: CONTACT.phoneHref,
-    note: 'The quickest way to get answers.',
-  },
-  {
-    label: 'WhatsApp',
-    value: CONTACT.phoneDisplay,
-    href: CONTACT.whatsappHref,
-    note: 'Free messaging, handy for sending photos of x-rays.',
-  },
-  {
-    label: 'Email',
-    value: CONTACT.email,
-    href: `mailto:${CONTACT.email}`,
-    note: 'Write to us any time. We reply as soon as we can.',
-  },
-];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact' }];
 ---
-
 <BaseLayout
-  title="Contact us"
-  description="Call, email or WhatsApp Beyond Borders Dental. Talk with a real person about dental care in Mexico. Free, with no obligation."
+  title="Contact Beyond Borders Dental"
+  description="Questions about dental work in Mexico? Call, text or WhatsApp 720-954-8905 or email ask@beyondbordersdental.com. Monday to Friday, 9 a.m. to 6 p.m. Mountain Time."
+  crumbs={crumbs}
 >
-  <PageHero
-    eyebrow="Contact us"
-    title={`Talk with ${CONTACT.caseWorker}`}
-    intro="Free, friendly and no pressure. Reach us whichever way is easiest for you."
-  />
+  <section class="sec">
+    <div class="wrap narrow">
+      <Crumbs items={crumbs} />
+      <h1>Contact us</h1>
+      <p class="lead mt">We’re here to answer your questions about dental care in Mexico, from your first question until you’re home and healed. A real person answers.</p>
+      <div class="btns">
+        <a class="btn btn-action" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
+        <a class="btn btn-outline" href={CONTACT.smsHref}>Text us</a>
+        <a class="btn btn-outline" href={CONTACT.whatsappHref}>WhatsApp us</a>
+        <a class="btn btn-outline" href={CONTACT.emailHref}>Email us</a>
+      </div>
 
-  <section class="mx-auto max-w-4xl px-5 py-14">
-    <ul class="grid gap-6 md:grid-cols-3">
-      {
-        ways.map((w) => (
-          <li>
-            <a
-              href={w.href}
-              class="block h-full rounded-card bg-card border border-ink/10 p-6 hover:ring-2 hover:ring-heading"
-            >
-              <span class="block text-lg font-semibold text-accent">{w.label}</span>
-              <span class="mt-1 block text-2xl font-bold text-heading break-all">{w.value}</span>
-              <span class="mt-3 block text-lg text-muted">{w.note}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+      <h2 class="mt2">Ways to reach us</h2>
+      <div class="tbl"><table>
+        <tbody>
+          <tr><th scope="row"><strong>Call or text</strong></th><td><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></td></tr>
+          <tr><th scope="row"><strong>WhatsApp</strong></th><td><a href={CONTACT.whatsappHref}>{CONTACT.phoneDisplay}</a></td></tr>
+          <tr><th scope="row"><strong>Email</strong></th><td><a href={CONTACT.emailHref}>{CONTACT.email}</a></td></tr>
+          <tr><th scope="row"><strong>Hours</strong></th><td>{CONTACT.hours}</td></tr>
+          <tr><th scope="row"><strong>Location</strong></th><td>{CONTACT.based}. Our partner clinics are in <a href="/juarez">Ciudad Juárez</a>, <a href="/tijuana">Tijuana</a>, <a href="/los-algodones">Los Algodones</a>, <a href="/mexicali">Mexicali</a> and <a href="/playa-del-carmen">Playa del Carmen</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mt">We usually reply within 1–2 business days. If you email us, check your spam folder for our reply, and add {CONTACT.email} to your contacts.</p>
 
-    <p class="mt-10 text-lg text-muted">
-      For your privacy, please do not send detailed medical history by email. We will talk through
-      what is needed by phone.
-    </p>
+      <h2 class="mt2">Ready for a price?</h2>
+      <p class="mt">Send us your x-rays or treatment plan. See <a href="/free-quote">how to get a free quote</a>.</p>
 
-    <div class="mt-8">
-      <Disclosure />
+      <h2 class="mt2">Already a patient?</h2>
+      <p class="mt">If you’re in treatment or recently home and have a concern, call or WhatsApp us at <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>, and we’ll contact your clinic for you. <strong>In a medical emergency, call 911 (in Mexico too).</strong></p>
     </div>
   </section>
 </BaseLayout>

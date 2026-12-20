@@ -1,0 +1,21 @@
+---
+/* Questions as accordions (Terri's site-wide rule). Plain HTML, no JavaScript. */
+interface Props { items: readonly { q: string; a: string }[]; title?: string; id?: string }
+const { items, title = 'Common questions', id = 'faq' } = Astro.props;
+// Answers may contain simple Markdown links: [text](/path)
+const html = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+---
+{items.length > 0 && (
+  <section aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <div class="faq">
+      {items.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <div><p set:html={html(f.a)} /></div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

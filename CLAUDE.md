@@ -34,23 +34,28 @@ A push to a branch deploys it automatically in about two minutes.
 
 ## Standards (read before every change)
 
-The `standards/` folder holds the locked design rules: color themes
-(`standards/themes.md`), typography (`standards/typography.md`) and SEO
-(`standards/seo.md`).
+The `standards/` folder holds the locked rules: color themes
+(`standards/themes.md`), typography (`standards/typography.md`), SEO
+(`standards/seo.md`) and page weight (`standards/performance.md`: 50 KB goal,
+75 KB hard limit per page, no images, no live-site JavaScript).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**
-(including `npm run check:contrast`) and tell her what you checked. If a
+(including `npm run check:all`) and tell her what you checked. If a
 request would break a standard, say so and ask before doing it. Change the
 standards only when Jason or Terri asks.
 
 ## Site rules
 
 - Every page uses `BaseLayout` and gives it a unique `title` and `description`.
-- Colors, fonts and spacing come only from `src/styles/tokens.css`, as set
-  out in `standards/`. Never invent new ones; ask her.
+- Colors come only from `src/styles/tokens.css`; styles live in
+  `src/styles/site.css`, as set out in `standards/`. Never invent new
+  colors or fonts; ask her.
 - Mobile first. No client-side JavaScript unless it's truly needed.
-- Images go through `astro:assets` (`<Image />`) so they're resized
-  automatically.
+- No images in this first pass, logo included (`standards/performance.md`).
+  When they return, they go through `astro:assets` (`<Image />`).
+- Words live in `src/content/` (guides, treatments, cities, legal, as
+  Markdown) and `src/data/content.ts` (contact, prices, steps, menus).
+  Never name a clinic. Prices always say "in Mexico".
 - Never set `SITE_LAUNCHED` or remove `noindex`. Only her son (the repo owner)
   does that.
 
@@ -70,6 +75,6 @@ standards only when Jason or Terri asks.
 
 ## Project facts
 
-- Astro (static), Tailwind CSS v4, TypeScript strict. Node version in `.nvmrc`.
+- Astro 7 (static, Markdown via Sätteri), hand-written CSS (no Tailwind), TypeScript strict. Node version in `.nvmrc`.
 - `npm run build` builds into `dist/`; `npx astro check` type-checks.
 - Environment is set by the deploy workflow (`SITE_ENV`); see `astro.config.mjs`.

@@ -1,36 +1,34 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import ContactCTA from '../components/ContactCTA.astro';
-import Disclosure from '../components/Disclosure.astro';
-import { TREATMENTS } from '../data/content';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PriceTable from '../components/PriceTable.astro';
+const treatments = (await getCollection('treatments')).sort((a, b) => b.data.order - a.data.order);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Treatments', href: '/treatments' }];
 ---
-
 <BaseLayout
-  title="Dental treatments in Mexico"
-  description="Dental implants, All-on-4, dentures, crowns, bridges and veneers at our vetted partner clinics in Mexico. Learn what each treatment involves."
+  title="Dental Treatments in Mexico: Implants, All-on-4, Crowns"
+  description="Dental treatments our partner clinics in Mexico offer: implants, All-on-4 and All-on-6, crowns and bridges, dentures and root canals, with typical 2026 prices."
+  crumbs={crumbs}
 >
-  <PageHero
-    eyebrow="Treatments"
-    title="Treatments our partner clinics offer"
-    intro="A plain-English overview. The dentist will examine you and recommend what is right for your teeth."
-  />
-
-  <section class="mx-auto max-w-4xl px-5 py-14 space-y-6">
-    {
-      TREATMENTS.map((t) => (
-        <article id={t.slug} class="rounded-card bg-card border border-ink/10 p-7 scroll-mt-6">
-          <h2 class="text-3xl font-bold text-heading">{t.name}</h2>
-          <p class="mt-3 text-xl leading-relaxed">{t.summary}</p>
-          <p class="mt-3 text-lg text-muted leading-relaxed">{t.detail}</p>
-        </article>
-      ))
-    }
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Dental treatments in Mexico</h1>
+      <p class="lead mt">Our partner dentists offer the treatments people most often travel for, at about half the US price or less. Pick one to see prices, the trips involved and what to expect.</p>
+    </div>
   </section>
-
-  <section class="mx-auto max-w-4xl px-5 pb-12">
-    <Disclosure />
+  <section class="sec" aria-labelledby="list">
+    <div class="wrap">
+      <h2 id="list" class="sr">Treatments</h2>
+      <div class="grid g2">
+        {treatments.map((t) => <a class="card" href={`/${t.id}`}><strong>{t.data.name}</strong><span>{t.data.summary}</span></a>)}
+      </div>
+      <p class="mt">Also offered: cleanings, fillings, veneers, whitening and smile makeovers. Read about <a href="/guides/smile-makeover">smile makeovers</a> and <a href="/guides/braces-vs-invisalign">braces vs. Invisalign</a>, or <a href="/contact">ask us</a> about any treatment.</p>
+      <h2 class="mt2">Typical prices</h2>
+      <PriceTable links />
+    </div>
   </section>
-
-  <ContactCTA heading="Not sure what you need?" />
+  <CtaBand />
 </BaseLayout>

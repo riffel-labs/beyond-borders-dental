@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => b.data.order - a.data.order || a.data.title.localeCompare(b.data.title));
+const topics = ['Implants', 'Costs', 'Planning', 'Treatments', 'Playa del Carmen', 'About us'] as const;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides' }];
+---
+<BaseLayout
+  title="Guides to Dental Work in Mexico"
+  description="Plain-English guides to dental implants, All-on-4, costs, insurance, safety and travel for dental work in Mexico, kept up to date by Beyond Borders Dental."
+  crumbs={crumbs}
+>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Guides to dental work in Mexico</h1>
+      <p class="lead mt">Plain answers about treatments, costs and travel, from the people who arrange it every week. Each guide shows when it was last reviewed.</p>
+    </div>
+  </section>
+  <div class="sec">
+    <div class="wrap">
+      {topics.map((t) => {
+        const list = guides.filter((g) => g.data.topic === t);
+        return list.length > 0 && (
+          <section class="mt2" aria-labelledby={`t-${t.replace(/\W+/g, '')}`}>
+            <h2 id={`t-${t.replace(/\W+/g, '')}`}>{t}</h2>
+            <div class="grid g2 mt">
+              {list.map((g) => <a class="card" href={`/guides/${g.id}`}><strong>{g.data.title}</strong><span>{g.data.summary}</span></a>)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+  <CtaBand />
+</BaseLayout>

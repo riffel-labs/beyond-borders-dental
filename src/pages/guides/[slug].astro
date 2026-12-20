@@ -1,0 +1,65 @@
+---
+/* Guides (layout "Article B"): one readable column, key takeaways first. */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Faq from '../../components/Faq.astro';
+import ContactButtons from '../../components/ContactButtons.astro';
+import Disclosure from '../../components/Disclosure.astro';
+import { resolveRelated } from '../../lib/routes';
+import { AUTHOR } from '../../data/content';
+
+export async function getStaticPaths() {
+  return (await getCollection('guides')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'guides'> };
+const d = entry.data;
+const { Content } = await render(entry);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Guides', href: '/guides' },
+  { name: d.title.split(':')[0], href: `/guides/${entry.id}` },
+];
+const related = await resolveRelated(d.related);
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout
+  title={d.seoTitle}
+  description={d.description}
+  crumbs={crumbs}
+  draft={d.draft}
+  article={{ headline: d.title, published: d.published, modified: d.reviewed }}
+>
+  <article class="sec">
+    <div class="wrap narrow">
+      <Crumbs items={crumbs} />
+      <p class="label">Guide · {d.topic}</p>
+      <h1 class="mt">{d.title}</h1>
+      <p class="byline">
+        <span>By <strong>{AUTHOR.name}</strong></span>
+        <span>Last reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{fmt(d.reviewed)}</time></span>
+      </p>
+      {d.takeaways.length > 0 && (
+        <section class="card boxed takeaways" aria-labelledby="kt">
+          <h2 id="kt">Key takeaways</h2>
+          <ul class="check">{d.takeaways.map((t) => <li>{t}</li>)}</ul>
+        </section>
+      )}
+      <div class="prose mt2"><Content /></div>
+      <div class="mt2"><Faq items={d.faqs} /></div>
+      <section class="bg-brand cta-box" aria-labelledby="q">
+        <h2 id="q">Want your own plan and price?</h2>
+        <p class="mt">Send us your x-rays or treatment plan, and get the dentist’s written estimate before you decide anything.</p>
+        <ContactButtons onBrand quote />
+      </section>
+      <div class="mt2"><Disclosure /></div>
+      {related.length > 0 && (
+        <section class="mt2" aria-labelledby="kr">
+          <h2 id="kr">Keep reading</h2>
+          <ul class="more mt">{related.map((r) => <li><a href={r.href}>{r.title}</a></li>)}</ul>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

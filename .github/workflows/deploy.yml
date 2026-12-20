@@ -47,6 +47,7 @@ jobs:
           SITE_LAUNCHED: ${{ vars.SITE_LAUNCHED || 'false' }}
 
       - run: npm run check:seo
+      - run: npm run check:pages
 
       - name: Deploy to Cloudflare Pages
         id: deploy

@@ -82,7 +82,7 @@ for (const file of await htmlFiles(DIST)) {
 }
 
 for (const [v, pages] of titles) if (pages.length > 1) errors.push(`duplicate title "${v}": ${pages.join(', ')}`);
-for (const [v, pages] of descs) if (pages.length > 1) errors.push(`duplicate description on: ${pages.join(', ')}`);
+for (const [, pages] of descs) if (pages.length > 1) errors.push(`duplicate description on: ${pages.join(', ')}`);
 
 if (warnings.length) {
   const kinds = new Map();

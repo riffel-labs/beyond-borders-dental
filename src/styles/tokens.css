@@ -1,12 +1,14 @@
 /*
   Design tokens: the ONLY place brand colors, fonts and spacing are defined.
-  Tailwind v4 turns each --color-* / --font-* into utilities such as
-  bg-brand, text-ink, font-heading.
+  Pages and components use them as CSS variables: var(--color-ink).
+  Two more roles are mixed from these in site.css, never typed as hex:
+    --line (borders) and --tint (soft panels). See standards/themes.md.
 
   Three candidate palettes (A, B, C) are under review. Each has a light and a
   dark version; dark follows the visitor's device setting. The default (no
   data-palette attribute) is palette C. On preview builds a picker sets
-  data-palette / data-mode on <html> (see ThemePicker.astro).
+  data-palette / data-mode on <html> (see ThemePicker.astro). Only the QA build
+  ships palettes A and B (see astro.config.mjs, qaOnlyThemes).
   Every text pairing below passes WCAG AA (4.5:1) in every palette and mode.
 
   What each color is for:
@@ -21,27 +23,16 @@
     deep             footer background (always dark, white text)
     preview          the QA / draft bar at the top (not themed, never on live)
 */
-@theme {
-  --color-surface: #f7f3ee;
-  --color-card: #ffffff;
-  --color-ink: #2a2a2a;
-  --color-muted: #4f4a45;
-  --color-heading: #5b2f72;
-  --color-brand: #5b2f72;
-  --color-brand-contrast: #ffffff;
-  --color-action: #2f6b4f;
-  --color-action-contrast: #ffffff;
-  --color-accent: #9a4508;
-  --color-link: #2f6b4f;
-  --color-deep: #2b1a33;
-
+/* Shared by every theme. */
+:root {
   /* Preview bar only (QA / draft builds). Same in every theme. */
   --color-preview: #ffb81f;
   --color-preview-ink: #1f1f1f;
 
-  /* Atkinson Hyperlegible: designed by the Braille Institute for low vision. */
-  --font-heading: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Atkinson Hyperlegible: designed by the Braille Institute for low vision.
+     "Atkinson fallback" is the device's Arial resized to match it, so the
+     page doesn't jump when the real font arrives (see site.css). */
+  --font-body: 'Atkinson Hyperlegible', 'Atkinson fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --radius-card: 0.75rem;
 }
@@ -56,7 +47,8 @@
   color-scheme: dark;
 }
 
-/* Palette A */
+/* @qa-only:start */
+/* Palette A (QA build only: shipped for the theme picker) */
 :root[data-palette="a"] {
   --color-surface: #F7F2F9;
   --color-card: #FFFFFF;
@@ -152,7 +144,9 @@
   --color-deep: #0A1018;
 }
 
-/* Palette C */
+/* @qa-only:end */
+
+/* Palette C (default) */
 :root[data-palette="c"],
 :root:not([data-palette]) {
   --color-surface: #F7F3EE;

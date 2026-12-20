@@ -1,58 +1,122 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import ContactCTA from '../components/ContactCTA.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
-import { STEPS } from '../data/content';
+import CtaBand from '../components/CtaBand.astro';
+import ContactButtons from '../components/ContactButtons.astro';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'How it works', href: '/how-it-works' }];
+const steps = [
+  ['Send us your x-rays or treatment plan', 'Email or WhatsApp them to us, and tell us how you’d like us to contact you: email, phone or text. Recent x-rays, ideally less than 6 months old, work best. No x-rays yet? Call and tell us what’s going on, and we’ll explain your options.'],
+  ['Get a plan and price', 'Your patient care advocate matches you with the right dentist for your treatment and location, and sends you a written plan, a clear price and the clinic’s guarantee.'],
+  ['Plan your trip', 'Choose your dates, and we’ll suggest hotels near the clinic that our patients are happy with. You get a day-by-day itinerary with your appointments, rides and contacts.'],
+  ['Have your treatment', 'The clinic picks you up for every appointment and brings you back. We’re a message away if you need anything.'],
+  ['Come back for your final teeth, if needed', 'Implants and All-on-4 take two trips: the surgical phase first, then the restoration phase 3 to 6 months later, when your permanent teeth go on.'],
+  ['We’re still here after you go home', 'This is where we matter most. If you have a question about healing, a concern about your results or trouble reaching the clinic, you have someone in the United States to call. We’ll speak up for you and work with the clinic to sort things out.'],
+];
+const roles = [
+  ['Know and check every partner dentist personally', 'Your exam, x-rays and CT scan'],
+  ['Match you with the right dentist and city', 'Your treatment'],
+  ['Explain your plan and price in plain English', 'Sets your price; you pay the clinic directly'],
+  ['Suggest hotels and plan your itinerary', 'Picks you up for every appointment'],
+  ['Stay in touch before, during and after treatment', 'Gives you a written guarantee on its work'],
+  ['Step in on your side if something isn’t right', 'Follow-up visits and repairs under its guarantee'],
+];
+const faqs = [
+  { q: 'Where are your partner clinics?', a: 'In Ciudad Juárez, Tijuana, Los Algodones, Mexicali and Playa del Carmen. Each [city page](/locations) has details about the clinic and getting there.' },
+  { q: 'Do I need to speak Spanish?', a: 'No. The dentists and staff at our partner clinics speak English, and we’re with you in English the whole way.' },
+  { q: 'Is it safe?', a: 'Our partner clinics are ones we know personally and have worked with for years. They arrange your rides, and we suggest hotels near the clinic. As with any travel, check the US State Department’s travel advisory for the state you’re visiting.' },
+  { q: 'What documents do I need?', a: 'A US passport book to fly to Mexico. If you cross by land, a passport book or passport card works for getting back into the US. Apply early: passports can take several weeks.' },
+  { q: 'How do I pay?', a: 'You pay the clinic directly, by Zelle (recommended), card or PayPal. For implants, you pay for each phase when it’s done. See our [prices page](/prices) for details.' },
+  { q: 'Will my insurance pay?', a: 'Mexican clinics don’t bill US insurance, but you get an itemized invoice to send in a claim yourself. Check with your insurer before you travel. Read [will my dental insurance cover treatment in Mexico?](/guides/dental-insurance-mexico)' },
+  { q: 'What if something goes wrong after I get home?', a: 'Your clinic’s written guarantee covers its work. Contact us, and we’ll arrange a follow-up with the clinic and speak up for you if needed.' },
+  { q: 'Can I bring someone with me?', a: 'Yes, and we recommend it, especially if you’ll be sedated.' },
+  { q: 'How is your service free? Does it cost more to go through you?', a: 'Our partner clinics pay us directly for each patient we refer, so our help costs you nothing, and you pay the same price as booking with the clinic yourself. Think of us as an extension of the clinic’s office, and someone in the United States on your side.' },
+];
 ---
-
 <BaseLayout
-  title="How it works"
-  description="From your first phone call to your trip home: how Beyond Borders Dental helps you get dental care in Mexico, step by step, at no cost to you."
+  title="How Dental Work in Mexico Works: Steps, Aftercare and FAQ"
+  description="How Beyond Borders Dental works: send your x-rays, get a plan and price from a dentist we know, plan your trip, and get support before, during and after treatment."
+  crumbs={crumbs}
 >
-  <PageHero
-    eyebrow="How it works"
-    title="We guide you from the first call to the trip home"
-    intro="You never have to figure this out alone. Here is what working with us looks like."
-  />
-
-  <section class="mx-auto max-w-4xl px-5 py-14">
-    <ol class="space-y-8">
-      {
-        STEPS.map((step, i) => (
-          <li class="flex gap-5">
-            <span class="shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand text-brand-contrast font-bold text-xl">
-              {i + 1}
-            </span>
-            <div>
-              <h2 class="text-2xl sm:text-3xl font-bold text-ink">{step.title}</h2>
-              <p class="mt-2 text-xl text-muted leading-relaxed">{step.body}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
-
-  <section class="bg-card border-y border-ink/10">
-    <div class="mx-auto max-w-4xl px-5 py-14">
-      <h2 class="text-3xl font-bold text-heading">What to have ready when you call</h2>
-      <ul class="mt-6 space-y-3 text-xl list-disc pl-6">
-        <li>Any treatment plan or estimate from your dentist at home</li>
-        <li>Recent x-rays, if you have them (a phone photo is fine to start)</li>
-        <li>Roughly when you would like to travel</li>
-        <li>Which part of the country you are coming from</li>
-      </ul>
-      <p class="mt-6 text-lg text-muted">
-        Do not have any of this yet? That is fine. Call us anyway and we will help you work out
-        the next step.
-      </p>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>How getting dental care in Mexico works with us</h1>
+      <p class="lead mt">You send us your x-rays, we match you with a dentist we know personally, and we’re with you from your first question until you’re home and healed. Our help is free for patients.</p>
+      <ContactButtons quote />
     </div>
   </section>
 
-  <section class="mx-auto max-w-4xl px-5 py-12">
-    <Disclosure />
+  <section class="sec" aria-labelledby="steps">
+    <div class="wrap narrow">
+      <h2 id="steps">Step by step</h2>
+      <ol class="steps mt2">{steps.map(([t, b]) => <li><h3>{t}</h3><p>{b}</p></li>)}</ol>
+      <div class="note mt"><p><strong>How long it takes:</strong> crowns and bridges usually take one trip of 2 to 3 days. A single implant, All-on-4 or All-on-6 takes two trips. For All-on-4, plan on about 5 to 7 days for the first trip and 4 to 5 days for the second.</p></div>
+    </div>
   </section>
 
-  <ContactCTA />
+  <section class="bg-card bline sec" aria-labelledby="who">
+    <div class="wrap">
+      <h2 id="who">What we do, and what your clinic does</h2>
+      <p class="mt">Beyond Borders Dental is a referral service, not a dental clinic. Here’s who does what:</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col">We do</th><th scope="col">Your clinic does</th></tr></thead>
+          <tbody>{roles.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <p class="mt">If you’re ever unhappy with your results, or you can’t reach the clinic, contact us. We’ll speak with the clinic for you and work to put it right.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="after">
+    <div class="wrap narrow prose">
+      <h2 id="after">Aftercare</h2>
+      <p>Your clinic gives you written aftercare instructions for your treatment. Always follow those first. Here’s what to expect in general.</p>
+      <h3>The first few days after surgery or extractions</h3>
+      <ul>
+        <li><strong>Bleeding:</strong> some oozing is normal for the first day. Bite gently on gauze to control it.</li>
+        <li><strong>Swelling:</strong> usually peaks around the second or third day. Use an ice pack on your cheek, 20 minutes on and 20 minutes off, for the first day or two.</li>
+        <li><strong>Pain:</strong> take your medications exactly as prescribed, and finish any antibiotics.</li>
+        <li><strong>Protect the healing areas:</strong> don’t smoke, spit hard or drink through a straw for the first few days.</li>
+        <li><strong>Rest:</strong> sleep with your head raised, and avoid hard exercise for a few days.</li>
+        <li><strong>Keep it clean:</strong> after the first day, rinse gently with warm salt water after meals, and brush carefully around the area.</li>
+      </ul>
+      <h3>After implants or All-on-4</h3>
+      <ul>
+        <li><strong>Eat soft foods</strong> while your implants heal, for as long as your clinic advises, usually until your final teeth go on. Think eggs, soups, fish, pasta and smoothies.</li>
+        <li><strong>Go easy on your temporary teeth.</strong> Don’t bite hard or crunchy foods, like nuts, raw carrots or crusty bread, with them.</li>
+        <li><strong>Keep your follow-up visits,</strong> and come back for your final teeth when your clinic schedules it.</li>
+      </ul>
+      <h3>After crowns or a bridge</h3>
+      <ul>
+        <li>Some sensitivity for a few days is normal.</li>
+        <li>With a temporary crown, avoid sticky foods and chew on the other side.</li>
+        <li>Under a bridge, clean with a floss threader or water flosser every day.</li>
+      </ul>
+      <h3>Private nurse in Playa del Carmen</h3>
+      <p>If you’re having extensive surgery, such as All-on-4 or All-on-6, you can hire a private registered nurse from the local hospital to stay with you afterward. Book in 12-hour shifts, or for a full day or two of round-the-clock care, and reserve before you travel. Your nurse gives your medications, checks your vital signs, helps with light cleaning and small errands, and reports to your dentist throughout, so any complication is caught early. It’s especially worth considering if you’re traveling alone. Currently available in <a href="/playa-del-carmen">Playa del Carmen</a> only.</p>
+      <h3>When to get help</h3>
+      <p>Contact your clinic or us right away if you have:</p>
+      <ul>
+        <li>Bleeding that won’t stop with gentle pressure</li>
+        <li>Swelling or pain that gets worse after the third day</li>
+        <li>A fever</li>
+        <li>A loose implant, or temporary teeth that come off</li>
+      </ul>
+      <p><strong>If you have trouble breathing or swallowing, call 911 or go to the nearest emergency room.</strong></p>
+    </div>
+  </section>
+
+  <section class="bg-card bline sec">
+    <div class="wrap narrow">
+      <Faq items={faqs} title="Frequently asked questions" />
+      <div class="mt2"><Disclosure /></div>
+      <p class="mt">Booked an appointment? Read our <a href="/cancellation-policy">cancellation policy</a>.</p>
+    </div>
+  </section>
+
+  <CtaBand title="Ready to start?" />
 </BaseLayout>

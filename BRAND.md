@@ -3,7 +3,8 @@
 > Placeholder. Fill in each section; `src/styles/tokens.css` must match it.
 
 ## Logo
-_TBD: files, minimum size, clear space, what not to do._
+_TBD. For now the logo is text only (no image files; see
+[standards/performance.md](standards/performance.md))._
 
 ## Colors
 See [standards/themes.md](standards/themes.md).

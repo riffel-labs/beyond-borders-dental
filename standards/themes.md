@@ -10,10 +10,12 @@ ever disagree, fix whichever is wrong and tell Jason.
 
 ## Rules
 
-1. **Use color roles, not colors.** Components use role utilities such as
-   `bg-surface`, `bg-card`, `text-ink`, `text-muted`, `text-heading`,
-   `bg-brand text-brand-contrast`, `bg-action text-action-contrast`,
-   `text-accent`, `text-link`, `bg-deep`. Never a hex value or a Tailwind
+1. **Use color roles, not colors.** CSS uses role variables such as
+   `--color-surface`, `--color-card`, `--color-ink`, `--color-muted`,
+   `--color-heading`, `--color-brand` / `--color-brand-contrast`,
+   `--color-action` / `--color-action-contrast`, `--color-accent`,
+   `--color-link`, `--color-deep`. Borders and soft fills use `--line` and
+   `--tint`, mixed from those roles in `site.css`. Never a hex value or a
    palette color in a component or page.
 2. **Only tested pairs.** Text may sit only on the backgrounds it was tested
    against:
@@ -43,7 +45,7 @@ ever disagree, fix whichever is wrong and tell Jason.
 6. **Every theme defines every role** in three blocks in `tokens.css`: light,
    `prefers-color-scheme: dark`, and `[data-mode="dark"]` (the last two
    identical). `npm run check:contrast` enforces this and the ratios.
-7. **Allowed fixed colors**: `bg-white text-brand` (the white button on a
+7. **Allowed fixed colors**: white background with brand text (the white button on a
    brand band) and white text on `brand`/`deep`. Nothing else.
 8. The QA bar color (`preview`) is not part of any theme and never appears on
    the live site.

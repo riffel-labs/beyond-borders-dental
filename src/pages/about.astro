@@ -1,63 +1,63 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import ContactCTA from '../components/ContactCTA.astro';
-import { CONTACT, DISCLOSURE } from '../data/content';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About us', href: '/about' }];
 ---
-
 <BaseLayout
-  title="About us"
-  description="Beyond Borders Dental is a free referral service that has helped US and Canadian patients reach trusted dental clinics in Mexico since 2016."
+  title="About Beyond Borders Dental"
+  description="Since 2016, Beyond Borders Dental has connected US and Canadian patients with dentists we know personally in Mexico. Free for patients, with support after you're home."
+  crumbs={crumbs}
 >
-  <PageHero
-    eyebrow="About us"
-    title="A small team that treats you like family"
-    intro="Since 2016 we have helped people from the United States and Canada get the dental care they need at clinics in Mexico we know and trust."
-  />
-
-  <section class="mx-auto max-w-4xl px-5 py-14 space-y-12">
-    <div>
-      <h2 class="text-3xl font-bold text-heading">Why we do this</h2>
-      <p class="mt-4 text-xl leading-relaxed">
-        Dental care in the United States and Canada can cost more than many families, retirees and
-        people on fixed incomes can manage. Mexico has skilled dentists and lower costs, but finding
-        the right clinic in another country, and feeling safe doing it, is hard on your own. We
-        close that gap.
-      </p>
-    </div>
-
-    <div>
-      <h2 class="text-3xl font-bold text-heading">What we do</h2>
-      <ul class="mt-4 space-y-3 text-xl list-disc pl-6">
-        <li>Listen to what you need and answer your questions</li>
-        <li>Refer you to a partner clinic we know personally</li>
-        <li>Help arrange your appointments and plan your trip</li>
-        <li>Stay in touch before, during and after your treatment</li>
-      </ul>
-      <p class="mt-4 text-lg text-muted">
-        We are a referral service, not a dental clinic. Your dentist decides your treatment.
-      </p>
-    </div>
-
-    <div class="rounded-card bg-card border border-ink/10 p-7">
-      <h2 class="text-3xl font-bold text-heading">How we're paid</h2>
-      <p class="mt-4 text-xl leading-relaxed">{DISCLOSURE}</p>
-      <p class="mt-3 text-lg text-muted leading-relaxed">
-        We believe you should know exactly how we earn our living. Our partner clinics pay us for
-        referrals. That is why we only work with clinics we would send our own family to: our
-        reputation depends on your experience.
-      </p>
-    </div>
-
-    <div>
-      <h2 class="text-3xl font-bold text-heading">Meet {CONTACT.caseWorker}</h2>
-      <p class="mt-4 text-xl leading-relaxed">
-        {CONTACT.caseWorker} is our case worker and the person you will talk to when you call.
-        {CONTACT.caseWorker} gets to know your situation and is your point of contact from start
-        to finish.
-      </p>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>About Beyond Borders Dental</h1>
+      <p class="lead mt">Since 2016, we’ve helped patients from the United States and Canada get quality dental care in Mexico at a price they can afford. We’re a referral service based in Colorado: we don’t run a clinic ourselves. We connect you with dentists in Mexico we know personally, and we stay with you from your first question until you’re home and healed.</p>
     </div>
   </section>
 
-  <ContactCTA />
+  <section class="sec">
+    <div class="wrap narrow prose">
+      <h2>Why we do this</h2>
+      <p>Too many people put off the dental work they need because they can’t afford it at home. Mexico has excellent dentists, but finding the right one from far away is hard, and choosing the wrong one can be costly. We take the guesswork out of it, so you can get the care you need with confidence.</p>
+
+      <h2>What we do for you</h2>
+      <ul class="check">
+        <li><strong>Match you with the right dentist</strong> for your treatment, budget and location</li>
+        <li><strong>Explain your plan and price</strong> in plain English, before you travel</li>
+        <li><strong>Help you plan your trip,</strong> with hotels near the clinic and a day-by-day itinerary</li>
+        <li><strong>Walk you through every phase,</strong> from your first question to your final visit</li>
+        <li><strong>Stay with you after you’re home,</strong> as your contact in the United States if you have a question or a problem</li>
+      </ul>
+
+      <h2>We’re still here after you go home</h2>
+      <p>Traveling abroad for dental care can feel like a leap, and the biggest worry for many patients is what happens once they’re back home. That’s when we matter most. If you have a question about healing, a concern about your results or trouble reaching the clinic, you have someone in the United States to call. We’ll speak up for you, work with the clinic on your behalf and help sort things out, for as long as you need us.</p>
+      <p><strong>Our help is free for patients.</strong> Our partner clinics pay us directly for each patient we refer, so you pay the same price as you would booking with the clinic yourself.</p>
+
+      <h2>How we choose our dentists</h2>
+      <p>We work with a small number of clinics, in <a href="/juarez">Ciudad Juárez</a>, <a href="/tijuana">Tijuana</a>, <a href="/los-algodones">Los Algodones</a>, <a href="/mexicali">Mexicali</a> and <a href="/playa-del-carmen">Playa del Carmen</a>, and we know each one well. Before we refer anyone, we look for:</p>
+      <ul class="check">
+        <li><strong>Experience in the treatment you need,</strong> especially implants and full-arch work</li>
+        <li><strong>Modern equipment,</strong> including 3D CT scans and digital planning</li>
+        <li><strong>Established implant brands,</strong> such as Straumann, Neodent and Nobel Biocare</li>
+        <li><strong>Clean, well-run offices</strong></li>
+        <li><strong>English-speaking staff</strong> and clear, honest pricing</li>
+        <li><strong>A written guarantee</strong> on their work</li>
+      </ul>
+      <p>Some of our partner clinics also have their own dental labs, which means faster turnaround and tighter quality control. We don’t name our partner clinics publicly: you go through us, and we stay on your side.</p>
+
+      <h2>Our promise to you</h2>
+      <ul class="check">
+        <li>A clear, written plan and price before you travel</li>
+        <li>No referral fee, ever</li>
+        <li>The clinic’s written guarantee, shared with your quote</li>
+        <li>Someone in the United States on your side, before, during and after your treatment</li>
+      </ul>
+
+      <h2>As featured in Forbes</h2>
+      <p>In 2021, Forbes featured Beyond Borders Dental for working with a very small number of carefully vetted offices. Read about <a href="/guides/forbes-feature">our Forbes feature</a>, or see <a href="/reviews">what our patients say</a>.</p>
+    </div>
+  </section>
+  <CtaBand title="Ready to start?" />
 </BaseLayout>

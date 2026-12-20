@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Facts from '../components/Facts.astro';
+import Disclosure from '../components/Disclosure.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PriceTable from '../components/PriceTable.astro';
+import { PRICES_CONFIRMED } from '../data/content';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Prices', href: '/prices' }];
+const pay = [
+  { t: 'Zelle', b: 'Recommended. No extra fees from the clinic’s bank.' },
+  { t: 'Visa, Mastercard, Amex', b: 'Accepted, at up to 6–8% more, because Mexican banks charge cards in pesos.' },
+  { t: 'PayPal', b: 'Up to $5,000, with 6–8% in PayPal fees.' },
+  { t: 'When you pay', b: 'For the work done at each visit. Implant cases in two phases, months apart.' },
+];
+const faqs = [
+  { q: 'Are these prices final?', a: 'They’re typical 2026 ranges. You get a written plan and price based on your own x-rays or CT scan, and the clinic confirms it at your first visit.' },
+  { q: 'Why do prices vary between clinics?', a: 'Each clinic sets its own prices, and implant brands and materials differ. Your quote shows exactly what you’re getting.' },
+  { q: 'Do you charge a fee?', a: 'No. Our help is free for patients. You pay the clinic directly for your treatment.' },
+  { q: 'What do I need for a quote?', a: 'Recent x-rays, ideally less than 6 months old, or your current dentist’s treatment plan. No x-rays yet? Tell us what’s going on, and we’ll explain your options. See [how to get a free quote](/free-quote).' },
+  { q: 'Is it still worth it after travel?', a: 'For most major work, yes. On full-arch treatment, the savings are usually many times the cost of flights and a hotel.' },
+];
+---
+<BaseLayout
+  title="Dental Prices in Mexico 2026: Implants, All-on-4, Crowns"
+  description="2026 dental prices in Mexico vs. the US: implants from $1,800 with crown, All-on-4 from $11,500 per arch, zirconia crowns from $500. What’s included and how to pay."
+  crumbs={crumbs}
+>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Dental prices in Mexico, 2026</h1>
+      <p class="lead mt">With our partner clinics, most major dental work costs about half the US price or less, for the same implant brands and materials. Prices belong to the dentists, and yours depends on your teeth, so ask for a free quote first.</p>
+    </div>
+  </section>
+
+  <div class="sec">
+    <div class="wrap page">
+      <div>
+        <h2>2026 price list: Mexico vs. the US</h2>
+        <PriceTable links />
+        <p class="mt">For more detail, see <a href="/dental-implants-mexico">dental implants in Mexico</a>, <a href="/all-on-4-mexico">All-on-4 in Mexico</a> and <a href="/dental-crowns-mexico">crowns and bridges in Mexico</a>.</p>
+      </div>
+      <Facts title="Get your own price" items={[{ label: 'Free quote', value: 'Usually within 1–2 business days' }, { label: 'Cost to you', value: '$0, no referral fee' }, { label: 'Prices confirmed', value: PRICES_CONFIRMED }]} />
+      <div class="body prose">
+        <h2>The Playa del Carmen package</h2>
+        <p>Our most popular offer is a fixed price for full-arch implants at our partner clinic in <a href="/playa-del-carmen">Playa del Carmen</a>:</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col">Package</th><th scope="col">One arch</th><th scope="col">Both arches</th></tr></thead>
+          <tbody><tr><th scope="row">All-on-4</th><td class="mx">$11,500</td><td class="mx">$22,000</td></tr><tr><th scope="row">All-on-6</th><td class="mx">$13,500</td><td class="mx">$25,000</td></tr></tbody>
+        </table></div>
+        <p>It’s one price, whatever your plan needs: the CT scan, anesthesiologist and IV sedation, extractions, bone grafting, a sinus lift if needed, temporary teeth, final zirconia teeth, private Cancún Airport transfers, rides to every appointment and a $250 hotel credit. Flights and the rest of your hotel aren’t included. Border clinics may match the treatment price; it isn’t guaranteed.</p>
+
+        <h2>How bridges on implants are priced</h2>
+        <p>A bridge is priced by its parts: each implant with its abutment and crown is $1,800–2,200, and each other unit (a crown on an anchor tooth, or a replacement tooth) is about $500–550.</p>
+        <p><strong>Example:</strong> three missing teeth in a row, replaced with one implant and a 5-unit bridge (the implant crown, two anchor crowns and two replacement teeth), comes to about $3,800–4,400 in Mexico.</p>
+
+        <h2>What your quote includes</h2>
+        <p>Two quotes that look far apart may not cover the same things. Ours spell out exactly what’s included, so you know the full price before you travel. Before comparing any quotes, ask whether each one includes:</p>
+        <ul>
+          <li>The CT scan and x-rays</li>
+          <li>Anesthesiologist fees, if you’ll be sedated</li>
+          <li>Extractions, bone grafting or a sinus lift, if you need them</li>
+          <li>The abutment and crown, not just the implant post</li>
+          <li>Temporary teeth while you heal</li>
+          <li>Follow-up visits, and the written guarantee</li>
+        </ul>
+        <p>Not included: flights, hotel (apart from the Playa package’s credit), meals and personal expenses.</p>
+
+        <h2>Why prices are lower in Mexico</h2>
+        <p>The savings come from lower costs, not cheaper treatment. Rent, staff salaries and lab fees are far lower in Mexico. Several of our partner clinics also have their own dental labs, which saves time and money. Our partner clinics use the same major implant brands US dentists use, such as Straumann and Neodent, with 3D CT scans and digital planning.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="bg-card bline sec" aria-labelledby="pay">
+    <div class="wrap">
+      <h2 id="pay">How payment works</h2>
+      <p class="mt">You pay the clinic directly for your treatment. Full-arch implant treatment is done in two phases, and you pay for each phase when it’s done: the surgical phase on your first trip, and the balance 3 to 6 months later when your permanent teeth go on.</p>
+      <ul class="grid g4 mt2 plain">{pay.map((p) => <li class="card"><h3>{p.t}</h3><p>{p.b}</p></li>)}</ul>
+      <p class="mt"><strong>Insurance and financing:</strong> read <a href="/guides/dental-insurance-mexico">will my dental insurance cover treatment in Mexico?</a> and <a href="/guides/financing-dental-care">paying for dental work in Mexico</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow">
+      <Faq items={faqs} title="Price questions" />
+      <div class="mt2"><Disclosure /></div>
+    </div>
+  </section>
+
+  <CtaBand title="Want a price for your own treatment?" body="Send us your x-rays or treatment plan and the dentist will give you their own written plan and price." />
+</BaseLayout>

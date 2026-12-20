@@ -1,77 +1,29 @@
 ---
 import { NAV, CONTACT } from '../data/content';
-
-const path = Astro.url.pathname;
-const isActive = (href: string) => path === href || path.startsWith(href);
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const current = (href: string): 'page' | undefined => (path === href || path.startsWith(href + '/') ? 'page' : undefined);
+const links = NAV.map((n) => ({ ...n, current: current(n.href) }));
 ---
-
-<header class="bg-card border-b border-ink/10">
-  <div class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-4">
-    <a href="/" class="font-heading text-xl sm:text-2xl font-bold text-heading leading-tight">
-      Beyond Borders<span class="text-accent"> Dental</span>
-    </a>
-
-    <nav aria-label="Main" class="hidden xl:block">
-      <ul class="flex items-center gap-6 text-base">
-        {
-          NAV.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                class="py-2 whitespace-nowrap text-ink hover:text-heading aria-[current=page]:text-heading aria-[current=page]:font-semibold"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="flex items-center gap-3">
-      <a
-        href={CONTACT.phoneHref}
-        class="hidden sm:inline-flex items-center whitespace-nowrap rounded-card bg-action text-action-contrast font-semibold px-4 py-2.5 hover:opacity-90"
-      >
-        Call {CONTACT.phoneDisplay}
-      </a>
-
-      <!-- Mobile menu: works without JavaScript -->
-      <details class="xl:hidden relative group">
-        <summary
-          class="list-none cursor-pointer rounded-card border border-ink/20 px-4 py-2.5 font-semibold text-heading [&::-webkit-details-marker]:hidden"
-        >
-          <span class="group-open:hidden">Menu</span>
-          <span class="hidden group-open:inline">Close</span>
-        </summary>
-        <nav
-          aria-label="Main"
-          class="absolute right-0 mt-2 w-64 rounded-card bg-card shadow-lg border border-ink/10 z-40"
-        >
-          <ul class="py-2 text-lg">
-            <li><a href="/" class="block px-5 py-3 hover:bg-surface">Home</a></li>
-            {
-              NAV.map((item) => (
-                <li>
-                  <a href={item.href} class="block px-5 py-3 hover:bg-surface">
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-            <li><a href="/contact/" class="block px-5 py-3 hover:bg-surface">Contact us</a></li>
-            <li class="px-5 pt-2 pb-3">
-              <a
-                href={CONTACT.phoneHref}
-                class="block text-center rounded-card bg-action text-action-contrast font-semibold px-4 py-3"
-              >
-                Call {CONTACT.phoneDisplay}
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </details>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="/">Beyond Borders <span>Dental</span><small>Dental care in Mexico, with someone on your side</small></a>
+    <div class="hdr-desk">
+      <nav class="nav" aria-label="Main">
+        <ul>{links.map((n) => <li><a href={n.href} aria-current={n.current}>{n.label}</a></li>)}</ul>
+      </nav>
+      <a class="btn btn-action btn-sm" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
     </div>
+    <details class="menu">
+      <summary><span class="o">Menu</span><span class="c">Close</span></summary>
+      <nav class="nav" aria-label="Main menu">
+        <ul>
+          <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+          {links.map((n) => <li><a href={n.href} aria-current={n.current}>{n.label}</a></li>)}
+          <li><a href="/reviews" aria-current={current('/reviews')}>Reviews</a></li>
+          <li><a href="/contact" aria-current={current('/contact')}>Contact</a></li>
+        </ul>
+        <a class="btn btn-action" href="/free-quote">Get a free quote</a>
+      </nav>
+    </details>
   </div>
 </header>
