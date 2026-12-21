@@ -14,8 +14,10 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:pages": "node scripts/check-pages.mjs",
+    "check:content": "node scripts/check-content.mjs",
+    "photo:add": "node scripts/add-photo.mjs",
     "redirects": "node scripts/build-redirects.mjs",
-    "check:all": "astro check && npm run check:contrast && astro build && npm run check:seo && npm run check:pages"
+    "check:all": "astro check && npm run check:contrast && astro build && npm run check:seo && npm run check:pages && npm run check:content"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
@@ -24,6 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "wrangler": "^4.176.0"
   }

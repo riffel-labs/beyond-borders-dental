@@ -82,6 +82,7 @@ strong, b { font-weight: 700; }
 .bline { border-block: 1px solid var(--line); }
 .stack > * + * { margin-top: 1rem; }
 .lead { font-size: 1.15rem; }
+.photo { display: block; max-width: 100%; height: auto; margin-top: 1.5rem; border-radius: var(--radius-card); }
 @media (min-width: 48rem) { .lead { font-size: 1.25rem; } }
 .muted { color: var(--color-muted); }
 .small { font-size: 0.875rem; }

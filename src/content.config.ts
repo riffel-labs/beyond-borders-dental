@@ -20,6 +20,8 @@ const base = {
   faqs: z.array(faq).default([]),
   /** Copy written by Claude without a source doc from Terri: flagged on QA until she reviews it. */
   draft: z.boolean().default(false),
+  /** One photo under the heading: an id from src/assets/photos/photos.json (standards/images.md). */
+  photo: z.string().optional(),
   /** Last time the facts were checked. Shown on the page. */
   reviewed: z.coerce.date().default(new Date('2026-12-16')),
 };

@@ -1,0 +1,17 @@
+# Files that need Jason's approval before they reach qa or main.
+# The last matching line wins. A path with no name after it is open.
+# Explained in standards/editing.md.
+* @jriffel73
+
+# Open to Terri: words, prices, photos, page text, the to-do list.
+/src/content/
+/src/data/content.ts
+/src/pages/*.astro
+/src/assets/photos/
+/CONTENT-TODO.md
+
+# Locked again inside the open folders.
+/src/content/legal/ @jriffel73
+/src/pages/reviews.astro @jriffel73
+# The shared template [slug].astro (GitHub can't match square brackets, so *).
+/src/pages/*slug*.astro @jriffel73

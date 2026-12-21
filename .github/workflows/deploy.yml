@@ -48,6 +48,7 @@ jobs:
 
       - run: npm run check:seo
       - run: npm run check:pages
+      - run: npm run check:content
 
       - name: Deploy to Cloudflare Pages
         id: deploy
@@ -82,6 +83,4 @@ jobs:
 
   # TODO: quality gates to add later, run before deploy:
   #   - Lighthouse CI on mobile, fail below 95 in any category
-  #   - Link checker (e.g. lychee) over dist/
-  #   - Image size budget (fail on any image over ~300 KB)
   #   - Basic accessibility check (e.g. pa11y-ci / axe)

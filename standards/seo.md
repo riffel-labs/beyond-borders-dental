@@ -29,8 +29,8 @@ Measured with Google PageSpeed Insights, **mobile**, on the deployed page.
 
 - A change that drops any page below a target is not ready.
 - No client-side JavaScript unless truly needed (see `CLAUDE.md`).
-- Images through `astro:assets` with width and height set (prevents layout
-  shift). The top image of a page (the LCP image) loads eagerly with
+- Photos through the `Photo` component ([images.md](images.md)), which sets
+  width and height (prevents layout shift). The top image of a page (the LCP image) loads eagerly with
   `fetchpriority="high"`; everything below the fold loads lazily.
 - Fonts stay self-hosted, preloaded only if they are the LCP, with
   `font-display: swap`.
@@ -149,8 +149,7 @@ Monthly: check Search Console for errors and dropped pages. Refresh the top
 
 ## Not yet compliant (Dec 20, 2026)
 
-- No share image (`og:image`): this pass has no images at all
-  ([performance.md](performance.md)). Shares show a text card.
+- No share image (`og:image`) yet. Shares show a text card.
 - `Organization` has contact details but no logo or `sameAs` yet.
 - Articles are signed "The Beyond Borders Dental team" (Terri prefers not to
   be named). No dentist reviewer yet: waiting on Terri for a real name and

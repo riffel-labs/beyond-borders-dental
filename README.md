@@ -1,6 +1,6 @@
 # Beyond Borders Dental website
 
-Static site built with Astro and Tailwind CSS v4, deployed to Cloudflare Pages
+Static site built with Astro and hand-written CSS, deployed to Cloudflare Pages
 by GitHub Actions.
 
 | Environment | Branch | URL | Indexed by search engines |
@@ -34,7 +34,7 @@ Pages → Edit only) and `CLOUDFLARE_ACCOUNT_ID`.
 ## Search engine indexing
 
 Every environment is `noindex` with `robots.txt: Disallow: /` until launch.
-To launch: set the repo variable `SITE_LAUNCHED=true`
+To launch: set `LAUNCH_APPROVED = true` in `astro.config.mjs` and the repo variable `SITE_LAUNCHED=true`
 (`gh variable set SITE_LAUNCHED --body true`), then redeploy `main`. Only
 production becomes indexable, and a sitemap is added. Also update `SITE_URL` in
 `astro.config.mjs` if a custom domain is attached.
@@ -43,6 +43,8 @@ production becomes indexable, and a sitemap is added. Also update `SITE_URL` in
 
 `main` and `qa` are protected against force pushes and deletion, so history
 can't be rewritten. Changes go to `qa`; `qa` is merged into `main` to publish.
+Who may change what is in [standards/editing.md](standards/editing.md);
+`.github/CODEOWNERS` lists the files that need Jason's approval.
 
 ## Rolling back
 
