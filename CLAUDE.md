@@ -42,6 +42,9 @@ can change freely, what needs Jason, and what we never do.
    If GitHub says a review from Jason is needed, leave the pull request
    open, tell her in one plain sentence what is waiting and why, and stop.
    Never look for a way around it.
+   If `check:design` says something is locked, tell Terri why, and only if she
+   still wants it, run `npm run pages:lock` in the same pull request. That
+   file is Jason's, so the pull request then waits for him.
 4. When she says **"publish"**: open a pull request from `qa` into `main`
    titled "Publish: ..." with a plain list of what changed. Jason approves it.
    Tell her it's with him. (When Jason himself says "publish", merge it.)
@@ -60,7 +63,8 @@ The `standards/` folder holds the locked rules: color themes
 (`standards/themes.md`), typography (`standards/typography.md`), SEO
 (`standards/seo.md`), page weight (`standards/performance.md`: 50 KB goal,
 75 KB hard limit per page, no live-site JavaScript), photos
-(`standards/images.md`), wording (`standards/content.md`) and who may change
+(`standards/images.md`), layouts and Google titles (`standards/design.md`),
+wording (`standards/content.md`) and who may change
 what (`standards/editing.md`).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**

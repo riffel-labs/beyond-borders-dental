@@ -49,6 +49,8 @@ jobs:
       - run: npm run check:seo
       - run: npm run check:pages
       - run: npm run check:content
+      - run: npm run check:design
+      - run: npm run check:browser
 
       - name: Deploy to Cloudflare Pages
         id: deploy
@@ -80,7 +82,3 @@ jobs:
             echo "- Branch address: $alias"
             echo "- This exact deploy: ${{ steps.deploy.outputs.url }}"
           } >> "$GITHUB_STEP_SUMMARY"
-
-  # TODO: quality gates to add later, run before deploy:
-  #   - Lighthouse CI on mobile, fail below 95 in any category
-  #   - Basic accessibility check (e.g. pa11y-ci / axe)

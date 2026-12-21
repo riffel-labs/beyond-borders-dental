@@ -42,7 +42,7 @@ beats clever. `npm run check:content` enforces the lines marked **(auto)**.
 - At least 250 words, and not a copy of another page with the city or
   treatment swapped. **(auto)**
 - At most 5 new pages waiting for Jason at a time. **(auto)** He adds the
-  finished ones to `seo/locked-addresses.txt`.
+  finished ones by approving `npm run pages:lock`.
 - Something Claude wrote that Terri hasn't read yet keeps `draft: true` and is
   listed in `CONTENT-TODO.md`. Remove it only when she says she has read it.
 - Facts about borders, passports, taxes, insurance or medicine need a link to

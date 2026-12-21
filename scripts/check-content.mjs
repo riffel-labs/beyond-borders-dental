@@ -11,7 +11,7 @@ const DIST = 'dist';
 const PHONE = '7209548905';
 const EMAIL = 'ask@beyondbordersdental.com';
 const MIN_WORDS = 250;     // guides, treatments, cities
-const MAX_NEW_PAGES = 5;   // pages not yet in seo/locked-addresses.txt
+const MAX_NEW_PAGES = 5;   // pages not yet in seo/locked-pages.json
 const MAX_OVERLAP = 0.45;  // share of a page's 8-word runs found on one other page
 const errors = [];
 
@@ -86,11 +86,11 @@ const approved = new Set(quotes(info.get('/reviews')?.main ?? ''));
 for (const [path, { main }] of info) for (const q of quotes(main)) if (!approved.has(q)) errors.push(`${path}: quote "${q.slice(0, 60)}" isn't on the reviews page`);
 
 // ---------- 2. Addresses, thin pages, copied pages ----------
-const locked = readFileSync('seo/locked-addresses.txt', 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+const locked = Object.keys(JSON.parse(readFileSync('seo/locked-pages.json', 'utf8')).pages);
 const redirected = new Set(readFileSync('public/_redirects', 'utf8').split('\n').map((l) => l.split(/\s+/)[0]));
 for (const a of locked) if (!info.has(a) && !redirected.has(a)) errors.push(`${a}: this page was removed or renamed with no redirect. Google and old links still point there`);
 const fresh = [...info.keys()].filter((p) => p !== '/404' && !locked.includes(p));
-if (fresh.length > MAX_NEW_PAGES) errors.push(`${fresh.length} new pages at once (limit ${MAX_NEW_PAGES}): ${fresh.join(', ')}. Google treats mass-made pages as spam; Jason adds finished ones to seo/locked-addresses.txt`);
+if (fresh.length > MAX_NEW_PAGES) errors.push(`${fresh.length} new pages at once (limit ${MAX_NEW_PAGES}): ${fresh.join(', ')}. Google treats mass-made pages as spam; Jason approves finished ones (npm run pages:lock)`);
 if (fresh.length) console.log(`New pages, not yet locked: ${fresh.join(', ')}`);
 
 const longPages = ['guides', 'treatments', 'cities'].flatMap((c) => readdirSync(`src/content/${c}`).filter((f) => f.endsWith('.md')).map((f) => (c === 'guides' ? '/guides/' : '/') + f.slice(0, -3)));

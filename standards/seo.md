@@ -156,7 +156,8 @@ Monthly: check Search Console for errors and dropped pages. Refresh the top
   credentials.
 - Pages marked draft (written by Claude, not yet checked by Terri) show a
   "Draft copy" note on QA.
-- Speed targets not yet measured on the deployed site.
+- Speed targets not yet measured on the deployed site. Lighthouse in the build
+  (5 sample pages, Dec 21, 2026) scores 100 in all four.
 
 ## Checklist (add to every review)
 

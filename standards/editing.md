@@ -6,9 +6,8 @@ without being able to break anything that matters.
 
 GitHub enforces this through `.github/CODEOWNERS`: a change to a locked file
 waits for Jason's approval. If this page and that file disagree, fix it with
-Jason. One gap GitHub can't see: the order of sections on the home and other
-hand-built pages sits in the same files as their words. Claude treats that
-arrangement as layout and asks Jason before changing it.
+Jason. Hand-built pages (home, about, prices...) keep words and layout in the
+same file, so `npm run check:design` guards their layout ([design.md](design.md)).
 
 ## Terri can change these freely
 
@@ -29,6 +28,8 @@ Claude may prepare the change, but it waits for his approval on GitHub.
 |---|---|
 | Publishing to the live site | Second pair of eyes |
 | Colors, fonts, sizes, spacing, layout, header, footer | Tested for contrast, phones and older eyes |
+| Menu and footer links; sections on hand-built pages | The layout is locked ([design.md](design.md)) |
+| A page's Google title or main heading, or cutting over 30% of it | Rankings |
 | Phone, email, WhatsApp number | One wrong digit loses every lead |
 | The "how we're paid" wording | Legal exposure |
 | Privacy, terms, cancellation and SMS pages | Legal text |

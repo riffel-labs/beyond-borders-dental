@@ -10,6 +10,7 @@ change here.
 | [typography.md](typography.md) | Font, sizes, spacing, line length, links, buttons, readability |
 | [seo.md](seo.md) | Search and sharing: speed targets, page header tags, structured data, addresses, content, trust |
 | [performance.md](performance.md) | Page weight budgets (50 KB goal, 75 KB limit), fonts, no JavaScript |
+| [design.md](design.md) | Page layouts, menu, Google titles, readability limits, browser tests |
 | [images.md](images.md) | Photos: which are allowed, permission, size, how to add one |
 | [content.md](content.md) | Wording: claims, prices, clinics, reviews, privacy, new pages |
 | [editing.md](editing.md) | Who may change what: Terri, Jason, nobody |
@@ -44,12 +45,13 @@ Before you say a change is ready, check it against each standard:
    [performance.md](performance.md) is done.
 10. Content and photos: `npm run check:content` passes, and the checklists in
     [content.md](content.md) and [images.md](images.md) are done.
-11. In your reply, say which standards you checked and anything that does not
+11. Design: `npm run check:design` and `npm run check:browser` pass.
+12. In your reply, say which standards you checked and anything that does not
    comply yet.
 
 Automatic checks in the deploy workflow: `astro check`,
-`npm run check:contrast`, `npm run check:seo`, `npm run check:pages` and
-`npm run check:content`.
+`npm run check:contrast`, `npm run check:seo`, `npm run check:pages`,
+`npm run check:content`, `npm run check:design` and `npm run check:browser`.
 `npm run check:all` runs them all locally. Everything else is a manual review.
 
 ## Adding a standard
