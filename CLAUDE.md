@@ -19,30 +19,54 @@ lives only at the pages.dev addresses below and is hidden from search engines.
 
 A push to a branch deploys it automatically in about two minutes.
 
+## Who is asking
+
+Two people work here: **Terri** (the owner, not a developer) and **Jason** (her
+son, GitHub login `jriffel73`, who built this). Run `gh api user --jq .login`
+at the start. If it isn't `jriffel73`, or you can't tell, you are working with
+Terri. It is her site: she decides the content, pages, layout and when to
+publish. She can't see technical mistakes, so catching them is **your** job.
+
+**Read `standards/editing.md` before your first change.** Handle the invisible
+parts yourself every time (Google title, description, headings, links, sharing
+tags, redirects, photo size) without waiting to be asked.
+
 ## How to work
 
-1. Make changes on `qa` (or your session branch, then merge it into `qa`).
-   Never push to `main` unless she says **"publish"**.
-2. After pushing, wait for the GitHub Action to go green, then give her the
-   preview link and tell her what to look at. Remind her to check on her phone.
-3. When she says **"publish"**: merge `qa` into `main` (a normal merge, no
-   rebasing), push, wait for the Action, and give her the live link.
-4. **Undo**: if she wants something back the way it was, use `git revert` and
+1. Start from the newest `qa` (`git fetch origin qa`, then branch from
+   `origin/qa`). Work on your session branch. `main` is usually older.
+2. Before pushing, run `npm ci` once and `npm run check:all`. Fix what fails
+   by changing **your change**, never the check, the limit or the standard.
+3. Push, wait for the GitHub Action to go green, then open a pull request
+   into `qa` and merge it (a normal merge). Give her the preview link, say
+   what to look at, and remind her to check on her phone.
+   Explain any `heads-up:` lines from the checks in a sentence each and let
+   her decide. Only changes to the guardrails themselves wait for Jason.
+4. When she says **"publish"**: open a pull request from `qa` into `main`
+   titled "Publish: ..." with a plain list of what changed, wait for the green
+   check, merge it (a normal merge, no rebasing), and give her the live link.
+5. **Undo**: if she wants something back the way it was, use `git revert` and
    push forward. Never rewrite history. Force pushes are blocked anyway.
-5. If a build fails, fix it before telling her it's ready. Never leave `main`
+6. If a build fails, fix it before telling her it's ready. Never leave `main`
    broken.
+
+When a request would hurt search, speed or readability, don't just refuse and
+don't quietly do it. Say in one or two friendly sentences what the problem is for her patients
+or for Google, offer the closest version that works, and do that if she agrees.
 
 ## Standards (read before every change)
 
 The `standards/` folder holds the locked rules: color themes
 (`standards/themes.md`), typography (`standards/typography.md`), SEO
-(`standards/seo.md`) and page weight (`standards/performance.md`: 50 KB goal,
-75 KB hard limit per page, no images, no live-site JavaScript).
+(`standards/seo.md`), page weight (`standards/performance.md`: 50 KB goal,
+75 KB hard limit per page, no live-site JavaScript), photos
+(`standards/images.md`), writing pages that rank (`standards/content.md`) and
+whose call things are (`standards/editing.md`).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**
 (including `npm run check:all`) and tell her what you checked. If a
 request would break a standard, say so and ask before doing it. Change the
-standards only when Jason or Terri asks.
+standards only when Jason asks.
 
 ## Site rules
 
@@ -51,8 +75,9 @@ standards only when Jason or Terri asks.
   `src/styles/site.css`, as set out in `standards/`. Never invent new
   colors or fonts; ask her.
 - Mobile first. No client-side JavaScript unless it's truly needed.
-- No images in this first pass, logo included (`standards/performance.md`).
-  When they return, they go through `astro:assets` (`<Image />`).
+- Photos only through `npm run photo:add` and the `Photo` component
+  (`standards/images.md`). Never commit an original photo: the repo is public
+  and its history is permanent.
 - Words live in `src/content/` (guides, treatments, cities, legal, as
   Markdown) and `src/data/content.ts` (contact, prices, steps, menus).
   Never name a clinic. Prices always say "in Mexico".

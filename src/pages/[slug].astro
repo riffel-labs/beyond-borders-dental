@@ -10,6 +10,7 @@ import Crumbs from '../components/Crumbs.astro';
 import Facts from '../components/Facts.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
+import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveRelated } from '../lib/routes';
 
@@ -53,6 +54,7 @@ const reviewed = d.reviewed.toLocaleDateString('en-US', { month: 'long', year: '
             <Crumbs items={crumbs} />
             <h1>{d.title}</h1>
             {'lead' in d && <p class="lead mt">{d.lead}</p>}
+            {d.photo && <Photo id={d.photo} top />}
           </div>
           {'glance' in d && <Facts items={d.glance} />}
           <div class="body">

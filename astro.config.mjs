@@ -13,8 +13,12 @@ const SITE_ENV = process.env.SITE_ENV ?? 'preview';
 // Search engines may index the site ONLY when this is a prod build AND the
 // site has been deliberately launched. Until then every environment is
 // noindex so this proof of concept never competes with the existing site.
+// Two switches, both needed: the GitHub variable can be changed by anyone who
+// can push, so LAUNCH_APPROVED (this file, locked to Jason in
+// .github/CODEOWNERS) is the one that really protects the launch.
+const LAUNCH_APPROVED = false;
 const SITE_LAUNCHED = process.env.SITE_LAUNCHED === 'true';
-const INDEXABLE = SITE_ENV === 'prod' && SITE_LAUNCHED;
+const INDEXABLE = SITE_ENV === 'prod' && SITE_LAUNCHED && LAUNCH_APPROVED;
 
 // The public address of the site. Change this one value when a real domain
 // is attached.
