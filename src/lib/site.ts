@@ -10,8 +10,8 @@ export const SITE = {
   foundingDate: '2016',
 } as const;
 
-/** Absolute URL for a site path, without a trailing slash (our one address style). */
+/** Absolute URL for a site path: no .html, no trailing slash (our one address style). */
 export function abs(path: string, site: URL | undefined): string {
-  const u = new URL(path, site);
+  const u = new URL(path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, ''), site);
   return u.pathname === '/' ? u.href : u.href.replace(/\/$/, '');
 }

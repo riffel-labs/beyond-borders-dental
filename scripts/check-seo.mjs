@@ -47,6 +47,7 @@ for (const file of await htmlFiles(DIST)) {
   const t = all(html, /<title>([^<]*)<\/title>/gi).map((m) => decode(m[1]));
   if (t.length !== 1) err(`needs exactly one <title> (found ${t.length})`);
   else {
+    if (t[0].length < 20) err(`title too short (${t[0].length}): "${t[0]}". Say what the page is about`);
     if (t[0].length > 65) err(`title too long (${t[0].length} > 65): "${t[0]}"`);
     titles.set(t[0], [...(titles.get(t[0]) ?? []), page]);
   }
@@ -61,7 +62,14 @@ for (const file of await htmlFiles(DIST)) {
 
   const canon = all(html, /<link[^>]*rel="canonical"[^>]*>/gi);
   if (canon.length !== 1) err(`needs exactly one canonical (found ${canon.length})`);
-  else if (!/href="https:\/\//.test(canon[0][0])) err('canonical must be an absolute https address');
+  else {
+    const href = canon[0][0].match(/href="([^"]*)"/)?.[1] ?? '';
+    const want = '/' + page.replace(/\.html$/, '').replace(/^index$/, '');
+    if (!/^https:\/\//.test(href) || new URL(href).pathname !== want) err(`canonical is "${href}", must be the page's own address (${want})`);
+    if (meta(html, 'property', 'og:url')[0] !== href) err('og:url (sharing) differs from the canonical');
+  }
+  if (t[0] && meta(html, 'property', 'og:title')[0] !== t[0]) err('og:title (sharing) differs from the title');
+  if (meta(html, 'property', 'og:description')[0] !== d[0]) err('og:description (sharing) differs from the description');
 
   for (const p of ['og:type', 'og:title', 'og:description', 'og:url', 'og:site_name'])
     if (meta(html, 'property', p).length !== 1) err(`missing ${p}`);
@@ -73,6 +81,10 @@ for (const file of await htmlFiles(DIST)) {
   for (const m of ld) {
     try { JSON.parse(m[1]); } catch { err('JSON-LD does not parse'); }
   }
+  const types = ld.map((m) => m[1]).join();
+  if (!types.includes('"Organization"')) err('structured data has no Organization');
+  if (page !== 'index.html' && !types.includes('"BreadcrumbList"')) err('structured data has no BreadcrumbList (pass crumbs to BaseLayout)');
+  if (page.startsWith('guides/') && !types.includes('"Article"')) err('guide has no Article structured data');
 
   const h1 = all(html, /<h1[\s>]/gi).length;
   if (h1 !== 1) err(`needs exactly one <h1> (found ${h1})`);

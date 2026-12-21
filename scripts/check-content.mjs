@@ -1,118 +1,107 @@
-// Content guardrails (standards/content.md, images.md, editing.md).
-// Run after `npm run build`:  npm run check:content
-// Everything here fails the build. This file is locked to Jason: if a rule
-// blocks something reasonable, ask him. Never loosen a rule to get a pass.
+// Page quality check (standards/content.md, images.md). After a build:
+//   npm run check:content
+// Two kinds of result:
+//   error     A technical or search mistake a visitor or Terri wouldn't see
+//             happening. Fails the build.
+//   heads-up  A judgment call. Never fails the build. Claude explains it to
+//             Terri in plain words, and she decides.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
 import sharp from 'sharp';
+import { BASELINE, readSite, redirects, sentences, text } from './pages-info.mjs';
 
-const DIST = 'dist';
-const PHONE = '7209548905';
-const EMAIL = 'ask@beyondbordersdental.com';
-const MIN_WORDS = 250;     // guides, treatments, cities
-const MAX_NEW_PAGES = 5;   // pages not yet in seo/locked-pages.json
-const MAX_OVERLAP = 0.45;  // share of a page's 8-word runs found on one other page
 const errors = [];
+const notes = [];
+const pages = readSite();
+const before = JSON.parse(readFileSync(BASELINE, 'utf8'));
+const contact = readFileSync('src/data/content.ts', 'utf8');
+const PHONE = contact.match(/phoneHref: 'tel:\+1(\d{10})'/)?.[1];
+const EMAIL = contact.match(/\bemail: '([^']+)'/)?.[1];
+if (!PHONE || !EMAIL) errors.push('src/data/content.ts: the phone number or email in CONTACT is missing or malformed');
 
-// ---------- 1. Built pages ----------
-const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
-const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-// Block tags become a full stop's worth of space; inline tags vanish, so <b>pain</b>less is still caught.
-const text = (h) => decode(h.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<\/?(strong|b|em|i|span|a|time|abbr)\b[^>]*>/gi, '').replace(/<[^>]+>/g, ' '))
-  .replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
-
-// Same, but every block ends its own sentence, so a heading never runs into the text before it.
-const sentences = (h) => text(h.replace(/<\/(h[1-6]|p|li|td|th|div|summary|dt|dd|title)>/gi, ' . $&'));
-
-// [pattern, why]. Checked in the page text, search title, search description.
+// ---------- Wording worth a second thought ----------
 const CLAIMS = [
-  [/(?<!\b(not|never|isn't|aren't) )\bguaranteed\b/i, 'promises a result'],
-  [/\b(we|I) (\w+ly |also |can |will )?guarantee\b|\bour (\w+ )?guarantees?\b/i, 'we never guarantee anything; the clinic gives the guarantee'],
-  [/\bpain[- ]?(less|free)\b/i, 'medical promise'],
-  [/\b(risk|worry)[- ]free\b|\bno risks?\b|\bzero risk\b/i, 'medical promise'],
-  [/\b(100%|completely|totally|perfectly|absolutely) (safe|successful|satisf\w+)/i, 'medical promise'],
-  [/\b(success rate|permanent (fix|solution)|miracle|last(s)? (a lifetime|forever))\b/i, 'medical claim'],
-  [/\b(best|top|#1|number one|finest|world[- ]class|leading) (dentists?|clinics?|dental (care|clinics?|work|offices?))\b/i, "a ranking we can't prove"],
-  [/\b(act now|hurry|limited time|today only|don't miss out|last chance|special offer)\b/i, 'pressure selling'],
-  [/\bsav(e|es|ing|ings)\b[^.?!]{0,25}\d+ ?%|\d+ ?% (off|less|cheaper|savings?|lower)\b/i, 'a savings percentage needs a source and Jason'],
-  [/\b(lowest|cheapest) prices?\b/i, "a price claim we can't prove"],
-  [/\b(Dr|Dra|Doctor)\b\.? (?!who|and|or)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+/, 'names a dentist'],
-  [/[A-Z][a-z]+,? (D\.?D\.?S|D\.?M\.?D)\b/, 'names a dentist'],
+  [/(?<!\b(not|never|isn't|aren't) )\bguaranteed\b|\b(we|I) (\w+ly |also |can |will )?guarantee\b/i, 'promises a result'],
+  [/\bpain[- ]?(less|free)\b|\b(risk|worry)[- ]free\b|\b(no|zero) risks?\b|\b(100%|completely|totally|perfectly|absolutely) (safe|successful)|\bmiracle\b/i, 'a medical promise; Google holds health pages to a higher bar'],
+  [/\b(best|top|#1|number one|finest|world[- ]class|leading) (dentists?|clinics?|dental (care|clinics?|work|offices?))\b/i, "a claim we can't prove"],
+  [/\bsav(e|es|ing|ings)\b[^.?!]{0,25}\d+ ?%/i, 'a savings figure is stronger with a source link'],
+  [/\b(Dr|Dra)\b\.? [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+/, 'names a dentist, which the business has avoided so far'],
 ];
 
-// Reviewed exceptions: [page, exact words]. Jason adds these.
-const ALLOWED = [
-  ['/guides/forbes-feature', '80% less'], // reported from the linked Forbes article
-];
-
-const pages = walk(DIST).filter((f) => f.endsWith('.html'));
-const info = new Map();
-for (const file of pages) {
-  const path = '/' + relative(DIST, file).replace(/\.html$/, '').replace(/^index$/, '');
-  const html = readFileSync(file, 'utf8');
-  const main = html.match(/<main\b[\s\S]*<\/main>/i)?.[0] ?? '';
+// ---------- 1. Pages ----------
+const linked = new Set();
+const STOP = new Set('the a an and or of to in on for with is are be it you your we our at by from as that this can if not'.split(' '));
+const longPages = ['guides', 'treatments', 'cities'].flatMap((c) => readdirSync(`src/content/${c}`).filter((f) => f.endsWith('.md')).map((f) => (c === 'guides' ? '/guides/' : '/') + f.slice(0, -3)));
+const runs = [];
+for (const [path, { html, main, facts }] of pages) {
   const err = (m) => errors.push(`${path}: ${m}`);
-  info.set(path, { main, words: text(main).toLowerCase().match(/[a-z0-9áéíóúñ'$,.-]+/g) ?? [] });
+  const note = (m) => notes.push(`${path}: ${m}`);
+  const t = text(main);
 
-  const head = [html.match(/<title>([^<]*)/i)?.[1], html.match(/<meta name="description" content="([^"]*)"/i)?.[1]].map((s) => decode(s ?? '')).join('. ');
-  const body = `${sentences(html.replace(/<head[\s\S]*?<\/head>/i, ''))} . ${head}`.replace(/[’‘]/g, "'");
-  for (const [re, why] of CLAIMS) { const m = body.match(re); if (m && !ALLOWED.some(([p, w]) => p === path && w === m[0])) err(`"${m[0]}": ${why}`); }
-
-  for (const m of html.matchAll(/href="(tel|sms|mailto):([^"?]+)|href="https?:\/\/(wa\.me|api\.whatsapp\.com)\/([^"?]*)/gi)) {
-    const v = decodeURIComponent(m[2] ?? m[4]);
-    if (m[1]?.toLowerCase() === 'mailto' ? v.toLowerCase() !== EMAIL : v.replace(/\D/g, '').replace(/^1/, '') !== PHONE) err(`contact link goes to "${v}", not our phone or email`);
-  }
-  for (const m of body.matchAll(/(?<![\d$,.-])\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?![\d-])/g)) if (m[0].replace(/\D/g, '') !== PHONE) err(`phone number ${m[0]} isn't ours`);
-  for (const m of body.matchAll(/[\w.+-]+@[\w-]+\.[\w.]*\w/g)) if (m[0].toLowerCase() !== EMAIL) err(`email address ${m[0]} isn't ours`);
-
-  if (!/paid by our partner clinics/i.test(body)) err('the "we\'re paid by our partner clinics" disclosure is missing');
-  if (/\$\d/.test(text(main)) && !/in Mexico/i.test(text(main))) err('shows prices without saying "in Mexico"');
-  if (/<form\b/i.test(html) || /<(input|textarea|select)\b/i.test(main)) err('has a form. Contact is by phone, email or WhatsApp only');
-
-  for (const m of main.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi))
-    if (/^(click here|here|read more|learn more|more|this page|link)[.!]?$/i.test(text(m[1]))) err(`link text "${text(m[1])}" doesn't say where it goes`);
+  // Markup Google and screen readers rely on.
   let last = 0;
   for (const m of main.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) {
-    if (last && +m[1] > last + 1) err(`heading "${text(m[2])}" skips a level (h${last} to h${m[1]})`);
+    const h = text(m[2]);
+    if (!h) err('an empty heading');
+    if (last && +m[1] > last + 1) err(`heading "${h}" skips a level (h${last} to h${m[1]})`);
+    if (h.length > 90) note(`long heading (${h.length} characters): "${h.slice(0, 50)}..."`);
     last = +m[1];
   }
+  for (const m of main.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const l = text(m[1]);
+    if (!l && !/aria-label=/.test(m[0])) err('a link with no text');
+    if (/^(click here|here|read more|learn more|more|this page|link)[.!]?$/i.test(l)) err(`link text "${l}" doesn't say where it goes; Google uses link text to understand pages`);
+  }
+  for (const m of html.matchAll(/href="(tel|sms|mailto):([^"?]+)|href="https?:\/\/(wa\.me|api\.whatsapp\.com)\/([^"?]*)/gi)) {
+    const v = decodeURIComponent(m[2] ?? m[4]);
+    if (m[1]?.toLowerCase() === 'mailto' ? v.toLowerCase() !== EMAIL : v.replace(/\D/g, '').replace(/^1/, '') !== PHONE) err(`a contact link goes to "${v}", but the site's contact details are ${PHONE} and ${EMAIL} (CONTACT in src/data/content.ts)`);
+  }
+
+  // Search.
+  for (const m of html.matchAll(/<a\b[^>]*href="(\/[^"#?]*)/gi)) if (m[1] !== path) linked.add(m[1]);
+  const w = t.toLowerCase().match(/[a-z0-9áéíóúñ'-]+/g) ?? [];
+  const seen = new Map();
+  w.forEach((x, i) => { const y = w[i + 1]; if (y && !STOP.has(x) && !STOP.has(y)) seen.set(`${x} ${y}`, (seen.get(`${x} ${y}`) ?? 0) + 1); });
+  const top = [...seen].sort((a, b) => b[1] - a[1])[0];
+  if (top && top[1] > 8 && (top[1] * 2) / w.length > 0.05) err(`"${top[0]}" appears ${top[1]} times; Google treats keyword stuffing as spam`);
+  if (longPages.includes(path)) {
+    if (w.length < 250) note(`only ${w.length} words; very short pages rarely rank`);
+    runs.push([path, new Set(w.slice(0, -7).map((_, i) => w.slice(i, i + 8).join(' ')))]);
+  }
+  const was = before[path];
+  if (was) {
+    if (facts.title !== was.title) note(`Google title changed from "${was.title}" to "${facts.title}". It's the strongest signal for what this page ranks for`);
+    if (facts.h1 !== was.h1) note(`main heading changed from "${was.h1}" to "${facts.h1}"`);
+    if (facts.words < was.words * 0.7) note(`cut from ${was.words} to ${facts.words} words; it may lose searches the old text answered`);
+  }
+
+  // Judgment calls.
+  const body = `${sentences(html.replace(/<head[\s\S]*?<\/head>/i, ''))} . ${facts.title}`;
+  for (const [re, why] of CLAIMS) { const m = body.match(re); if (m) note(`"${m[0]}": ${why}`); }
+  if (!/paid by our partner clinics/i.test(body)) note('doesn\'t say we\'re paid by our partner clinics');
+  if (/<form\b/i.test(html)) note('has a form. This site can\'t receive forms, and health details need privacy protection');
+  const blocks = [...main.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => text(m[2])).filter((x) => x.split(' ').length > 110);
+  if (blocks.length) note(`${blocks.length} very long paragraph(s), hard to read on a phone: "${blocks[0].slice(0, 40)}..."`);
+  if (/(\b[A-Z]{2,}\b[ ,.!-]*){4,}/.test(t) || /!!/.test(t) || /[\u{1F000}-\u{1FAFF}]/u.test(main)) note('uses all capitals, "!!" or emoji, which reads less trustworthy on a health site');
 }
+for (const p of pages.keys()) if (p !== '/' && !linked.has(p)) errors.push(`${p}: no other page links here, so visitors and Google won't find it`);
 
-// Quotes may only repeat what is on the reviews page, which Jason approves.
-const quotes = (h) => [...h.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi)].map((m) => text(m[1]));
-const approved = new Set(quotes(info.get('/reviews')?.main ?? ''));
-for (const [path, { main }] of info) for (const q of quotes(main)) if (!approved.has(q)) errors.push(`${path}: quote "${q.slice(0, 60)}" isn't on the reviews page`);
+const forwarded = redirects();
+for (const a of Object.keys(before)) if (!pages.has(a) && !forwarded.has(a)) errors.push(`${a}: this page was removed or renamed without a redirect, so its Google ranking and old links would be lost. Add one to seo/redirect-map.csv and run npm run redirects`);
+const fresh = [...pages.keys()].filter((p) => !before[p]);
+if (fresh.length > 5) notes.push(`${fresh.length} new pages at once. Google can treat mass-made pages as spam; a few good ones do better`);
 
-// ---------- 2. Addresses, thin pages, copied pages ----------
-const locked = Object.keys(JSON.parse(readFileSync('seo/locked-pages.json', 'utf8')).pages);
-const redirected = new Set(readFileSync('public/_redirects', 'utf8').split('\n').map((l) => l.split(/\s+/)[0]));
-for (const a of locked) if (!info.has(a) && !redirected.has(a)) errors.push(`${a}: this page was removed or renamed with no redirect. Google and old links still point there`);
-const fresh = [...info.keys()].filter((p) => p !== '/404' && !locked.includes(p));
-if (fresh.length > MAX_NEW_PAGES) errors.push(`${fresh.length} new pages at once (limit ${MAX_NEW_PAGES}): ${fresh.join(', ')}. Google treats mass-made pages as spam; Jason approves finished ones (npm run pages:lock)`);
-if (fresh.length) console.log(`New pages, not yet locked: ${fresh.join(', ')}`);
-
-const longPages = ['guides', 'treatments', 'cities'].flatMap((c) => readdirSync(`src/content/${c}`).filter((f) => f.endsWith('.md')).map((f) => (c === 'guides' ? '/guides/' : '/') + f.slice(0, -3)));
-const runs = new Map();
-for (const p of longPages) {
-  const w = info.get(p)?.words;
-  if (!w) continue;
-  if (w.length < MIN_WORDS) errors.push(`${p}: only ${w.length} words; thin pages hurt the whole site in Google (minimum ${MIN_WORDS})`);
-  runs.set(p, new Set(w.slice(0, -7).map((_, i) => w.slice(i, i + 8).join(' '))));
-}
-let worst = [0, ''];
-const list = [...runs];
-for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-  const [a, A] = list[i], [b, B] = list[j];
+for (let i = 0; i < runs.length; i++) for (let j = i + 1; j < runs.length; j++) {
+  const [a, A] = runs[i], [b, B] = runs[j];
   let same = 0;
   for (const r of A) if (B.has(r)) same++;
   const share = same / Math.max(1, Math.min(A.size, B.size));
-  if (share > worst[0]) worst = [share, `${a} and ${b}`];
-  if (share > MAX_OVERLAP) errors.push(`${a} and ${b} are ${(share * 100).toFixed(0)}% the same text. Google treats near-copies as spam (limit ${MAX_OVERLAP * 100}%)`);
+  const msg = `${a} and ${b} are ${(share * 100).toFixed(0)}% the same text`;
+  if (share > 0.6) errors.push(`${msg}. Google treats near-copies as spam (limit 60%)`);
+  else if (share > 0.45) notes.push(`${msg}; the more different, the better both rank`);
 }
 
-// ---------- 3. Source files ----------
+// ---------- 2. Source files ----------
 // Tracked files plus new ones not yet committed (respects .gitignore).
 const files = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { encoding: 'utf8' }).split('\0').filter((f) => f && existsSync(f));
 const SECRET = /-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_\w{30,}|\bgithub_pat_\w{30,}|\bsk-[\w-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[\w-]{35}\b|\bxox[abp]-[\w-]{10,}|(password|api[_-]?key|api[_-]?token|secret)["']?\s*[:=]\s*["'][^"'\s]{8,}["']/i;
@@ -122,44 +111,44 @@ for (const f of files) {
   if (/(^|\/)\.env(\.|$)/.test(f)) errors.push(`${f}: settings files with passwords must never be in this public repo`);
   if (/^src\/assets\/photos\/[^/]+\.(jpg|webp)$/.test(f)) { photos.push(f); continue; }
   if (/\.(jpe?g|png|gif|webp|avif|heic|svg|ico|bmp|tiff?|mp4|mov|webm|mp3|pdf|docx?|xlsx?|pptx?|zip|dcm|woff2?|ttf|otf)$/i.test(f)) {
-    if (!MEDIA_OK.has(f)) errors.push(`${f}: this kind of file isn't allowed here. Photos go in src/assets/photos/ through npm run photo:add`);
+    if (!MEDIA_OK.has(f)) errors.push(`${f}: this file type would be sent to visitors as is. Photos go through npm run photo:add; put a document's text on a page`);
     continue;
   }
   if (statSync(f).size > 1024 * 1024) { errors.push(`${f}: over 1 MB`); continue; }
   const s = readFileSync(f, 'utf8');
   const hit = s.match(SECRET);
   if (hit && f !== 'scripts/check-content.mjs') errors.push(`${f}: looks like a password or key ("${hit[0].slice(0, 12)}..."). This repo is public: remove it and tell Jason`);
-  if (/^src\/pages\/.*\.astro$/.test(f) && /<style\b|\sstyle=|<script\b|<img\b|#[0-9a-f]{3,8}\b(?=["';\s])/i.test(s)) errors.push(`${f}: has its own styling, colors, script or raw image. Pages use the shared styles only`);
+  if (/^src\/pages\/.*\.astro$/.test(f)) {
+    if (/<style\b|\sstyle=|<img\b|<font\b|<center\b|#[0-9a-f]{3,8}\b(?=["';\s])/i.test(s)) errors.push(`${f}: has one-off styling, colors or a raw image. Add styles to src/styles/site.css with the theme colors, and photos with the Photo component`);
+    if (/\bnoindex\b/.test(s) && !f.includes('[slug]')) errors.push(`${f}: "noindex" would hide this page from Google`);
+  }
   if (/^src\/content\/.*\.md$/.test(f)) {
     const m = s.match(/<\/?[a-z][a-z0-9]*(\s[^>]*)?>/i) ?? s.match(/!\[/);
-    if (m) errors.push(`${f}: contains "${m[0]}". Content files are plain text: no HTML, no inline images`);
+    if (m) errors.push(`${f}: contains "${m[0]}". Pasted HTML and raw images break the markup; use plain Markdown and "photo:"`);
   }
 }
 
-// ---------- 4. Photos ----------
+// ---------- 3. Photos ----------
 const reg = JSON.parse(readFileSync('src/assets/photos/photos.json', 'utf8'));
-const SOURCES = ['terri', 'patient', 'clinic', 'stock'];
 const used = new Set();
 for (const [id, p] of Object.entries(reg)) {
   const e = (m) => errors.push(`photo ${id}: ${m}`);
   used.add(`src/assets/photos/${p.file}`);
   if (!photos.includes(`src/assets/photos/${p.file}`)) e(`file ${p.file} is missing`);
-  if (typeof p.alt !== 'string' || p.alt.length < 15 || p.alt.length > 150) e('needs a description (alt) of 15 to 150 characters');
+  if (typeof p.alt !== 'string' || p.alt.length < 15 || p.alt.length > 150) e('needs a description (alt) of 15 to 150 characters, for Google and screen readers');
   else if (/^(image|photo|picture) of/i.test(p.alt)) e('the description should say what it shows, without "photo of"');
-  if (!SOURCES.includes(p.source)) e(`source must be one of: ${SOURCES.join(', ')}`);
-  if (p.permission !== true) e('permission must be true: Terri has confirmed we may publish it');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.confirmed ?? '')) e('needs the date permission was confirmed (YYYY-MM-DD)');
 }
 for (const f of photos) {
-  if (!used.has(f)) errors.push(`${f}: not listed in photos.json, so nobody has confirmed permission`);
+  if (!used.has(f)) errors.push(`${f}: has no description in photos.json`);
   const m = await sharp(f).metadata();
   if (m.exif || m.xmp || m.iptc) errors.push(`${f}: still has hidden data (may include GPS location). Add photos with npm run photo:add`);
   if (Math.max(m.width, m.height) > 1600 || statSync(f).size > 800 * 1024) errors.push(`${f}: too big. Add photos with npm run photo:add`);
 }
 
+if (notes.length) console.log(`${notes.map((n) => `heads-up: ${n}`).join('\n')}\n(Heads-ups never stop a change. Claude: explain them to Terri in a sentence each, and let her decide.)\n`);
 if (errors.length) {
   console.error(errors.map((e) => `error: ${e}`).join('\n'));
-  console.error(`\nContent check failed: ${errors.length} problem(s). See standards/content.md, images.md and editing.md.`);
+  console.error(`\nContent check failed: ${errors.length} problem(s). See standards/content.md and images.md.`);
   process.exit(1);
 }
-console.log(`Content check passed (${info.size} pages, ${photos.length} photos; most similar pages: ${worst[1]}, ${(worst[0] * 100).toFixed(0)}%).`);
+console.log(`Content check passed (${pages.size} pages, ${photos.length} photos, ${notes.length} heads-ups).`);

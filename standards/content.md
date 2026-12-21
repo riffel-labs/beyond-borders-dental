@@ -1,67 +1,48 @@
-# Standard: wording
+# Standard: writing for people and for Google
 
-Added Dec 21, 2026 (Jason). People trust this site with their health and
-savings, and Google judges health sites the hardest. Plain, true and useful
-beats clever. `npm run check:content` enforces the lines marked **(auto)**.
+Added Dec 21, 2026 (Jason). Organic search is how patients find Terri. What a
+page says is her call; this is how Claude helps it rank. **(stop)** fails the
+build, **(heads-up)** is mentioned to her, the rest is craft.
 
-## Claims
+## Every page
 
-- No promises about results, pain, risk or how long work lasts. **(auto, common
-  phrases)**
-- We never guarantee anything ourselves. The clinic gives a written guarantee;
-  say "the clinic's written guarantee". **(auto)**
-- No "best", "top", "#1", "world-class". Say what is true: "clinics we visit
-  ourselves". **(auto, common phrases)**
-- No saving percentages without a source and Jason's OK. **(auto)**
-- No pressure: "act now", "limited time". **(auto)**
-- Not medical advice. Don't tell a reader which treatment they need or that
-  they don't need a dentist. Side effects and limits belong in the article.
+- One clear topic, in the words patients search. The first paragraph answers
+  the main question.
+- Google title: under 60 characters, topic first, unlike any other page's.
+  Description: 120 to 160 characters. Claude writes both whenever a page is
+  added or its topic changes, and shows them to Terri. **(stop)**
+- One main heading, then headings in order. **(stop)**
+- Links say where they go. **(stop)** Link to two or more related pages, and
+  link to a new page from an older one. **(stop if nothing links to it)**
+- Short paragraphs **(heads-up over 110 words)**, a heading every few
+  paragraphs, tables only when comparing.
 
-## Prices
+## Things that quietly hurt rankings
 
-- Only prices Terri has confirmed with the clinics. They live in
-  `src/data/content.ts`; update `PRICES_CONFIRMED` at the same time.
-- Changing one? Search the guides, treatments and cities for the old number
-  and change it everywhere, then list the pages for Terri.
-- Read the new number back to Terri before saving it.
-- Always "in Mexico", never "with us". **(auto: the page must say it)**
+- Removing or renaming a page without a redirect **(stop)**. Add a line to
+  `seo/redirect-map.csv` pointing at the closest page, run `npm run redirects`.
+  Older lines that pointed at the removed page must point there too.
+- Changing the Google title or main heading of a page that already ranks, or
+  cutting a third of it **(heads-up)**.
+- The same page again with the city or treatment swapped **(stop at 60% the
+  same, heads-up at 45%)**; many thin pages at once **(heads-up)**.
+- Repeating a search phrase over and over **(stop)**.
+- Unsourced health or money claims. Google holds these topics to its highest
+  bar, so "painless", "guaranteed", "best dentist" and bare savings figures
+  work against her **(heads-up)**. Link facts to a good source.
 
-## Clinics, dentists, patients
+## Facts and trust
 
-- Never name a partner clinic or dentist. **(auto for "Dr. Name")**
-- Every page says how we're paid. **(auto)**
-- Reviews are word for word, first name and last initial, with permission, on
-  the reviews page first. Other pages may only repeat those. **(auto)**
-- Contact is our one phone number, email and WhatsApp. No forms. **(auto)**
-
-## New pages
-
-- Only when no existing page answers the question. Check first; improving a
-  page beats adding one.
-- One question per page, answered in the first paragraph.
-- At least 250 words, and not a copy of another page with the city or
-  treatment swapped. **(auto)**
-- At most 5 new pages waiting for Jason at a time. **(auto)** He adds the
-  finished ones by approving `npm run pages:lock`.
-- Something Claude wrote that Terri hasn't read yet keeps `draft: true` and is
-  listed in `CONTENT-TODO.md`. Remove it only when she says she has read it.
-- Facts about borders, passports, taxes, insurance or medicine need a link to
-  an official or well-known source, checked that day.
+- Never invent a price, review, credential, clinic or photo. Use what Terri
+  gives. When a price changes, update `src/data/content.ts`, then search the
+  other pages for the old number.
+- Contact details live once, in `CONTACT` in `src/data/content.ts`; every link
+  must match it **(stop)**.
+- The site is public, and so is this repo: never a patient's name, x-ray or
+  records, even in a note.
 
 ## Pasted text
 
-Terri may paste from Word, email, a clinic or another AI. Rewrite it in our
-voice as plain text; never paste HTML or styling **(auto)**. Ask where it came
-from. Don't publish text copied from another website.
-
-## How it sounds
-
-Warm, plain, unhurried. Short sentences, everyday words, "you" and "we".
-Explain a dental term the first time. No ALL CAPS sentences, no rows of
-exclamation marks, no emoji. Links say where they go. **(auto)**
-
-## Checklist
-
-1. `npm run check:content` passes.
-2. You read the changed text once as a worried 68-year-old on a phone.
-3. Every new fact, price, quote and photo came from Terri or a linked source.
+Terri may paste from Word, email or another site. Turn it into clean Markdown;
+pasted HTML breaks the markup **(stop)**. Text copied from another website
+won't rank and isn't ours to use, so rewrite it.

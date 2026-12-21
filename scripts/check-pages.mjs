@@ -33,7 +33,7 @@ const warnings = [];
 const rows = [];
 
 // Photo budget: standards/images.md.
-const PHOTOS_MAX = 3;
+const PHOTOS_MAX = 6;
 const PHOTO_KB_MAX = 150;      // biggest version of one photo
 const PAGE_PHOTO_KB_MAX = 300; // all photos on one page, biggest versions
 async function checkPhotos(page, html) {

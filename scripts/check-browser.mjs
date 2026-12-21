@@ -1,4 +1,4 @@
-// Opens the built site in real Chrome (standards/design.md). After a build:
+// Opens the built site in real Chrome (standards/performance.md). After a build:
 //   npm run check:browser
 // 1. Every page at small phone, phone and desktop width: nothing scrolls
 //    sideways or is cut off, no tiny text, buttons big enough to tap.
@@ -10,13 +10,13 @@ import { gzipSync } from 'node:zlib';
 import { Launcher } from 'chrome-launcher';
 import puppeteer from 'puppeteer-core';
 import lighthouse from 'lighthouse';
-import { LOCK_FILE, readSite } from './pages-info.mjs';
+import { BASELINE, readSite } from './pages-info.mjs';
 
 const SAMPLE = ['/', '/prices', '/dental-implants-mexico', '/los-algodones', '/guides/dental-implants-101'];
 const MIN = { performance: 95, accessibility: 100, 'best-practices': 100, seo: 100 }; // the target is 100; lab speed wobbles a little
 const errors = [];
-const { pages } = readSite();
-const locked = JSON.parse(readFileSync(LOCK_FILE, 'utf8')).pages;
+const pages = readSite();
+const before = JSON.parse(readFileSync(BASELINE, 'utf8'));
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain' };
 const server = createServer((req, res) => {
@@ -68,7 +68,7 @@ try {
     await tab.close();
   }));
 
-  const fresh = [...pages.keys()].filter((p) => !locked[p]).slice(0, 5);
+  const fresh = [...pages.keys()].filter((p) => !before[p]).slice(0, 5);
   console.log('Google Lighthouse, mobile (speed / accessibility / best practices / SEO):');
   for (const path of new Set([...SAMPLE, ...fresh])) {
     if (!pages.has(path)) continue;
@@ -88,7 +88,7 @@ try {
 
 if (errors.length) {
   console.error(errors.map((e) => `error: ${e}`).join('\n'));
-  console.error(`\nBrowser check failed: ${errors.length} problem(s). See standards/design.md.`);
+  console.error(`\nBrowser check failed: ${errors.length} problem(s). See standards/performance.md.`);
   process.exit(1);
 }
 console.log(`Browser check passed (${pages.size} pages at 3 screen widths).`);

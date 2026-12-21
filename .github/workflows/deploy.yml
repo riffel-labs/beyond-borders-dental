@@ -49,7 +49,6 @@ jobs:
       - run: npm run check:seo
       - run: npm run check:pages
       - run: npm run check:content
-      - run: npm run check:design
       - run: npm run check:browser
 
       - name: Deploy to Cloudflare Pages

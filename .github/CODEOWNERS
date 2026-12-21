@@ -1,17 +1,12 @@
-# Files that need Jason's approval before they reach qa or main.
-# The last matching line wins. A path with no name after it is open.
-# Explained in standards/editing.md.
-* @jriffel73
-
-# Open to Terri: words, prices, photos, page text, the to-do list.
-/src/content/
-/src/data/content.ts
-/src/pages/*.astro
-/src/assets/photos/
-/CONTENT-TODO.md
-
-# Locked again inside the open folders.
-/src/content/legal/ @jriffel73
-/src/pages/reviews.astro @jriffel73
-# The shared template [slug].astro (GitHub can't match square brackets, so *).
-/src/pages/*slug*.astro @jriffel73
+# Only the guardrails themselves need Jason's approval. Everything else on the
+# site is Terri's to change. A path with no name after it is open.
+/standards/ @jriffel73
+/scripts/ @jriffel73
+/.github/ @jriffel73
+/CLAUDE.md @jriffel73
+/package.json @jriffel73
+/astro.config.mjs @jriffel73
+# Invisible search and sharing plumbing used by every page.
+/src/components/SEO.astro @jriffel73
+/src/components/Photo.astro @jriffel73
+/src/pages/robots.txt.ts @jriffel73

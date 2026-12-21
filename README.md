@@ -43,8 +43,8 @@ production becomes indexable, and a sitemap is added. Also update `SITE_URL` in
 
 `main` and `qa` are protected against force pushes and deletion, so history
 can't be rewritten. Changes go to `qa`; `qa` is merged into `main` to publish.
-Who may change what is in [standards/editing.md](standards/editing.md);
-`.github/CODEOWNERS` lists the files that need Jason's approval.
+Whose call things are: [standards/editing.md](standards/editing.md);
+`.github/CODEOWNERS` lists the few guardrail files that need Jason's approval.
 
 ## Rolling back
 

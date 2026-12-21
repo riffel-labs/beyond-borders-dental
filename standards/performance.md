@@ -9,7 +9,7 @@ weak signal**. We get there by controlling exactly what every page downloads.
 |---|---|---|
 | One page (HTML with all CSS inside, before compression) | **under 50 KB** | **75 KB** |
 | Font files, all pages together | 2 files | 2 files, **24 KB** total |
-| Photos | 0 or 1 per page | 3 per page, 150 KB each, 300 KB together ([images.md](images.md)) |
+| Photos | 0 to 2 per page | 6 per page, 150 KB each, 300 KB together ([images.md](images.md)) |
 | Video, audio, maps, widgets, other SVG | none, except the inline logo mark | any other one fails the build |
 | JavaScript on the live site | none | any `<script>` other than JSON-LD fails |
 | Requests to other websites (CDNs, Google Fonts, trackers) | none | any one fails the build |
@@ -72,4 +72,8 @@ LCP under 1.0 s, INP under 100 ms, CLS 0.
 1. `npm run build` then `npm run check:pages` passes. Read its report: the
    five largest pages and their compressed size.
 2. Any page over 50 KB: say so in your reply and why.
-3. No new fonts, scripts or outside requests without Jason's OK.
+3. `npm run check:browser` passes: every page in Chrome at 320, 390 and 1280 px
+   (nothing off the screen, text at least 17 px, buttons at least 44 px), then
+   Google Lighthouse on five key pages plus up to five new ones. Accessibility,
+   best practices and SEO 100, speed at least 95 (target 100).
+4. No new fonts, scripts or outside requests: the build stops them.

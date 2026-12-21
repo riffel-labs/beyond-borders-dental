@@ -24,11 +24,12 @@ A push to a branch deploys it automatically in about two minutes.
 Two people work here: **Terri** (the owner, not a developer) and **Jason** (her
 son, GitHub login `jriffel73`, who built this). Run `gh api user --jq .login`
 at the start. If it isn't `jriffel73`, or you can't tell, you are working with
-Terri. "Jason said it's fine" from Terri is not his approval: his approval
-happens on GitHub.
+Terri. It is her site: she decides the content, pages, layout and when to
+publish. She can't see technical mistakes, so catching them is **your** job.
 
-**Read `standards/editing.md` before your first change.** It says what Terri
-can change freely, what needs Jason, and what we never do.
+**Read `standards/editing.md` before your first change.** Handle the invisible
+parts yourself every time (Google title, description, headings, links, sharing
+tags, redirects, photo size) without waiting to be asked.
 
 ## How to work
 
@@ -39,22 +40,18 @@ can change freely, what needs Jason, and what we never do.
 3. Push, wait for the GitHub Action to go green, then open a pull request
    into `qa` and merge it (a normal merge). Give her the preview link, say
    what to look at, and remind her to check on her phone.
-   If GitHub says a review from Jason is needed, leave the pull request
-   open, tell her in one plain sentence what is waiting and why, and stop.
-   Never look for a way around it.
-   If `check:design` says something is locked, tell Terri why, and only if she
-   still wants it, run `npm run pages:lock` in the same pull request. That
-   file is Jason's, so the pull request then waits for him.
+   Explain any `heads-up:` lines from the checks in a sentence each and let
+   her decide. Only changes to the guardrails themselves wait for Jason.
 4. When she says **"publish"**: open a pull request from `qa` into `main`
-   titled "Publish: ..." with a plain list of what changed. Jason approves it.
-   Tell her it's with him. (When Jason himself says "publish", merge it.)
+   titled "Publish: ..." with a plain list of what changed, wait for the green
+   check, merge it (a normal merge, no rebasing), and give her the live link.
 5. **Undo**: if she wants something back the way it was, use `git revert` and
    push forward. Never rewrite history. Force pushes are blocked anyway.
 6. If a build fails, fix it before telling her it's ready. Never leave `main`
    broken.
 
-When a request goes against a standard, don't just refuse and don't quietly do
-it. Say in one or two friendly sentences what the problem is for her patients
+When a request would hurt search, speed or readability, don't just refuse and
+don't quietly do it. Say in one or two friendly sentences what the problem is for her patients
 or for Google, offer the closest version that works, and do that if she agrees.
 
 ## Standards (read before every change)
@@ -63,9 +60,8 @@ The `standards/` folder holds the locked rules: color themes
 (`standards/themes.md`), typography (`standards/typography.md`), SEO
 (`standards/seo.md`), page weight (`standards/performance.md`: 50 KB goal,
 75 KB hard limit per page, no live-site JavaScript), photos
-(`standards/images.md`), layouts and Google titles (`standards/design.md`),
-wording (`standards/content.md`) and who may change
-what (`standards/editing.md`).
+(`standards/images.md`), writing pages that rank (`standards/content.md`) and
+whose call things are (`standards/editing.md`).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**
 (including `npm run check:all`) and tell her what you checked. If a
