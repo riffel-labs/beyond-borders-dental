@@ -18,7 +18,7 @@ A veneer is a thin, custom-made shell that covers the front of a tooth. It’s b
 
 People often choose veneers for teeth that are:
 
-- Stained in a way whitening doesn’t fix
+- Stained in a way whitening doesn’t fix, such as tetracycline stains
 - Chipped or worn
 - Slightly uneven or oddly shaped
 - Separated by small gaps
@@ -26,6 +26,8 @@ People often choose veneers for teeth that are:
 ## Are veneers right for you?
 
 Veneers work best on healthy teeth. Decay and gum disease need treating first. If you clench or grind your teeth, tell the dentist, because veneers can chip or crack. You may need a night guard, or a different treatment.
+
+Veneers may not suit teeth with large fillings, heavy overlap, badly receding gums or severe grinding. Teeth that are worn down and short may need crowns instead.
 
 A veneer changes how a tooth looks. It doesn’t rebuild a weak one. The dentist will look at your x-rays and tell you which option fits:
 
@@ -54,7 +56,7 @@ Typical 2026 ranges. Your quote is based on your own treatment plan, and any oth
 
 - **Porcelain and other ceramics:** the most natural-looking choice, because they let light through much like a real tooth.
 - **Zirconia:** very strong. Newer types look more natural than older ones, though usually a little less see-through than porcelain.
-- **Composite resin:** often cheaper, but it doesn’t last as long, often five to seven years.
+- **Composite resin:** often cheaper, and it may need less enamel removed. But it doesn’t last as long, often five to seven years.
 
 Ask which material your quote covers. The dentist can explain what suits your teeth and your bite.
 
