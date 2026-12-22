@@ -79,9 +79,10 @@ Crowns and bridges are priced by the unit: each crown and each replacement tooth
 |Zirconia crown, one tooth|$1,200–1,400|$500–550|
 |3-unit bridge (replaces 1 tooth)|$3,600–3,800|$1,500–1,650|
 |4-unit bridge (replaces 2 teeth)|$3,000–7,500|$2,000–2,200|
+|Veneer, per tooth|$800–2,500|$500–550|
 |Crown on a dental implant (with implant and abutment)|$3,000–5,000|$1,800–2,200|
 
-US figures are 2026 national averages without insurance (sources below). Your quote is based on your own treatment plan, after the clinic reviews your X-rays.
+US crown and bridge figures are 2026 national averages without insurance (sources below); the US veneer price is a typical range. Your quote is based on your own treatment plan, after the clinic reviews your X-rays.
 
 If you need a root canal or a build-up before a crown, it’s added to your quote. For bridges held by implants, see [dental implants in Mexico](/dental-implants-mexico) for a worked example.
 

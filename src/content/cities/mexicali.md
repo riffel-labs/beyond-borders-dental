@@ -25,6 +25,7 @@ Mexicali is the capital of Baja California, a large, modern city right on the bo
 |---|---|---|
 |Zirconia crown, one tooth|$1,200–1,400|$500–550|
 |3-unit bridge (replaces 1 tooth)|$3,600–3,800|$1,500–1,650|
+|Veneer, per tooth|$800–2,500|$500–550|
 |Single implant, with abutment and crown|$3,000–5,000|$1,800–2,200|
 |Snap-in dentures, per arch|Varies widely|$5,000–6,000|
 |All-on-4, per arch|$30,000–45,000|$11,500–15,000|

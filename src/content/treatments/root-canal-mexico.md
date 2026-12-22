@@ -24,6 +24,7 @@ Signs you may need one include lasting toothache, pain when you bite, sensitivit
 |---|---|---|
 | Root canal | $800–1,500 | $250–400 |
 | Zirconia crown, one tooth | $1,200–1,400 | $500–550 |
+| Veneer, per tooth | $800–2,500 | $500–550 |
 
 Typical 2026 ranges, confirmed with our partner clinics. Your price depends on the tooth and how complex it is. See all [dental prices in Mexico](/prices).
 
