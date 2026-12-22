@@ -7,7 +7,7 @@
  "/all-on-4-mexico": {
   "title": "All-on-4 in Mexico: 2026 Cost, Packages and Process",
   "h1": "All-on-4 and All-on-6 in Mexico: Cost, Packages and What to Expect",
-  "words": 2053
+  "words": 2058
  },
  "/cancellation-policy": {
   "title": "Appointment Cancellation Policy | Beyond Borders Dental",
@@ -22,17 +22,22 @@
  "/dental-crowns-mexico": {
   "title": "Dental Crowns and Bridges in Mexico: 2026 Cost vs. the US",
   "h1": "Dental Crowns and Bridges in Mexico: 2026 Prices, Materials and What to Expect",
-  "words": 1644
+  "words": 1663
  },
  "/dental-implants-mexico": {
   "title": "Dental Implant Cost in Mexico 2026: Prices vs. the US",
   "h1": "Dental Implants in Mexico: 2026 Prices and What's Included",
-  "words": 1688
+  "words": 1702
+ },
+ "/dental-veneers-mexico": {
+  "title": "Dental Veneers in Mexico: 2026 Cost vs. the US",
+  "h1": "Dental Veneers in Mexico: 2026 Prices and What to Expect",
+  "words": 942
  },
  "/dentures-mexico": {
   "title": "Dentures in Mexico: Snap-in and Traditional, 2026 Prices",
   "h1": "Dentures in Mexico: Snap-in and Traditional Dentures, 2026 Prices",
-  "words": 685
+  "words": 690
  },
  "/free-quote": {
   "title": "Free Dental Quote in Mexico: Send Your X-rays",
@@ -67,7 +72,7 @@
  "/guides/dental-implants-101": {
   "title": "Dental Implants 101: How They Work, Types and Cost",
   "h1": "Dental Implants 101: What They Are, How They Work and What They Cost",
-  "words": 1728
+  "words": 1733
  },
  "/guides/dental-insurance-mexico": {
   "title": "Does Dental Insurance Cover Dental Work in Mexico?",
@@ -77,7 +82,7 @@
  "/guides/dental-work-mexico-guide": {
   "title": "Dental Work in Mexico: 2026 Guide to Costs and Safety",
   "h1": "The Complete Guide to Dental Work in Mexico (2026): Costs, Safety, Cities and Planning",
-  "words": 2140
+  "words": 2145
  },
  "/guides/financing-dental-care": {
   "title": "Financing Dental Work in Mexico: How Payment Works",
@@ -102,7 +107,7 @@
  "/guides/smile-makeover": {
   "title": "Smile Makeover in Mexico: Veneers, Crowns and Whitening",
   "h1": "Smile Makeover in Mexico: Veneers, Crowns and Whitening",
-  "words": 435
+  "words": 443
  },
  "/guides/types-of-dental-implants": {
   "title": "Types of Dental Implants: Which Option Is Right for You?",
@@ -117,12 +122,12 @@
  "/": {
   "title": "Dental Work in Mexico, Free Referral | Beyond Borders Dental",
   "h1": "Hi, I'm Terri. I'll help you every step of the way.",
-  "words": 454
+  "words": 459
  },
  "/juarez": {
   "title": "Juárez Dentists Near El Paso: 2026 Prices",
   "h1": "Dental Work in Ciudad Juárez, Mexico",
-  "words": 1043
+  "words": 1048
  },
  "/locations": {
   "title": "Dental Clinics in Mexico: Our Five Partner Cities",
@@ -132,12 +137,12 @@
  "/los-algodones": {
   "title": "Los Algodones Dentists: 2026 Prices and a Trusted Clinic",
   "h1": "Dental Work in Los Algodones, Mexico",
-  "words": 1131
+  "words": 1136
  },
  "/mexicali": {
   "title": "Mexicali Dentists Near Calexico: 2026 Prices",
   "h1": "Dental Work in Mexicali, Mexico",
-  "words": 1231
+  "words": 1236
  },
  "/playa-del-carmen": {
   "title": "Dental Work in Playa del Carmen: 2026 Package Prices",
@@ -162,7 +167,7 @@
  "/root-canal-mexico": {
   "title": "Root Canal in Mexico: 2026 Cost and What to Expect",
   "h1": "Root Canal in Mexico: 2026 Prices and What to Expect",
-  "words": 535
+  "words": 540
  },
  "/sms-privacy-policy": {
   "title": "SMS Privacy Policy | Beyond Borders Dental",
@@ -177,11 +182,11 @@
  "/tijuana": {
   "title": "Tijuana Dentists Near San Diego: 2026 Prices",
   "h1": "Dental Work in Tijuana, Mexico",
-  "words": 792
+  "words": 797
  },
  "/treatments": {
   "title": "Dental Treatments in Mexico: Implants, All-on-4, Crowns",
   "h1": "Dental treatments in Mexico",
-  "words": 260
+  "words": 268
  }
 }

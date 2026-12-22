@@ -7,7 +7,7 @@ order: 80
 summary: "Protect a damaged tooth, or fill a gap with a fixed bridge."
 lead: "A zirconia crown typically costs $500 to $550 per tooth in Mexico, against about $1,200 to $1,400 in the US. Most crowns and bridges take one trip of 2 to 3 days."
 glance: [{"label": "Zirconia crown", "value": "$500–550 in Mexico"}, {"label": "3-unit bridge", "value": "$1,500–1,650 in Mexico"}, {"label": "Typical US crown", "value": "$1,200–1,400"}, {"label": "Trips", "value": "Usually one, 2 to 3 days"}]
-related: ["/dental-implants-mexico", "/root-canal-mexico", "smile-makeover", "dental-insurance-mexico"]
+related: ["/dental-implants-mexico", "/root-canal-mexico", "/dental-veneers-mexico", "smile-makeover", "dental-insurance-mexico"]
 faqs: [{"q": "How much is a crown in Mexico in 2026?", "a": "About $500–550 for a zirconia crown with our partner clinics."}, {"q": "How much is a dental bridge in Mexico?", "a": "About $500–550 per unit. A 3-unit bridge that replaces one tooth comes to about $1,500–1,650."}, {"q": "How long will I need to stay?", "a": "Usually 2 to 3 days for crowns or a bridge, unless you need other treatment first."}, {"q": "Is a crown the same as a cap?", "a": "Yes. “Cap” is just another name for a crown."}, {"q": "Does getting a crown hurt?", "a": "The tooth is numbed with local anesthesia, so most people feel only pressure. Mild sensitivity for a few days afterward is normal."}, {"q": "Will my crown match my other teeth?", "a": "Yes. The dentist matches the shade to your natural teeth before the crown is made."}]
 ---
 ## How much do crowns and bridges cost in Mexico?

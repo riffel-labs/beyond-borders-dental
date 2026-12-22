@@ -30,7 +30,7 @@ export const PRICES: Price[] = [
   { name: 'Zirconia crown, one tooth', us: '$1,200–1,400', mx: '$500–550', href: '/dental-crowns-mexico' },
   { name: '3-unit bridge (replaces 1 tooth)', us: '$3,600–3,800', mx: '$1,500–1,650', href: '/dental-crowns-mexico' },
   { name: 'Root canal', us: '$800–1,500', mx: '$250–400', href: '/root-canal-mexico' },
-  { name: 'Veneer, per tooth', us: '$800–2,500', mx: '$500–550' },
+  { name: 'Veneer, per tooth', us: '$800–2,500', mx: '$500–550', href: '/dental-veneers-mexico' },
   { name: 'Traditional dentures, per arch', us: '$500–1,750', mx: '$800–1,000', href: '/dentures-mexico' },
   { name: 'Single implant, with abutment and crown', us: '$3,000–5,000', mx: '$1,800–2,200', href: '/dental-implants-mexico' },
   { name: 'Snap-in dentures, per arch', us: 'Varies widely', mx: '$5,000–6,000', href: '/dentures-mexico' },
