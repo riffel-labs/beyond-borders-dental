@@ -104,7 +104,6 @@ strong, b { font-weight: 700; }
 .banner .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin: 0; }
 .waiting { display: grid; place-items: center; padding: 1rem; text-align: center; background: var(--color-card); color: var(--color-ink); }
 @media (min-width: 48rem) { .banner { padding-block: 3rem; } }
-@media (min-width: 48rem) { .talk-wide .talk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .talk-wide .talk-list li { border: 0; } }
 
 /* QA bar */
 .qa { background: var(--color-preview); color: var(--color-preview-ink); font-size: 0.875rem; }
@@ -297,13 +296,17 @@ tbody th { font-weight: 400; }
   td.num, th.num { white-space: normal; }
 }
 
-/* Home C: intro + "Talk with me" card */
+/* Home: proof strip + "Talk with a real person" card */
+.proof { list-style: none; display: grid; gap: 1rem; padding-block: 1.25rem; }
+.proof a { display: inline-block; padding-block: 0.3rem; }
+.proof span { display: block; font-size: 0.875rem; color: var(--color-muted); }
+@media (min-width: 22rem) { .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .proof { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .h3 { font-size: 1.25rem; }
 @media (min-width: 60rem) {
   .split-top { align-items: start; }
-  .split-hero { grid-template-columns: minmax(0, 3fr) minmax(15rem, 2fr); align-items: center; }
-  .split-hero > aside { position: static; }
 }
 .talk { border-top: 6px solid var(--color-action); }
 .talk-list li + li { border-top: 1px solid var(--line); }
 .talk-list a { display: flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+@media (min-width: 48rem) { .talk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .talk-list li + li { border: 0; } }
