@@ -1,0 +1,14 @@
+---
+/* Every way to reach us, in one card (home page). */
+import { CONTACT } from '../data/content';
+---
+<aside class="card talk" aria-labelledby="talk">
+  <h2 id="talk" class="h3">Talk with a real person</h2>
+  <ul class="plain talk-list">
+    <li><a href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a></li>
+    <li><a href={CONTACT.smsHref}>Text {CONTACT.phoneDisplay}</a></li>
+    <li><a href={CONTACT.whatsappHref}>WhatsApp us</a></li>
+    <li><a href={CONTACT.emailHref}>{CONTACT.email}</a></li>
+  </ul>
+  <p class="small mt">{CONTACT.hours}. If we miss you, we’ll call you back. Our help is free to you.</p>
+</aside>

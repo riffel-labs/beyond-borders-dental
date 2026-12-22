@@ -1,12 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/Banner.astro';
+import TalkCard from '../components/TalkCard.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Disclosure from '../components/Disclosure.astro';
 import PriceTable from '../components/PriceTable.astro';
-import { TREATMENT_TILES, CITY_CARDS, PRICES, STEPS, CONTACT } from '../data/content';
+import { TREATMENT_TILES, CITY_CARDS, PRICES, STEPS } from '../data/content';
+import { LONG_REVIEWS, SHORT_REVIEWS } from '../data/reviews';
 
-// Home layout C ("Meet Terri"), chosen by Jason Dec 20, 2026. Text only: no photo this pass.
+// Opens with the company, not one person, and the proof behind it: Terri's choice, Dec 22, 2026.
+const proof = [
+  { big: 'Since 2016', sub: 'Helping patients get care in Mexico', href: '/about' },
+  { big: 'Featured in Forbes', sub: 'In August 2021', href: '/guides/forbes-feature' },
+  { big: `${CITY_CARDS.length} cities in Mexico`, sub: 'At the border and on the coast', href: '/locations' },
+  { big: `${LONG_REVIEWS.length + SHORT_REVIEWS.length} patient reviews`, sub: 'In their own words', href: '/reviews' },
+];
 const homePrices = ['Single implant, with abutment and crown', 'All-on-4, per arch', 'Zirconia crown, one tooth', 'Veneer, per tooth', 'Root canal']
   .map((n) => PRICES.find((p) => p.name === n)!);
 const quotes = [
@@ -19,27 +28,20 @@ const quotes = [
   title="Dental Work in Mexico, Free Referral | Beyond Borders Dental"
   description="Free help getting dental work in Mexico: implants, All-on-4, crowns and dentures from dentists we know personally. Real 2026 prices and a real person to call."
 >
-  <section class="bg-card sec" aria-labelledby="hi">
-    <div class="wrap split split-hero">
-      <div>
-        <p class="label">Free help with dental care in Mexico, since 2016</p>
-        <h1 id="hi" class="mt">Hi, I’m Terri. I’ll help you every step of the way.</h1>
-        <p class="mt">If the dental estimate at home was more than you can manage, you’re not alone. I connect people with dental clinics in Mexico that I know personally, and I stay in touch until you’re home and happy.</p>
-        <ContactButtons quote />
-      </div>
-      <aside class="card talk" aria-labelledby="talk">
-        <h2 id="talk" class="h3">Talk with me</h2>
-        <ul class="plain talk-list">
-          <li><a href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a></li>
-          <li><a href={CONTACT.smsHref}>Text {CONTACT.phoneDisplay}</a></li>
-          <li><a href={CONTACT.whatsappHref}>WhatsApp me</a></li>
-          <li><a href={CONTACT.emailHref}>{CONTACT.email}</a></li>
-        </ul>
-        <p class="small mt">{CONTACT.hours}. If I miss you, I’ll call you back.</p>
-        <p class="small">Our help is free to you.</p>
-      </aside>
-    </div>
+  <Banner wide label="Free help for patients from the US and Canada" title="Dental work in Mexico, with someone on your side">
+    <p class="mt">If the dental estimate at home was more than you can manage, you’re not alone. We connect you with dentists in Mexico we know personally, and we stay in touch until you’re home and happy.</p>
+    <ContactButtons onBrand quote />
+  </Banner>
+
+  <section class="bg-card bline" aria-label="Why people trust us">
+    <ul class="wrap proof">
+      {proof.map((p) => <li><a href={p.href}>{p.big}</a><span>{p.sub}</span></li>)}
+    </ul>
   </section>
+
+  <div class="wrap mt2">
+    <TalkCard />
+  </div>
 
   <section class="sec" aria-labelledby="next">
     <div class="wrap split split-even split-top">
@@ -91,5 +93,5 @@ const quotes = [
     </div>
   </section>
 
-  <CtaBand title="Have a question? Ask me." body="Call or WhatsApp. If I miss you, I’ll call you back." />
+  <CtaBand title="Have a question? Ask us." body="Call or WhatsApp. If we miss you, we’ll call you back." />
 </BaseLayout>

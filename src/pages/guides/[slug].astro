@@ -2,10 +2,9 @@
 /* Guides (layout "Article B"): one readable column, key takeaways first. */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Crumbs from '../../components/Crumbs.astro';
+import Banner from '../../components/Banner.astro';
 import Faq from '../../components/Faq.astro';
 import ContactButtons from '../../components/ContactButtons.astro';
-import Photo from '../../components/Photo.astro';
 import Disclosure from '../../components/Disclosure.astro';
 import { resolveRelated } from '../../lib/routes';
 import { AUTHOR } from '../../data/content';
@@ -32,16 +31,14 @@ const fmt = (x: Date) => x.toLocaleDateString('en-US', { month: 'long', day: 'nu
   draft={d.draft}
   article={{ headline: d.title, published: d.published, modified: d.reviewed }}
 >
+  <Banner title={d.title} crumbs={crumbs} label={`Guide · ${d.topic}`} photo={d.photo}>
+    <p class="byline">
+      <span>By <strong>{AUTHOR.name}</strong></span>
+      <span>Last reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{fmt(d.reviewed)}</time></span>
+    </p>
+  </Banner>
   <article class="sec">
     <div class="wrap narrow">
-      <Crumbs items={crumbs} />
-      <p class="label">Guide · {d.topic}</p>
-      <h1 class="mt">{d.title}</h1>
-      <p class="byline">
-        <span>By <strong>{AUTHOR.name}</strong></span>
-        <span>Last reviewed <time datetime={d.reviewed.toISOString().slice(0, 10)}>{fmt(d.reviewed)}</time></span>
-      </p>
-      {d.photo && <Photo id={d.photo} top />}
       {d.takeaways.length > 0 && (
         <section class="card boxed takeaways" aria-labelledby="kt">
           <h2 id="kt">Key takeaways</h2>

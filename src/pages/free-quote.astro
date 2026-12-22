@@ -6,7 +6,7 @@
   information"). See CONTENT-TODO.md.
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
 import { CONTACT } from '../data/content';
@@ -28,13 +28,9 @@ const faqs = [
   description="Send your x-rays or treatment plan by email or WhatsApp and get a free, clear plan and price from a dentist we know personally in Mexico. No referral fee to patients."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>Get your free quote</h1>
-      <p class="mt">Send us your x-rays or treatment plan, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
-    </div>
-  </section>
+  <Banner title="Get your free quote" crumbs={crumbs}>
+    <p class="mt">Send us your x-rays or treatment plan, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
+  </Banner>
 
   <section class="sec" aria-labelledby="send">
     <div class="wrap narrow">

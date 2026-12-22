@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import CtaBand from '../components/CtaBand.astro';
 import PriceTable from '../components/PriceTable.astro';
 const treatments = (await getCollection('treatments')).sort((a, b) => b.data.order - a.data.order);
@@ -12,13 +12,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Treatments', href: '/treat
   description="Dental treatments our partner clinics in Mexico offer: implants, All-on-4 and All-on-6, crowns and bridges, dentures and root canals, with typical 2026 prices."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>Dental treatments in Mexico</h1>
-      <p class="mt">Our partner dentists offer the treatments people most often travel for, at about half the US price or less. Pick one to see prices, the trips involved and what to expect.</p>
-    </div>
-  </section>
+  <Banner wide title="Dental treatments in Mexico" crumbs={crumbs}>
+    <p class="mt">Our partner dentists offer the treatments people most often travel for, at about half the US price or less. Pick one to see prices, the trips involved and what to expect.</p>
+  </Banner>
   <section class="sec" aria-labelledby="list">
     <div class="wrap">
       <h2 id="list" class="sr">Treatments</h2>

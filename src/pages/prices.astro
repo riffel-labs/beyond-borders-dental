@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import Faq from '../components/Faq.astro';
 import Facts from '../components/Facts.astro';
 import Disclosure from '../components/Disclosure.astro';
@@ -28,13 +28,9 @@ const faqs = [
   description="2026 dental prices in Mexico vs. the US: implants from $1,800 with crown, All-on-4 from $11,500 per arch, zirconia crowns from $500. What’s included and how to pay."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>Dental prices in Mexico, 2026</h1>
-      <p class="mt">With our partner clinics, most major dental work costs about half the US price or less, for the same implant brands and materials. Prices belong to the dentists, and yours depends on your teeth, so ask for a free quote first.</p>
-    </div>
-  </section>
+  <Banner wide title="Dental prices in Mexico, 2026" crumbs={crumbs}>
+    <p class="mt">With our partner clinics, most major dental work costs about half the US price or less, for the same implant brands and materials. Prices belong to the dentists, and yours depends on your teeth, so ask for a free quote first.</p>
+  </Banner>
 
   <div class="sec">
     <div class="wrap page">

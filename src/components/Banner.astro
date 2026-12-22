@@ -1,0 +1,24 @@
+---
+/*
+  The colored band at the top of a page: words first, then an optional photo
+  beside them (below them on phones). The words are never inside the photo.
+  photo: an id from photos.json. Without one, the band is color only.
+  wide: line the words up with the header instead of the reading column.
+*/
+import Crumbs from './Crumbs.astro';
+import Photo from './Photo.astro';
+import type { Crumb } from './SEO.astro';
+interface Props { title: string; crumbs?: Crumb[]; label?: string; photo?: string; wide?: boolean }
+const { title, crumbs, label, photo, wide } = Astro.props;
+---
+<section class="bg-brand banner" aria-labelledby="top">
+  <div class:list={['wrap', photo ? 'split split-even' : !wide && 'narrow']}>
+    <div>
+      {crumbs && <Crumbs items={crumbs} />}
+      {label && <p class="label">{label}</p>}
+      <h1 id="top" class:list={[label && 'mt']}>{title}</h1>
+      <slot />
+    </div>
+    {photo && <Photo id={photo} top />}
+  </div>
+</section>
