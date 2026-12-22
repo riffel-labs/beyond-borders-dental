@@ -28,7 +28,7 @@ Ciudad Juárez is the largest city in the state of Chihuahua, directly across th
 |Veneer, per tooth|$800–2,500|$500–550|
 |Single implant, with abutment and crown|$3,000–5,000|$1,800–2,200|
 |Snap-in dentures, per arch|Varies widely|$5,000–6,000|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|
 
 Typical 2026 ranges. Your quote depends on your clinic and your own treatment plan, after the dentist reviews your X-rays or CT scan. Bone grafting, extractions or sedation, if you need them, are listed in your quote, so you know the full price before you travel.
@@ -77,7 +77,7 @@ We can suggest hotels near the clinic, in Juárez or El Paso, that our patients 
 
 ## Sources
 
-- [CBP: El Paso port, Bridge of the Americas: pedestrian crossing open 24 hours a day, 7](https://cbp.gov/about/contact/ports/el-paso-texas-2402) days a week.
+- [CBP: El Paso port, Bridge of the Americas](https://cbp.gov/about/contact/ports/el-paso-texas-2402) (pedestrian crossing open 24 hours a day, 7 days a week)
 - [GSA: Bridge of the Americas: the only toll-free port of entry in El Paso.](https://gsa.gov/node/159945)
 - [MexPro: Understanding the FMM tourist permit, January 2026](https://mexpro.com/blog/fmm-procedures-change/)
 - [US State Department: Passport card](https://travel.state.gov/passportcard)

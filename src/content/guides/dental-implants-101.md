@@ -88,7 +88,7 @@ In Mexico, implants typically cost about half of what they cost in the US, or le
 |Treatment|Typical US price|Typical price in Mexico|
 |---|---|---|
 |Single implant with abutment and zirconia crown|$3,000–5,000|$1,800–2,200|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|
 |Veneer, per tooth|$800–2,500|$500–550|
 
 Typical 2026 ranges. The single implant price includes the abutment and a zirconia crown.

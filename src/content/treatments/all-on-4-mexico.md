@@ -6,7 +6,7 @@ name: "All-on-4 and All-on-6"
 order: 90
 summary: "A full set of fixed teeth on four or six implants."
 lead: "A full set of fixed teeth held by four or six implants, for people who have lost most of their teeth or are tired of dentures. Typical price in Mexico: $11,500 to $17,000 per arch."
-glance: [{"label": "All-on-4, per arch", "value": "From $11,500 in Mexico"}, {"label": "All-on-6, per arch", "value": "From $13,500 in Mexico"}, {"label": "Typical US price", "value": "$30,000–45,000 per arch"}, {"label": "Trips", "value": "Two, 3 to 6 months apart"}, {"label": "First trip", "value": "About 5 to 7 days"}]
+glance: [{"label": "All-on-4, per arch", "value": "From $11,500 in Mexico"}, {"label": "All-on-6, per arch", "value": "From $13,500 in Mexico"}, {"label": "Typical US price", "value": "$25,000–38,000 per arch"}, {"label": "Trips", "value": "Two, 3 to 6 months apart"}, {"label": "First trip", "value": "About 5 to 7 days"}]
 related: ["/dental-implants-mexico", "/playa-del-carmen", "clearchoice-vs-mexico", "types-of-dental-implants"]
 faqs: [{"q": "Will I leave Mexico without teeth?", "a": "No. You get temporary teeth within a day or two of surgery."}, {"q": "Does it hurt?", "a": "The surgery is done under anesthesia. Most patients manage the soreness afterward with ordinary pain medication for a few days, and eat soft foods while they heal."}, {"q": "Can I get All-on-4 if I’ve been told I don’t have enough bone?", "a": "Often, yes. All-on-4 is designed to make the most of the bone you have. A bone graft or All-on-6 are other options."}, {"q": "Do I need to come back to Mexico for maintenance?", "a": "Not for routine care. A local dentist familiar with your implant brand can handle cleanings and checkups."}, {"q": "Is All-on-4 better than All-on-6?", "a": "Neither is better for everyone. Six implants spread the load further; four can work well with less bone. Your dentist recommends one after looking at your scan."}]
 ---
@@ -14,7 +14,7 @@ faqs: [{"q": "Will I leave Mexico without teeth?", "a": "No. You get temporary t
 
 All-on-4 replaces a full arch of teeth, upper or lower, with a fixed set of new teeth held in place by just four dental implants. The teeth don’t come out at night and don’t slip when you eat, so they feel far more like natural teeth than a denture does.
 
-It’s one of the most popular treatments our patients travel to Mexico for. A full arch starts at $11,500 per arch with our partner clinics, compared with $30,000–45,000 in the US.
+It’s one of the most popular treatments our patients travel to Mexico for. A full arch starts at $11,500 per arch with our partner clinics, compared with $25,000–38,000 in the US.
 
 **All-on-4 may be right for you if you:**
 - Are missing most or all of your teeth in one or both jaws
@@ -83,12 +83,12 @@ On both trips your clinic picks you up at your hotel for every appointment and b
 
 |Treatment|Typical US price|Typical price in Mexico|
 |---|---|---|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|
 |Full-mouth reconstruction, per arch|$30,000–90,000 or more for the whole mouth|About $12,000–15,000|
 |Veneer, per tooth|$800–2,500|$500–550|
 
-Typical 2026 ranges. Your quote is based on your own treatment plan.
+Typical 2026 ranges. Your quote is based on your own treatment plan. The US price for All-on-4 is for final zirconia teeth, like our partner clinics use. Acrylic teeth cost less in the US, about $15,000–25,000 per arch.
 
 Full-mouth reconstruction varies the most, because it depends on what you need: crowns on every tooth, root canals, whitening, implants or a mix.
 
@@ -158,3 +158,10 @@ Most patients say the biggest change is eating what they want again, without wor
 - **Checkups:** at least twice a year with any dentist familiar with your implant brand.
 - **How long it lasts:** the implants are meant to last for many years, often decades. The teeth on the bridge may need minor repairs or replacement after about 5 to 8 years of wear.
 - **Protect your investment:** avoid smoking, wear a night guard if you grind, and don’t chew ice or other hard objects. These habits also keep your clinic’s guarantee valid.
+
+## Sources
+
+US prices, as of 2026:
+
+- [Real Dental Costs: All-on-4 cost per arch](https://realdentalcosts.com/en/all-on-4/) (final zirconia teeth, $25,000–38,000 per arch)
+- [Real Dental Costs: Full mouth dental implants cost](https://realdentalcosts.com/en/full-mouth-dental-implants-cost/) (both arches)

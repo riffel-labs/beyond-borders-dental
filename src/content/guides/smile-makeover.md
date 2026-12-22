@@ -5,7 +5,6 @@ description: "What a smile makeover in Mexico can include, from veneers and crow
 summary: "Veneers, crowns and whitening: what a makeover includes and how to plan it."
 topic: "Treatments"
 order: 25
-draft: true
 takeaways: ["A smile makeover combines treatments such as veneers, crowns and whitening into one plan.", "Veneers and zirconia crowns typically cost about $500–550 per tooth in Mexico.", "Send photos of your smile with your x-rays, and the dentist will tell you what’s realistic."]
 related: ["/dental-veneers-mexico", "/dental-crowns-mexico", "braces-vs-invisalign", "/prices"]
 faqs: []

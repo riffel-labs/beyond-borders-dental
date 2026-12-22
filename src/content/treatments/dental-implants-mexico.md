@@ -12,7 +12,7 @@ faqs: [{"q": "How much is one dental implant in Mexico in 2026?", "a": "About $1
 ---
 ## How much do dental implants cost in Mexico?
 
-In 2026, a single dental implant with its abutment and a zirconia crown costs about $1,800–2,200 with our partner clinics in Mexico, compared with $3,000–5,000 in the US. A full arch of fixed teeth on four implants (All-on-4) starts at $11,500 per arch, compared with $30,000–45,000 in the US.
+In 2026, a single dental implant with its abutment and a zirconia crown costs about $1,800–2,200 with our partner clinics in Mexico, compared with $3,000–5,000 in the US. A full arch of fixed teeth on four implants (All-on-4) starts at $11,500 per arch, compared with $25,000–38,000 in the US.
 
 That’s typically about half the US price, or less, using the same major implant brands that US dentists use: Neodent, Straumann and Nobel Biocare.
 
@@ -25,7 +25,7 @@ This guide shows what each treatment costs, what a quote should include, the ext
 |Single implant|$3,000–5,000|$1,800–2,200|Implant, abutment and zirconia crown|
 |Implant-supported bridge|$8,000–20,000 or more|Priced by unit (see below). Example: about $3,800–4,400|Implant, abutment, crowns and replacement teeth|
 |Snap-in dentures|Varies|$5,000–6,000 per arch, or $10,000–12,000 for both|Implants and a removable snap-in denture|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|Implants, temporary teeth and final fixed teeth|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|Implants, temporary teeth and final fixed teeth|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|Implants, temporary teeth and final fixed teeth|
 |Full-mouth reconstruction, per arch|$30,000–90,000 or more for the whole mouth|About $12,000–15,000|Depends on your plan|
 |Veneer, per tooth|$800–2,500|$500–550|Custom-made shell bonded to the front of the tooth|

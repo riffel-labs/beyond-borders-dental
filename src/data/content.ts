@@ -34,7 +34,7 @@ export const PRICES: Price[] = [
   { name: 'Traditional dentures, per arch', us: '$500–1,750', mx: '$800–1,000', href: '/dentures-mexico' },
   { name: 'Single implant, with abutment and crown', us: '$3,000–5,000', mx: '$1,800–2,200', href: '/dental-implants-mexico' },
   { name: 'Snap-in dentures, per arch', us: 'Varies widely', mx: '$5,000–6,000', href: '/dentures-mexico' },
-  { name: 'All-on-4, per arch', us: '$30,000–45,000', mx: '$11,500–15,000', href: '/all-on-4-mexico' },
+  { name: 'All-on-4, per arch', us: '$25,000–38,000', mx: '$11,500–15,000', href: '/all-on-4-mexico' },
   { name: 'All-on-6, per arch', us: 'More than All-on-4', mx: '$13,500–17,000', href: '/all-on-4-mexico' },
   { name: 'Full-mouth reconstruction, per arch', us: '$30,000–90,000+ for the whole mouth', mx: 'About $12,000–15,000', href: '/all-on-4-mexico' },
 ];
