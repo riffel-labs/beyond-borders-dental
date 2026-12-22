@@ -17,6 +17,9 @@ export const CONTACT = {
   based: 'Based in Colorado',
 } as const;
 
+/** Opens the review form on our Google Business Profile (link from Terri). */
+export const GOOGLE_REVIEW = 'https://g.page/r/CYb0iauKV9ZLEAE/review';
+
 export const DISCLOSURE =
   "We're paid by our partner clinics, not by you. Our help is free, and you pay the clinic the same price as booking with them yourself.";
 
