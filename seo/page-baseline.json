@@ -22,7 +22,7 @@
  "/dental-crowns-mexico": {
   "title": "Dental Crowns and Bridges in Mexico: 2026 Cost vs. the US",
   "h1": "Dental Crowns and Bridges in Mexico: 2026 Prices, Materials and What to Expect",
-  "words": 1663
+  "words": 1667
  },
  "/dental-implants-mexico": {
   "title": "Dental Implant Cost in Mexico 2026: Prices vs. the US",
@@ -32,12 +32,12 @@
  "/dental-veneers-mexico": {
   "title": "Dental Veneers in Mexico: 2026 Cost vs. the US",
   "h1": "Dental Veneers in Mexico: 2026 Prices and What to Expect",
-  "words": 942
+  "words": 980
  },
  "/dentures-mexico": {
   "title": "Dentures in Mexico: Snap-in and Traditional, 2026 Prices",
   "h1": "Dentures in Mexico: Snap-in and Traditional Dentures, 2026 Prices",
-  "words": 690
+  "words": 1001
  },
  "/free-quote": {
   "title": "Free Dental Quote in Mexico: Send Your X-rays",
@@ -47,7 +47,7 @@
  "/guides": {
   "title": "Guides to Dental Work in Mexico | Beyond Borders Dental",
   "h1": "Guides to dental work in Mexico",
-  "words": 452
+  "words": 474
  },
  "/guides/braces-vs-invisalign": {
   "title": "Braces vs. Invisalign in Mexico: Which Is Right for You?",
@@ -72,7 +72,7 @@
  "/guides/dental-implant-brands": {
   "title": "Dental Implant Brands: Neodent, Straumann and Nobel Biocare",
   "h1": "Dental Implant Brands: What Our Partner Clinics Use and Why It Matters",
-  "words": 657
+  "words": 710
  },
  "/guides/dental-implants-101": {
   "title": "Dental Implants 101: How They Work, Types and Cost",
@@ -92,7 +92,7 @@
  "/guides/financing-dental-care": {
   "title": "Financing Dental Work in Mexico: How Payment Works",
   "h1": "Paying for Dental Work in Mexico: Payment, Financing and Budgeting",
-  "words": 654
+  "words": 699
  },
  "/guides/finish-dental-implant-another-dentist": {
   "title": "Can Another Dentist Finish My Dental Implant?",
@@ -113,6 +113,11 @@
   "title": "Is Playa del Carmen Safe for Dental Patients? (2026)",
   "h1": "Is Playa del Carmen Safe? What Dental Patients Should Know",
   "words": 693
+ },
+ "/guides/mercury-filling-removal-mexico": {
+  "title": "Mercury Filling Removal in Mexico: What to Know",
+  "h1": "Mercury Filling Removal in Mexico: What to Know First",
+  "words": 697
  },
  "/guides/reasons-dental-work-playa-del-carmen": {
   "title": "15 Reasons to Get Dental Work in Playa del Carmen",
@@ -177,12 +182,12 @@
  "/reviews": {
   "title": "Dental Work in Mexico: Patient Reviews",
   "h1": "What our patients say",
-  "words": 159
+  "words": 1753
  },
  "/root-canal-mexico": {
   "title": "Root Canal in Mexico: 2026 Cost and What to Expect",
   "h1": "Root Canal in Mexico: 2026 Prices and What to Expect",
-  "words": 540
+  "words": 749
  },
  "/sms-privacy-policy": {
   "title": "SMS Privacy Policy | Beyond Borders Dental",
@@ -202,6 +207,6 @@
  "/treatments": {
   "title": "Dental Treatments in Mexico: Implants, All-on-4, Crowns",
   "h1": "Dental treatments in Mexico",
-  "words": 268
+  "words": 271
  }
 }
