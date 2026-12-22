@@ -36,6 +36,7 @@ If you want teeth that never come out, see [All-on-4 and All-on-6](/all-on-4-mex
 | Traditional dentures, per arch | $500–1,750 | $800–1,000 |
 | Snap-in dentures, per arch | Varies widely | $5,000–6,000 |
 | Snap-in dentures, both arches | Varies widely | $10,000–12,000 |
+| Veneer, per tooth | $800–2,500 | $500–550 |
 
 Typical 2026 ranges, confirmed with our partner clinics. Your quote is based on your own treatment plan. See all [dental prices in Mexico](/prices).
 

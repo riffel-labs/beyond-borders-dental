@@ -28,6 +28,7 @@ This guide shows what each treatment costs, what a quote should include, the ext
 |All-on-4, per arch|$30,000–45,000|$11,500–15,000|Implants, temporary teeth and final fixed teeth|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|Implants, temporary teeth and final fixed teeth|
 |Full-mouth reconstruction, per arch|$30,000–90,000 or more for the whole mouth|About $12,000–15,000|Depends on your plan|
+|Veneer, per tooth|$800–2,500|$500–550|Custom-made shell bonded to the front of the tooth|
 
 Typical 2026 ranges. Your quote is based on your own treatment plan, after the clinic reviews your X-rays or CT scan.
 

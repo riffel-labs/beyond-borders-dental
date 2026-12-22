@@ -86,6 +86,7 @@ On both trips your clinic picks you up at your hotel for every appointment and b
 |All-on-4, per arch|$30,000–45,000|$11,500–15,000|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|
 |Full-mouth reconstruction, per arch|$30,000–90,000 or more for the whole mouth|About $12,000–15,000|
+|Veneer, per tooth|$800–2,500|$500–550|
 
 Typical 2026 ranges. Your quote is based on your own treatment plan.
 
