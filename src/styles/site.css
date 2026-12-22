@@ -63,6 +63,7 @@ p { max-width: 70ch; text-wrap: pretty; }
 a { color: var(--color-link); font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
 a:hover { text-decoration-thickness: 0.15em; }
 :focus-visible { outline: 3px solid var(--color-heading); outline-offset: 3px; border-radius: 4px; }
+:is(.bg-brand, .ftr) :focus-visible { outline-color: var(--color-brand-contrast); }
 strong, b { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) { html:focus-within { scroll-behavior: smooth; } }
 
@@ -87,6 +88,8 @@ strong, b { font-weight: 700; }
 .label { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent); }
 .mt { margin-top: 1rem; }
 .mt2 { margin-top: 2rem; }
+/* The space around a block comes from the block, not from what happens to be first in it. */
+:is(.wrap, .prose) > :first-child { margin-top: 0; }
 .grid { display: grid; gap: var(--gap); }
 @media (min-width: 40rem) { .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 60rem) { .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -102,7 +105,6 @@ strong, b { font-weight: 700; }
 .banner { padding-block: 2rem; }
 .banner :is(.label, .byline, .byline strong, .crumbs [aria-current]), .banner .crumbs li::before { color: var(--color-brand-contrast); }
 .banner .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin: 0; }
-.waiting { display: grid; place-items: center; padding: 1rem; text-align: center; background: var(--color-card); color: var(--color-ink); }
 @media (min-width: 48rem) { .banner { padding-block: 3rem; } }
 
 /* QA bar */
@@ -250,7 +252,6 @@ td.mx { font-weight: 700; }
 /* Articles */
 .byline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; font-size: 0.875rem; color: var(--color-muted); }
 .byline strong { color: var(--color-ink); }
-.takeaways { margin-top: 2rem; }
 .takeaways h2 { font-size: 1.4rem; }
 .cta-box { margin-top: 3rem; border-radius: var(--radius-card); padding: 1.5rem; }
 .more { list-style: none; padding: 0; }
@@ -289,6 +290,7 @@ tbody th { font-weight: 400; }
   .page { grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); column-gap: 3rem; row-gap: 0; }
   .page > aside { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 1rem; align-self: start; }
   .page > .body { margin-top: 1rem; }
+  .page > aside:first-child + .body { margin-top: 0; }
 }
 @media (max-width: 39.99rem) {
   table { font-size: 0.875rem; }
