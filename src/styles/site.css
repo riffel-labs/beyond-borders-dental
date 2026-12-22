@@ -309,4 +309,6 @@ tbody th { font-weight: 400; }
 .talk { border-top: 6px solid var(--color-action); }
 .talk-list li + li { border-top: 1px solid var(--line); }
 .talk-list a { display: flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+/* Small phones: keep the email address on one line. */
+@media (max-width: 24.99rem) { .talk { padding-inline: min(0.75rem, 3.2vw); } .talk-list a { font-size: 0.875rem; } }
 @media (min-width: 48rem) { .talk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .talk-list li + li { border: 0; } }
