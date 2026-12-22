@@ -2,8 +2,7 @@
 title: "Privacy Policy"
 seoTitle: "Privacy Policy"
 description: "How Beyond Borders Dental collects, uses and shares your information, including x-rays you send us for a quote, and the choices you have about it."
-updated: "December 17, 2026 (draft)"
-draft: true
+updated: "December 17, 2026"
 ---
 
 Beyond Borders Dental, LLC (“Beyond Borders Dental,” “we” or “us”) is a dental referral service based in Colorado. We connect patients from the US and Canada with dentists in Mexico. This policy explains what information we collect, how we use it, who we share it with and the choices you have. It applies to this website and to the emails, calls, texts and WhatsApp messages you exchange with us.
