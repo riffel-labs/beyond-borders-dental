@@ -252,6 +252,9 @@ td.mx { font-weight: 700; }
 
 /* Reviews */
 blockquote.rv { margin: 0; }
+blockquote.rv p + p { margin-top: 0.75rem; }
+.rvs { columns: 20rem; column-gap: var(--gap); }
+.rvs > .rv { break-inside: avoid; margin-bottom: var(--gap); }
 blockquote.rv footer { margin-top: 0.75rem; font-weight: 700; color: var(--color-heading); }
 
 /* Footer */
