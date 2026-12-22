@@ -19,7 +19,7 @@ Cost shouldn’t be the only reason to choose a dentist, though. This guide cove
 
 ## Is dental work in Mexico safe?
 
-It can be as safe as at home, but it depends on the clinic, just as it does in the US. Mexico has excellent dentists and some poor ones. The city matters far less than the dentist you choose.
+It can be as safe as at home, but it depends on the clinic, just as it does in the US. Mexico has excellent dentists and some poor ones. The city matters far less than the dentist you choose. For the risks and how to check a license, see [is it safe to get dental work in Mexico](/guides/is-dental-work-in-mexico-safe).
 
 Good clinics that treat American patients typically have:
 

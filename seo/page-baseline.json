@@ -7,12 +7,12 @@
  "/all-on-4-mexico": {
   "title": "All-on-4 in Mexico: 2026 Cost, Packages and Process",
   "h1": "All-on-4 and All-on-6 in Mexico: Cost, Packages and What to Expect",
-  "words": 2058
+  "words": 2128
  },
  "/cancellation-policy": {
   "title": "Appointment Cancellation Policy | Beyond Borders Dental",
   "h1": "Appointment Cancellation Policy",
-  "words": 274
+  "words": 347
  },
  "/contact": {
   "title": "Contact Beyond Borders Dental",
@@ -27,7 +27,7 @@
  "/dental-implants-mexico": {
   "title": "Dental Implant Cost in Mexico 2026: Prices vs. the US",
   "h1": "Dental Implants in Mexico: 2026 Prices and What's Included",
-  "words": 1702
+  "words": 1717
  },
  "/dental-veneers-mexico": {
   "title": "Dental Veneers in Mexico: 2026 Cost vs. the US",
@@ -47,7 +47,7 @@
  "/guides": {
   "title": "Guides to Dental Work in Mexico | Beyond Borders Dental",
   "h1": "Guides to dental work in Mexico",
-  "words": 382
+  "words": 452
  },
  "/guides/braces-vs-invisalign": {
   "title": "Braces vs. Invisalign in Mexico: Which Is Right for You?",
@@ -64,10 +64,15 @@
   "h1": "ClearChoice vs. Mexico (2026): All-on-4 Costs Compared With Nuvia, Aspen Dental and More",
   "words": 1317
  },
+ "/guides/compare-all-on-4-quotes-mexico": {
+  "title": "All-on-4 Quotes in Mexico: Why Prices Vary So Much",
+  "h1": "Why All-on-4 Prices in Mexico Vary So Much, and How to Compare Quotes",
+  "words": 773
+ },
  "/guides/dental-implant-brands": {
   "title": "Dental Implant Brands: Neodent, Straumann and Nobel Biocare",
   "h1": "Dental Implant Brands: What Our Partner Clinics Use and Why It Matters",
-  "words": 645
+  "words": 657
  },
  "/guides/dental-implants-101": {
   "title": "Dental Implants 101: How They Work, Types and Cost",
@@ -82,17 +87,27 @@
  "/guides/dental-work-mexico-guide": {
   "title": "Dental Work in Mexico: 2026 Guide to Costs and Safety",
   "h1": "The Complete Guide to Dental Work in Mexico (2026): Costs, Safety, Cities and Planning",
-  "words": 2145
+  "words": 2207
  },
  "/guides/financing-dental-care": {
   "title": "Financing Dental Work in Mexico: How Payment Works",
   "h1": "Paying for Dental Work in Mexico: Payment, Financing and Budgeting",
   "words": 654
  },
+ "/guides/finish-dental-implant-another-dentist": {
+  "title": "Can Another Dentist Finish My Dental Implant?",
+  "h1": "Can Another Dentist Finish My Dental Implant?",
+  "words": 725
+ },
  "/guides/forbes-feature": {
   "title": "Beyond Borders Dental Featured in Forbes",
   "h1": "Beyond Borders Dental Featured in Forbes",
   "words": 459
+ },
+ "/guides/is-dental-work-in-mexico-safe": {
+  "title": "Is It Safe to Get Dental Work in Mexico? What to Check",
+  "h1": "Is It Safe to Get Dental Work in Mexico?",
+  "words": 810
  },
  "/guides/is-playa-del-carmen-safe": {
   "title": "Is Playa del Carmen Safe for Dental Patients? (2026)",
@@ -130,7 +145,7 @@
   "words": 1048
  },
  "/locations": {
-  "title": "Dental Clinics in Mexico: Our Five Partner Cities",
+  "title": "Where to Get Dental Work in Mexico: 5 Cities Compared",
   "h1": "Dental clinics in Mexico, in five cities",
   "words": 255
  },
@@ -157,10 +172,10 @@
  "/privacy-policy": {
   "title": "Privacy Policy | Beyond Borders Dental",
   "h1": "Privacy Policy",
-  "words": 822
+  "words": 821
  },
  "/reviews": {
-  "title": "Patient Reviews | Beyond Borders Dental",
+  "title": "Dental Work in Mexico: Patient Reviews",
   "h1": "What our patients say",
   "words": 159
  },
@@ -172,12 +187,12 @@
  "/sms-privacy-policy": {
   "title": "SMS Privacy Policy | Beyond Borders Dental",
   "h1": "SMS Privacy Policy",
-  "words": 203
+  "words": 202
  },
  "/terms": {
   "title": "Terms and Conditions | Beyond Borders Dental",
   "h1": "Terms and Conditions",
-  "words": 415
+  "words": 414
  },
  "/tijuana": {
   "title": "Tijuana Dentists Near San Diego: 2026 Prices",
