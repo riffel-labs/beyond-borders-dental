@@ -4,7 +4,6 @@ seoTitle: "Root Canal in Mexico: 2026 Cost and What to Expect"
 description: "A root canal typically costs $250–400 in Mexico, against $800–1,500 in the US. What the treatment involves, why a crown often follows, and how to plan the trip."
 name: "Root canals"
 order: 60
-draft: true
 summary: "Save an infected or painful tooth instead of having it pulled."
 lead: "A root canal typically costs $250 to $400 in Mexico, against $800 to $1,500 in the US. It saves a tooth that would otherwise need to be pulled, and is often followed by a crown."
 glance: [{"label": "Root canal", "value": "$250–400 in Mexico"}, {"label": "Typical US price", "value": "$800–1,500"}, {"label": "Crown afterward", "value": "About $500–550 in Mexico"}, {"label": "Trips", "value": "Usually one"}]

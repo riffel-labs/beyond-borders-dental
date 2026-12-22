@@ -4,7 +4,6 @@ seoTitle: "Dentures in Mexico: Snap-in and Traditional, 2026 Prices"
 description: "Snap-in dentures in Mexico typically cost $5,000–6,000 per arch and traditional dentures $800–1,000 per arch. How they compare, the trips involved and what to ask."
 name: "Dentures"
 order: 70
-draft: true
 summary: "Traditional dentures, or snap-in dentures held by implants."
 lead: "Traditional dentures typically cost $800 to $1,000 per arch in Mexico. Snap-in dentures, which click onto implants so they don’t slip, typically cost $5,000 to $6,000 per arch."
 glance: [{"label": "Traditional dentures", "value": "$800–1,000 per arch in Mexico"}, {"label": "Snap-in dentures", "value": "$5,000–6,000 per arch in Mexico"}, {"label": "Both arches, snap-in", "value": "$10,000–12,000 in Mexico"}, {"label": "Snap-in trips", "value": "Two, 3 to 6 months apart"}]

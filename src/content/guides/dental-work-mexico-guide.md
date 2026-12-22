@@ -88,7 +88,7 @@ Not sure which city suits you? Tell us where you live and what treatment you nee
 
 ### Passport
 
-If you fly to Mexico, you need a US passport book. If you drive or walk across the border, a passport book or the cheaper passport card works for getting back into the US. A passport card only works in the border area, so you’ll need a passport book for Playa del [Carmen. Rules can change, so check the State Department’s passport card page](https://travel.state.gov/passportcard) before you go, and renew early if yours expires soon.
+If you fly to Mexico, you need a US passport book. If you drive or walk across the border, a passport book or the cheaper passport card works for getting back into the US. A passport card only works in the border area, so you’ll need a passport book for Playa del Carmen. Rules can change, so check the [State Department’s passport card page](https://travel.state.gov/content/travel/en/passports/need-passport/card.html) before you go, and renew early if yours expires soon.
 
 ### How long to stay
 
@@ -161,7 +161,14 @@ Once you’re home, keep up regular checkups and cleanings with your local denti
 
 ## Sources
 
-- [US State Department: Passport card: passport cards work for land and sea travel to](https://travel.state.gov/passportcard) Mexico, not for flights.
-- [US State Department: Crossing the US-Mexico border by land](https://travel.state.gov/content/travel/en/passports/need-passport/us-mexicoborder.html)
-- US prices for crowns and bridges: the sources listed in the Dental crowns and bridges in Mexico rewrite.
-- US prices for implants and All-on-4: the same ranges as in the Dental implant costs in Mexico rewrite.
+Passports and crossing the border:
+
+- [US State Department: Compare a passport card and book](https://travel.state.gov/content/travel/en/passports/need-passport/card.html) (the card works by land and sea, not for flights)
+- [US State Department: Crossing the US-Mexico border by land](https://travel.state.gov/content/travel/en/passports/apply-renew-passport/us-mexicoborder.html)
+
+US prices, as of 2026:
+
+- [Aspen Dental: Dental crowns cost](https://www.aspendental.com/dental-services/restorative-dentistry/dental-crowns/dental-crowns-cost/) (porcelain or ceramic crown, $1,269 average)
+- [Delta Dental: How much does a dental bridge cost?](https://deltadental.com/protect-my-smile/procedures/dental-bridges/treatment-cost) (3-unit bridge, about $3,600)
+- [CareCredit: US cost of dental veneers](https://www.carecredit.com/well-u/health-wellness/dental-veneers-cost-dental-veneers-financing/) ($1,020–2,506 per tooth)
+- [Aspen Dental: Tooth implant cost guide](https://www.aspendental.com/dental-implants/single-tooth/tooth-implant-cost/) (implant, abutment and crown, $4,259 average)

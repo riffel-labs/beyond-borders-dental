@@ -78,9 +78,9 @@ Los Algodones has a few small hotels within walking distance of the clinic, and 
 
 ## Sources
 
-- [Quechan Tribe: Andrade parking lot: $6 a day, $10 overnight; open 6 a.m. to 10 p.m.](https://quechantribe.com/departments-andrade-parking-lot.html) Arizona time.
+- [Quechan Tribe: Andrade parking lot](https://quechantribe.com/departments-andrade-parking-lot.html) ($6 a day, $10 overnight; open 6 a.m. to 10 p.m. Arizona time)
 - [Andrade Port of Entry: open 6 a.m. to 10 p.m.](https://en.wikipedia.org/wiki/Andrade_Port_of_Entry)
 - [Yuma Sun: Visiting in Yuma: directions from Yuma.](https://www.pressreader.com/usa/yuma-sun-visiting-in-yuma/20181031/281762745257931)
-- [MexPro: Understanding the FMM tourist permit, January 2026: required everywhere](https://mexpro.com/blog/fmm-procedures-change/) in Mexico, including border towns; free for 7 days or less.
-- [KYMA: Permit requirement at the Los Algodones crossing: Mexican officials asking](https://kyma.com/?p=1163865) walk-in visitors for the permit.
+- [MexPro: Understanding the FMM tourist permit, January 2026](https://mexpro.com/blog/fmm-procedures-change/) (required everywhere in Mexico, including border towns; free for 7 days or less)
+- [KYMA: Permit requirement at the Los Algodones crossing](https://kyma.com/?p=1163865) (Mexican officials asking walk-in visitors for the permit)
 - [US State Department: Passport card](https://travel.state.gov/passportcard)
