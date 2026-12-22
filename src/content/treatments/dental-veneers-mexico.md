@@ -4,7 +4,6 @@ seoTitle: "Dental Veneers in Mexico: 2026 Cost vs. the US"
 description: "Dental veneers typically cost $500–550 per tooth in Mexico, against $800–2,500 in the US. Who they suit, materials, the steps, how long they last and the risks."
 name: "Veneers"
 order: 75
-draft: true
 reviewed: 2026-12-22
 summary: "Change the color, shape or size of your front teeth."
 lead: "A dental veneer typically costs $500 to $550 per tooth in Mexico, against $800 to $2,500 in the US. Veneers are thin shells bonded to the front of your teeth to change their color, shape or size."
