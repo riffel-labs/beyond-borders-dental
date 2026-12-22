@@ -55,12 +55,14 @@ If your remaining teeth need to come out, you can often have a denture fitted th
 
 | Treatment | Typical US price | Typical price in Mexico |
 |---|---|---|
-| Traditional dentures, per arch | $500–1,750 | $800–1,000 |
+| Traditional dentures, per arch | $1,100–2,500 | $800–1,000 |
 | Snap-in dentures, per arch | Varies widely | $5,000–6,000 |
 | Snap-in dentures, both arches | Varies widely | $10,000–12,000 |
 | Veneer, per tooth | $800–2,500 | $500–550 |
 
 Typical 2026 ranges, confirmed with our partner clinics. The price of traditional dentures depends on the material. Your quote is based on your own treatment plan. See all [dental prices in Mexico](/prices).
+
+Basic dentures can cost about $450 per arch in the US, and premium ones much more than our range. Ask what material each quote covers.
 
 ## What to expect
 
@@ -83,3 +85,5 @@ Your clinic picks you up at your hotel for every appointment. Implant cases are 
 
 - [Cleveland Clinic: dentures](https://my.clevelandclinic.org/health/treatments/10900-dentures)
 - [American Dental Association, MouthHealthy: dentures](https://www.mouthhealthy.org/all-topics-a-z/dentures)
+- [Delta Dental: US cost of dentures](https://www.deltadental.com/protect-my-smile/procedures/dentures/cost-and-insurance-coverage/)
+- [CareCredit: US denture prices](https://www.carecredit.com/well-u/health-wellness/denture-cost/)
