@@ -100,6 +100,8 @@ Two quotes that look far apart may not cover the same things. Many quotes leave 
 
 A quote for “the implant” alone can be half the real cost. Our quotes spell out what’s included, so you know the full price before you travel.
 
+Already have an implant that was never finished? See [can another dentist finish my implant](/guides/finish-dental-implant-another-dentist).
+
 ## Budgeting for the whole trip
 
 Even with travel, most patients save a large share of the US price. Plan for:

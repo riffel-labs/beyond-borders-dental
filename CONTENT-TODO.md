@@ -18,6 +18,9 @@ None right now. Terri reviewed them all in December 2026.
 - Logo and share image (next pass, when images come back).
 
 ## At launch (Jason)
+- Before switching the domain, export every address Google knows from Search
+  Console and compare it with `seo/redirect-map.csv`. Dec 22, 2026: several
+  indexed pages were missing from the map and have been added.
 - 19 old addresses have no new home and will 404 on purpose (see
   `seo/redirect-map.csv`, "gone" rows).
 - 5 old addresses use `?` query strings, which `_redirects` can't match;
