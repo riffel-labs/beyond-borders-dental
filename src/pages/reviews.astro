@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Banner from '../components/Banner.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { CONTACT } from '../data/content';
+import { CONTACT, GOOGLE_REVIEW } from '../data/content';
 import { LONG_REVIEWS, SHORT_REVIEWS } from '../data/reviews';
 const groups = [
   { id: 'stories', title: 'Their stories', list: LONG_REVIEWS },
@@ -29,8 +29,12 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews'
           </div>
         </section>
       ))}
-      <h2 class="mt2">Had treatment with us?</h2>
-      <p class="mt">We’d love to hear how it went. Email your review to <a href={CONTACT.emailHref}>{CONTACT.email}</a>, and let us know if we may share it here.</p>
+      <section class="mt2" aria-labelledby="yours">
+        <h2 id="yours">Did we help you?</h2>
+        <p class="mt">Tell others what it was like to work with us: how we helped before, during or after your trip. A sentence or two is plenty.</p>
+        <div class="btns"><a class="btn btn-action" href={GOOGLE_REVIEW}>Review us on Google</a></div>
+        <p class="mt">No Google account? Email your review to <a href={CONTACT.emailHref}>{CONTACT.email}</a>, and let us know if we may share it here.</p>
+      </section>
     </div>
   </div>
   <CtaBand title="Have a question before you decide?" />
