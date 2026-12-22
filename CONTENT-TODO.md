@@ -4,8 +4,7 @@ Pages marked **draft** show a "Draft copy" note on QA. Claude wrote them from
 Terri's notes and general knowledge; Terri must read and approve each one.
 
 ## Draft pages
-- Guides: is dental work in Mexico safe, comparing All-on-4 quotes, finishing
-  an implant another dentist started
+None right now. Terri reviewed them all in December 2026.
 
 ## Decisions needed
 - Legal pages: Terri approved all four in December 2026. Still worth having a

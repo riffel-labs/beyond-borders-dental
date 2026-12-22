@@ -5,7 +5,6 @@ description: "All-on-4 in Mexico is advertised from about $5,000 to $15,000 per 
 summary: "Why one clinic says $5,000 and another says $12,000, with a checklist to compare them."
 topic: "Costs"
 order: 88
-draft: true
 published: 2026-12-22
 reviewed: 2026-12-22
 takeaways: ["A low advertised price may cover only the surgery and temporary teeth.", "Compare the total for both trips, including your final teeth.", "Ask every clinic the same questions, and get the answers in writing."]

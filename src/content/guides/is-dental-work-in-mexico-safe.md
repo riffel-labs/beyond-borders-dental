@@ -5,7 +5,6 @@ description: "Dental work in Mexico can be safe if you choose the dentist carefu
 summary: "The real risks, how to check a dentist’s license, and the questions to ask first."
 topic: "Planning"
 order: 92
-draft: true
 published: 2026-12-22
 reviewed: 2026-12-22
 takeaways: ["It can be safe, but it depends on the dentist you choose, not on the country.", "You can look up a dentist’s professional license in Mexico’s free national registry.", "Plan your follow-up care and get copies of your records before you go home."]
