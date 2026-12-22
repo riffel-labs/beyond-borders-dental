@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Disclosure from '../components/Disclosure.astro';
 const cities = (await getCollection('cities')).sort((a, b) => b.data.order - a.data.order);
@@ -19,13 +19,9 @@ const rows = [
   description="Our partner dental clinics are in Los Algodones, Mexicali, Ciudad Juárez, Tijuana and Playa del Carmen. Compare how to get there and which city suits you best."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>Dental clinics in Mexico, in five cities</h1>
-      <p class="mt">We work with a small number of clinics we know personally, from the border to the Caribbean. Border cities are easiest for treatment that takes more than one trip; Playa del Carmen suits patients who’d rather fly and recover by the sea.</p>
-    </div>
-  </section>
+  <Banner wide title="Dental clinics in Mexico, in five cities" crumbs={crumbs}>
+    <p class="mt">We work with a small number of clinics we know personally, from the border to the Caribbean. Border cities are easiest for treatment that takes more than one trip; Playa del Carmen suits patients who’d rather fly and recover by the sea.</p>
+  </Banner>
   <section class="sec" aria-labelledby="cities">
     <div class="wrap">
       <h2 id="cities">Choose your city</h2>

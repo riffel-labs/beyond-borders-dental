@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import CtaBand from '../components/CtaBand.astro';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About us', href: '/about' }];
 ---
@@ -9,13 +9,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'About us', href: '/about' 
   description="Since 2016, Beyond Borders Dental has connected US and Canadian patients with dentists we know personally in Mexico. Free for patients, with support after you're home."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>About Beyond Borders Dental</h1>
-      <p class="mt">Since 2016, we’ve helped patients from the United States and Canada get quality dental care in Mexico at a price they can afford. We’re a referral service based in Colorado: we don’t run a clinic ourselves. We connect you with dentists in Mexico we know personally, and we stay with you from your first question until you’re home and healed.</p>
-    </div>
-  </section>
+  <Banner title="About Beyond Borders Dental" crumbs={crumbs}>
+    <p class="mt">Since 2016, we’ve helped patients from the United States and Canada get quality dental care in Mexico at a price they can afford. We’re a referral service based in Colorado: we don’t run a clinic ourselves. We connect you with dentists in Mexico we know personally, and we stay with you from your first question until you’re home and healed.</p>
+  </Banner>
 
   <section class="sec">
     <div class="wrap narrow prose">

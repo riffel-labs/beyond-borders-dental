@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -40,14 +40,10 @@ const faqs = [
   description="How Beyond Borders Dental works: send your x-rays, get a plan and price from a dentist we know, plan your trip, and get support before, during and after treatment."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>How getting dental care in Mexico works with us</h1>
-      <p class="mt">You send us your x-rays, we match you with a dentist we know personally, and we’re with you from your first question until you’re home and healed. Our help is free for patients.</p>
-      <ContactButtons quote />
-    </div>
-  </section>
+  <Banner title="How getting dental care in Mexico works with us" crumbs={crumbs}>
+    <p class="mt">You send us your x-rays, we match you with a dentist we know personally, and we’re with you from your first question until you’re home and healed. Our help is free for patients.</p>
+    <ContactButtons onBrand quote />
+  </Banner>
 
   <section class="sec" aria-labelledby="steps">
     <div class="wrap narrow">

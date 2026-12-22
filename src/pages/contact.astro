@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import { CONTACT } from '../data/content';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact' }];
 ---
@@ -9,19 +9,18 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact'
   description="Questions about dental work in Mexico? Call, text or WhatsApp 720-954-8905 or email ask@beyondbordersdental.com. Monday to Friday, 9 a.m. to 6 p.m. Mountain Time."
   crumbs={crumbs}
 >
+  <Banner title="Contact us" crumbs={crumbs}>
+    <p class="mt">We’re here to answer your questions about dental care in Mexico, from your first question until you’re home and healed. A real person answers.</p>
+    <div class="btns">
+      <a class="btn btn-white" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
+      <a class="btn btn-ghost" href={CONTACT.smsHref}>Text us</a>
+      <a class="btn btn-ghost" href={CONTACT.whatsappHref}>WhatsApp us</a>
+      <a class="btn btn-ghost" href={CONTACT.emailHref}>Email us</a>
+    </div>
+  </Banner>
   <section class="sec">
     <div class="wrap narrow">
-      <Crumbs items={crumbs} />
-      <h1>Contact us</h1>
-      <p class="mt">We’re here to answer your questions about dental care in Mexico, from your first question until you’re home and healed. A real person answers.</p>
-      <div class="btns">
-        <a class="btn btn-action" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
-        <a class="btn btn-outline" href={CONTACT.smsHref}>Text us</a>
-        <a class="btn btn-outline" href={CONTACT.whatsappHref}>WhatsApp us</a>
-        <a class="btn btn-outline" href={CONTACT.emailHref}>Email us</a>
-      </div>
-
-      <h2 class="mt2">Ways to reach us</h2>
+      <h2>Ways to reach us</h2>
       <div class="tbl"><table>
         <tbody>
           <tr><th scope="row"><strong>Call or text</strong></th><td><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></td></tr>

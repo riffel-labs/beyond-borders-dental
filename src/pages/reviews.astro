@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Crumbs from '../components/Crumbs.astro';
+import Banner from '../components/Banner.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { CONTACT } from '../data/content';
 import { LONG_REVIEWS, SHORT_REVIEWS } from '../data/reviews';
@@ -15,13 +15,9 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews'
   description="Read what patients say about their dental work in Mexico with Beyond Borders Dental: implants, crowns, bridges and dentures in Juárez, Los Algodones and beyond."
   crumbs={crumbs}
 >
-  <section class="bg-card bline sec">
-    <div class="wrap">
-      <Crumbs items={crumbs} />
-      <h1>What our patients say</h1>
-      <p class="mt">Real words from patients we’ve helped get dental care in Mexico, shared with their permission. First name and last initial only, with clinic names removed.</p>
-    </div>
-  </section>
+  <Banner wide title="What our patients say" crumbs={crumbs}>
+    <p class="mt">Real words from patients we’ve helped get dental care in Mexico, shared with their permission. First name and last initial only, with clinic names removed.</p>
+  </Banner>
   <div class="sec">
     <div class="wrap">
       <div class="note"><p>Everyone’s teeth and treatment are different, so your experience and cost may be too. Prices in reviews are what those patients paid at the time. See our <a href="/prices">current prices in Mexico</a>.</p></div>
