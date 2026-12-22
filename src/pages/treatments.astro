@@ -25,7 +25,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Treatments', href: '/treat
       <div class="grid g2">
         {treatments.map((t) => <a class="card" href={`/${t.id}`}><strong>{t.data.name}</strong><span>{t.data.summary}</span></a>)}
       </div>
-      <p class="mt">Also offered: cleanings, fillings, veneers, whitening and smile makeovers. Read about <a href="/guides/smile-makeover">smile makeovers</a> and <a href="/guides/braces-vs-invisalign">braces vs. Invisalign</a>, or <a href="/contact">ask us</a> about any treatment.</p>
+      <p class="mt">Also offered: cleanings, fillings, whitening and smile makeovers. Read about <a href="/guides/smile-makeover">smile makeovers</a> and <a href="/guides/braces-vs-invisalign">braces vs. Invisalign</a>, or <a href="/contact">ask us</a> about any treatment.</p>
       <h2 class="mt2">Typical prices</h2>
       <PriceTable links />
     </div>
