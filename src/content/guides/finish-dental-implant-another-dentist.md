@@ -5,7 +5,6 @@ description: "Had an implant placed but never got the crown? Another dentist can
 summary: "You have the implant but not the tooth. What a new dentist needs to finish the job."
 topic: "Implants"
 order: 72
-draft: true
 published: 2026-12-22
 reviewed: 2026-12-22
 takeaways: ["Another dentist can often finish an implant, even years later, if it’s healthy.", "The new parts must match your implant’s exact brand and size.", "Parts are usually ordered before you travel, so expect to pay for them in advance."]
