@@ -11,8 +11,8 @@ None right now. Terri reviewed them all in December 2026.
   lawyer look at the terms before launch.
 - Free quote: patients email or WhatsApp their x-rays for now. No upload form
   until we decide how health information is handled.
-- Reviews: 3 are on the site. Confirm permission to use them, and send the
-  rest (the old site has about 32).
+- Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
+  confirmed by Terri. Three more were left off on purpose; don't add them.
 - Can a dentist be named as medical reviewer on the guides? (Real name and
   credentials only.)
 - Logo and share image (next pass, when images come back).
