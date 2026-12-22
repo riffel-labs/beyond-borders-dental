@@ -2,8 +2,7 @@
 title: "Terms and Conditions"
 seoTitle: "Terms and Conditions"
 description: "The terms for using Beyond Borders Dental’s free dental referral service and website: what we do, what the clinic does, quotes, payment and your responsibilities."
-updated: "December 2026 (draft)"
-draft: true
+updated: "December 2026"
 ---
 
 These terms apply to your use of this website and the free referral service of Beyond Borders Dental, LLC (“Beyond Borders Dental,” “we” or “us”). By using them, you agree to these terms.
