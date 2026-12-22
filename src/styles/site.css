@@ -81,9 +81,7 @@ strong, b { font-weight: 700; }
 .bg-brand :is(h1, h2, h3, a:not(.btn)) { color: var(--color-brand-contrast); }
 .bline { border-block: 1px solid var(--line); }
 .stack > * + * { margin-top: 1rem; }
-.lead { font-size: 1.15rem; }
 .photo { display: block; max-width: 100%; height: auto; margin-top: 1.5rem; border-radius: var(--radius-card); }
-@media (min-width: 48rem) { .lead { font-size: 1.25rem; } }
 .muted { color: var(--color-muted); }
 .small { font-size: 0.875rem; }
 .label { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent); }
@@ -254,7 +252,6 @@ td.mx { font-weight: 700; }
 
 /* Reviews */
 blockquote.rv { margin: 0; }
-blockquote.rv p { font-size: 1.15rem; }
 blockquote.rv footer { margin-top: 0.75rem; font-weight: 700; color: var(--color-heading); }
 
 /* Footer */
