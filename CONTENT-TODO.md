@@ -14,6 +14,8 @@ None right now. Terri reviewed them all in December 2026.
 - Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
   confirmed by Terri. Three more were left off on purpose; don't add them.
 - Dentures: a typical price in Mexico for partial dentures (left out for now).
+- Mercury filling removal: which clinics do it (confirm at least one before
+  launch), the safety steps they use and a typical price.
 - Can a dentist be named as medical reviewer on the guides? (Real name and
   credentials only.)
 - Logo and share image (next pass, when images come back).

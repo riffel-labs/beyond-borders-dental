@@ -23,7 +23,7 @@ A crown is a custom-made cap that covers the whole visible part of a tooth. It r
 ### When you need a crown
 
 - A tooth is cracked, broken or badly worn
-- A large filling leaves too little healthy tooth
+- A large filling leaves too little healthy tooth (see [replacing silver fillings](/guides/mercury-filling-removal-mexico))
 - The tooth has had a root canal, which leaves it more brittle
 - A tooth is badly stained or misshapen
 - To cover a dental implant, or to anchor a bridge
