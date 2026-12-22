@@ -53,7 +53,7 @@ A crown typically costs $500–550 in Mexico. See [crowns and bridges in Mexico]
 
 For one small filling, probably not, once you add travel. It can make sense if you need several replaced, or you’re already coming for crowns, implants or other work.
 
-Send us your x-rays and tell us which teeth you’re asking about. We’ll ask our partner clinics who can do the work and how they do it, and you’ll get a written plan and price before you travel.
+All of our partner clinics remove and replace silver fillings. Send us your x-rays and tell us which teeth you’re asking about. We’ll ask the dentist how they’d do the work, and you’ll get a written plan and price before you travel.
 
 ## Sources
 
