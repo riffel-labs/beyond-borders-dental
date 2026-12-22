@@ -7,11 +7,11 @@ topic: "Planning"
 takeaways: ["For major work like implants, crowns and dentures, Mexico typically costs about half the US price or less.", "Safety depends on the dentist, not the city: check training, equipment, materials and a written guarantee.", "Flying in needs a passport book; crossing by land, a passport card also gets you back into the US.", "Implants take two trips, 3 to 6 months apart; crowns and bridges usually take one trip of 2 to 3 days."]
 related: ["/prices", "/locations", "/how-it-works", "dental-insurance-mexico"]
 order: 95
-faqs: [{"q": "How much can I save on dental work in Mexico?", "a": "On major work, usually about half the US price or more. For example, a crown costs about $500–550 in Mexico versus $1,200–1,400 in the US, and All-on-4 starts at $11,500 per arch versus $30,000–45,000."}, {"q": "Do I need a passport?", "a": "Yes, to fly. If you cross by land, a passport book or passport card works for getting back into the US."}, {"q": "Do the dentists speak English?", "a": "At our partner clinics, yes. We also speak with you in English throughout."}, {"q": "How many trips will I need?", "a": "Crowns and bridges usually take one trip of 2–3 days. Implants and All-on-4 usually take two trips, 3–6 months apart."}, {"q": "Will my insurance pay?", "a": "Some plans pay part of the cost. You’ll get an itemized invoice to send in a claim, so check with your insurer first."}, {"q": "What if something goes wrong after I get home?", "a": "Your clinic’s written guarantee covers its work. If you’re unhappy or can’t reach the clinic, contact us and we’ll step in on your side."}, {"q": "Which city should I choose?", "a": "Border cities are easiest for treatment that takes more than one trip. Playa del Carmen is best if you’d like a vacation with your treatment."}]
+faqs: [{"q": "How much can I save on dental work in Mexico?", "a": "On major work, usually about half the US price or more. For example, a crown costs about $500–550 in Mexico versus $1,200–1,400 in the US, and All-on-4 starts at $11,500 per arch versus $25,000–38,000."}, {"q": "Do I need a passport?", "a": "Yes, to fly. If you cross by land, a passport book or passport card works for getting back into the US."}, {"q": "Do the dentists speak English?", "a": "At our partner clinics, yes. We also speak with you in English throughout."}, {"q": "How many trips will I need?", "a": "Crowns and bridges usually take one trip of 2–3 days. Implants and All-on-4 usually take two trips, 3–6 months apart."}, {"q": "Will my insurance pay?", "a": "Some plans pay part of the cost. You’ll get an itemized invoice to send in a claim, so check with your insurer first."}, {"q": "What if something goes wrong after I get home?", "a": "Your clinic’s written guarantee covers its work. If you’re unhappy or can’t reach the clinic, contact us and we’ll step in on your side."}, {"q": "Which city should I choose?", "a": "Border cities are easiest for treatment that takes more than one trip. Playa del Carmen is best if you’d like a vacation with your treatment."}]
 ---
 ## Is dental work in Mexico worth it?
 
-For major dental work, yes, for most people. In 2026, a dental implant with its crown costs about $1,800–2,200 with our partner clinics in Mexico, compared with $3,000–5,000 in the US. A full arch of fixed teeth (All-on-4) starts at $11,500, compared with $30,000–45,000 in the US. Even after flights and a hotel, the savings usually run into thousands of dollars.
+For major dental work, yes, for most people. In 2026, a dental implant with its crown costs about $1,800–2,200 with our partner clinics in Mexico, compared with $3,000–5,000 in the US. A full arch of fixed teeth (All-on-4) starts at $11,500, compared with $25,000–38,000 in the US. Even after flights and a hotel, the savings usually run into thousands of dollars.
 
 The savings are biggest on implants, full-arch teeth, crowns, bridges and dentures. For a cleaning or a single filling, the trip usually isn’t worth it.
 
@@ -56,7 +56,7 @@ With our partner clinics, most major treatments cost about half of the US price 
 |Veneer, per tooth|$800–2,500|$500–550|
 |Single implant, with abutment and crown|$3,000–5,000|$1,800–2,200|
 |Snap-in dentures, per arch|Varies widely|$5,000–6,000|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|
 |Full-mouth reconstruction, per arch|$30,000–90,000 or more for the whole mouth|About $12,000–15,000|
 
@@ -172,3 +172,5 @@ US prices, as of 2026:
 - [Delta Dental: How much does a dental bridge cost?](https://deltadental.com/protect-my-smile/procedures/dental-bridges/treatment-cost) (3-unit bridge, about $3,600)
 - [CareCredit: US cost of dental veneers](https://www.carecredit.com/well-u/health-wellness/dental-veneers-cost-dental-veneers-financing/) ($1,020–2,506 per tooth)
 - [Aspen Dental: Tooth implant cost guide](https://www.aspendental.com/dental-implants/single-tooth/tooth-implant-cost/) (implant, abutment and crown, $4,259 average)
+- [Real Dental Costs: All-on-4 cost per arch](https://realdentalcosts.com/en/all-on-4/) (final zirconia teeth, $25,000–38,000 per arch)
+- [Real Dental Costs: Full mouth dental implants cost](https://realdentalcosts.com/en/full-mouth-dental-implants-cost/) (both arches)

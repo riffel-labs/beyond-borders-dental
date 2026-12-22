@@ -29,7 +29,7 @@ Tijuana sits right on the border with San Diego, which makes it one of the easie
 |Veneer, per tooth|$800–2,500|$500–550|
 |Single implant, with abutment and crown|$3,000–5,000|$1,800–2,200|
 |Snap-in dentures, per arch|Varies widely|$5,000–6,000|
-|All-on-4, per arch|$30,000–45,000|$11,500–15,000|
+|All-on-4, per arch|$25,000–38,000|$11,500–15,000|
 |All-on-6, per arch|More than All-on-4|$13,500–17,000|
 
 Typical 2026 ranges. Your quote depends on your clinic and your own treatment plan, after the dentist reviews your X-rays or CT scan. Our quotes spell out what’s included, so you know the full price before you travel.

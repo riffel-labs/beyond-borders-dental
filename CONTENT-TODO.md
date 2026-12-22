@@ -7,9 +7,6 @@ Terri's notes and general knowledge; Terri must read and approve each one.
 None right now. Terri reviewed them all in December 2026.
 
 ## Decisions needed
-- US price for All-on-4 ($30,000–45,000 per arch): no source found for it.
-  2026 published estimates run lower. Confirm or change it, then add the
-  source to the "Dental work in Mexico" guide.
 - Legal pages: Terri approved all four in December 2026. Still worth having a
   lawyer look at the terms before launch.
 - Free quote: patients email or WhatsApp their x-rays for now. No upload form
