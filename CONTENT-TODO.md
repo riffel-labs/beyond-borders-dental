@@ -4,7 +4,7 @@ Pages marked **draft** show a "Draft copy" note on QA. Claude wrote them from
 Terri's notes and general knowledge; Terri must read and approve each one.
 
 ## Draft pages
-- Treatments: dentures, root canal, veneers
+- Treatments: dentures, root canal
 - Cities: Tijuana, Playa del Carmen
 - Guides: implant brands, financing, smile makeover
 - Legal: privacy policy, SMS privacy policy, terms (the terms notes had no
