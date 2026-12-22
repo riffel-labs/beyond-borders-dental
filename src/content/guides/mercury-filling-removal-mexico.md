@@ -5,7 +5,6 @@ description: "Thinking about replacing silver mercury fillings in Mexico? When i
 summary: "When to replace silver fillings, when to leave them alone, and how removal is done."
 topic: "Treatments"
 order: 24
-draft: true
 published: 2026-12-22
 reviewed: 2026-12-22
 takeaways: ["Worn, cracked or leaking silver fillings are a good reason to talk to a dentist.", "The FDA doesn’t recommend removing fillings in good condition unless it’s medically necessary.", "Ask any clinic how it limits mercury exposure: water spray and strong suction matter most."]
