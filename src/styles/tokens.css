@@ -1,19 +1,198 @@
 /*
   Design tokens: the ONLY place brand colors, fonts and spacing are defined.
-  PLACEHOLDER values: replace them with the real brand (see BRAND.md).
-  Tailwind v4 turns each --color-* / --font-* into utilities such as
-  bg-brand, text-ink, font-heading.
-*/
-@theme {
-  --color-brand: #0f4c5c;
-  --color-brand-contrast: #ffffff;
-  --color-accent: #e36414;
-  --color-ink: #1f2933;
-  --color-muted: #52606d;
-  --color-surface: #f7f5f2;
+  Pages and components use them as CSS variables: var(--color-ink).
+  Two more roles are mixed from these in site.css, never typed as hex:
+    --line (borders) and --tint (soft panels). See standards/themes.md.
 
-  --font-heading: Georgia, 'Times New Roman', serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  Three candidate palettes (A, B, C) are under review. Each has a light and a
+  dark version; dark follows the visitor's device setting. The default (no
+  data-palette attribute) is palette C. On preview builds a picker sets
+  data-palette / data-mode on <html> (see ThemePicker.astro). Only the QA build
+  ships palettes A and B (see astro.config.mjs, qaOnlyThemes).
+  Every text pairing below passes WCAG AA (4.5:1) in every palette and mode.
+
+  What each color is for:
+    surface          page background
+    card             cards and white sections
+    ink / muted      body text / secondary text
+    heading          headings and brand-colored text
+    brand            filled bands (hero, call-to-action), with brand-contrast text
+    action           main buttons, with action-contrast text
+    accent           small highlights: checkmarks, labels, logo "Dental"
+    link             text links
+    deep             footer background (always dark, white text)
+    preview          the QA / draft bar at the top (not themed, never on live)
+*/
+/* Shared by every theme. */
+:root {
+  /* Preview bar only (QA / draft builds). Same in every theme. */
+  --color-preview: #ffb81f;
+  --color-preview-ink: #1f1f1f;
+
+  /* Atkinson Hyperlegible: designed by the Braille Institute for low vision.
+     "Atkinson fallback" is the device's Arial resized to match it, so the
+     page doesn't jump when the real font arrives (see site.css). */
+  --font-body: 'Atkinson Hyperlegible', 'Atkinson fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --radius-card: 0.75rem;
+}
+
+:root {
+  color-scheme: light dark;
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+}
+:root[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+/* @qa-only:start */
+/* Palette A (QA build only: shipped for the theme picker) */
+:root[data-palette="a"] {
+  --color-surface: #F7F2F9;
+  --color-card: #FFFFFF;
+  --color-ink: #1F1F1F;
+  --color-muted: #4A4A4A;
+  --color-heading: #7C5193;
+  --color-brand: #7C5193;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #0A7A4C;
+  --color-action-contrast: #FFFFFF;
+  --color-accent: #117045;
+  --color-link: #117045;
+  --color-deep: #2E1F38;
+}
+
+@media (prefers-color-scheme: dark) {
+:root[data-palette="a"]:not([data-mode="light"]) {
+  --color-surface: #17131A;
+  --color-card: #251D2B;
+  --color-ink: #EDE8F0;
+  --color-muted: #C4BCCA;
+  --color-heading: #D3B4E2;
+  --color-brand: #4E3260;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #7AD0AC;
+  --color-action-contrast: #0E2A1E;
+  --color-accent: #7AD0AC;
+  --color-link: #7AD0AC;
+  --color-deep: #0E0B10;
+}
+}
+
+:root[data-palette="a"][data-mode="dark"] {
+  --color-surface: #17131A;
+  --color-card: #251D2B;
+  --color-ink: #EDE8F0;
+  --color-muted: #C4BCCA;
+  --color-heading: #D3B4E2;
+  --color-brand: #4E3260;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #7AD0AC;
+  --color-action-contrast: #0E2A1E;
+  --color-accent: #7AD0AC;
+  --color-link: #7AD0AC;
+  --color-deep: #0E0B10;
+}
+
+/* Palette B */
+:root[data-palette="b"] {
+  --color-surface: #FAF7F2;
+  --color-card: #FFFFFF;
+  --color-ink: #2A2A2A;
+  --color-muted: #4B5563;
+  --color-heading: #1E3A5F;
+  --color-brand: #1E3A5F;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #0F766E;
+  --color-action-contrast: #FFFFFF;
+  --color-accent: #0F766E;
+  --color-link: #0F766E;
+  --color-deep: #13263D;
+}
+
+@media (prefers-color-scheme: dark) {
+:root[data-palette="b"]:not([data-mode="light"]) {
+  --color-surface: #0F1722;
+  --color-card: #1A2533;
+  --color-ink: #E8EDF2;
+  --color-muted: #B8C2CE;
+  --color-heading: #A9C7E8;
+  --color-brand: #22406A;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #5EC8BD;
+  --color-action-contrast: #0B2220;
+  --color-accent: #5EC8BD;
+  --color-link: #5EC8BD;
+  --color-deep: #0A1018;
+}
+}
+
+:root[data-palette="b"][data-mode="dark"] {
+  --color-surface: #0F1722;
+  --color-card: #1A2533;
+  --color-ink: #E8EDF2;
+  --color-muted: #B8C2CE;
+  --color-heading: #A9C7E8;
+  --color-brand: #22406A;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #5EC8BD;
+  --color-action-contrast: #0B2220;
+  --color-accent: #5EC8BD;
+  --color-link: #5EC8BD;
+  --color-deep: #0A1018;
+}
+
+/* @qa-only:end */
+
+/* Palette C (default) */
+:root[data-palette="c"],
+:root:not([data-palette]) {
+  --color-surface: #F7F3EE;
+  --color-card: #FFFFFF;
+  --color-ink: #2A2A2A;
+  --color-muted: #4F4A45;
+  --color-heading: #5B2F72;
+  --color-brand: #5B2F72;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #2F6B4F;
+  --color-action-contrast: #FFFFFF;
+  --color-accent: #9A4508;
+  --color-link: #2F6B4F;
+  --color-deep: #2B1A33;
+}
+
+@media (prefers-color-scheme: dark) {
+:root[data-palette="c"]:not([data-mode="light"]),
+:root:not([data-palette]):not([data-mode="light"]) {
+  --color-surface: #1A1517;
+  --color-card: #261E24;
+  --color-ink: #EFE9E4;
+  --color-muted: #C9C0B8;
+  --color-heading: #D9B8E8;
+  --color-brand: #4A2A5C;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #9CCDB2;
+  --color-action-contrast: #14291F;
+  --color-accent: #F2A65A;
+  --color-link: #9CCDB2;
+  --color-deep: #110D0F;
+}
+}
+
+:root[data-palette="c"][data-mode="dark"],
+:root:not([data-palette])[data-mode="dark"] {
+  --color-surface: #1A1517;
+  --color-card: #261E24;
+  --color-ink: #EFE9E4;
+  --color-muted: #C9C0B8;
+  --color-heading: #D9B8E8;
+  --color-brand: #4A2A5C;
+  --color-brand-contrast: #FFFFFF;
+  --color-action: #9CCDB2;
+  --color-action-contrast: #14291F;
+  --color-accent: #F2A65A;
+  --color-link: #9CCDB2;
+  --color-deep: #110D0F;
 }

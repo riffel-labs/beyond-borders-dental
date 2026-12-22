@@ -1,0 +1,71 @@
+---
+/*
+  The quote "form" for now: send x-rays by email or WhatsApp. No upload form
+  until Jason and Terri decide how x-rays are handled (a form that takes
+  health records conflicts with CLAUDE.md's "no forms that collect health
+  information"). See CONTENT-TODO.md.
+*/
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Disclosure from '../components/Disclosure.astro';
+import { CONTACT } from '../data/content';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free quote', href: '/free-quote' }];
+const subject = encodeURIComponent('Free quote request');
+const body = encodeURIComponent(
+  'Name:\nWhere I live (city, state):\nBest way to reach me (email, phone call, text or WhatsApp):\nTreatment I’m interested in:\nCity I’m interested in (or no preference):\nWhen I’d like treatment:\n\nI’ve attached my x-rays or treatment plan.\n',
+);
+const faqs = [
+  { q: 'How long does a quote take?', a: 'Usually 1–2 business days. We reply the way you asked us to: email, phone or text.' },
+  { q: 'Is there any cost or obligation?', a: 'No. The quote is free, there’s no obligation, and there’s no referral fee to patients.' },
+  { q: 'I don’t have x-rays. Can I still get a quote?', a: 'Yes. Tell us what’s going on, and we’ll explain your options. Many patients get x-rays from a local dentist or imaging center first.' },
+  { q: 'What happens to my x-rays?', a: 'We send them only to the clinic or clinics you’re considering, and don’t keep copies longer than we need them. See our [privacy policy](/privacy-policy).' },
+];
+---
+<BaseLayout
+  title="Free Dental Quote in Mexico: Send Your X-rays"
+  description="Send your x-rays or treatment plan by email or WhatsApp and get a free, clear plan and price from a dentist we know personally in Mexico. No referral fee to patients."
+  crumbs={crumbs}
+>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>Get your free quote</h1>
+      <p class="mt">Send us your x-rays or treatment plan, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="send">
+    <div class="wrap narrow">
+      <h2 id="send">Send your x-rays in one of two ways</h2>
+      <div class="grid g2 mt2">
+        <div class="card">
+          <h3>By email</h3>
+          <p>Attach photos or PDFs of your x-rays or treatment plan. We’ve started the message for you.</p>
+          <a class="btn btn-action mt" href={`${CONTACT.emailHref}?subject=${subject}&body=${body}`}>Email your x-rays</a>
+          <p class="small muted mt">{CONTACT.email}</p>
+        </div>
+        <div class="card">
+          <h3>By WhatsApp</h3>
+          <p>Take a clear photo of each x-ray and send it to us in WhatsApp, with a short note.</p>
+          <a class="btn btn-action mt" href={CONTACT.whatsappHref}>Open WhatsApp</a>
+          <p class="small muted mt">{CONTACT.phoneDisplay}</p>
+        </div>
+      </div>
+
+      <h2 class="mt2">What helps us most</h2>
+      <ul class="check mt">
+        <li>Recent x-rays, ideally less than 6 months old, or a treatment plan from your current dentist</li>
+        <li>The treatment you’re interested in, and where you live, so we can suggest the closest clinic</li>
+        <li>How you’d like us to reach you: email, phone call, text or WhatsApp</li>
+        <li>A photo of your smile, if you’re interested in cosmetic work</li>
+      </ul>
+      <p class="mt">Please don’t send your full medical history. The clinic collects what it needs directly.</p>
+      <p class="mt"><strong>No x-rays yet?</strong> Call or text <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a> and tell us what’s going on. We’ll explain your options.</p>
+
+      <div class="mt2"><Faq items={faqs} /></div>
+      <div class="mt2"><Disclosure /></div>
+    </div>
+  </section>
+</BaseLayout>

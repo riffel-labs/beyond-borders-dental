@@ -1,0 +1,13 @@
+---
+import { CONTACT } from '../data/content';
+interface Props { title?: string; items: readonly { label: string; value: string }[]; buttons?: boolean }
+const { title = 'At a glance', items, buttons = true } = Astro.props;
+---
+<aside class="card facts" aria-labelledby="glance">
+  <h2 id="glance">{title}</h2>
+  <dl>{items.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  {buttons && <>
+    <a class="btn btn-action" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
+    <a class="btn btn-outline" href="/free-quote">Get a free quote</a>
+  </>}
+</aside>

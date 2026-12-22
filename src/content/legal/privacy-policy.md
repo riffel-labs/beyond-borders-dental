@@ -1,0 +1,80 @@
+---
+title: "Privacy Policy"
+seoTitle: "Privacy Policy"
+description: "How Beyond Borders Dental collects, uses and shares your information, including x-rays you send us for a quote, and the choices you have about it."
+updated: "December 17, 2026 (draft)"
+draft: true
+---
+
+Beyond Borders Dental, LLC (“Beyond Borders Dental,” “we” or “us”) is a dental referral service based in Colorado. We connect patients from the US and Canada with dentists in Mexico. This policy explains what information we collect, how we use it, who we share it with and the choices you have. It applies to this website and to the emails, calls, texts and WhatsApp messages you exchange with us.
+
+## We’re a referral service, not a dental office
+
+We don’t examine patients or provide dental treatment. Your treatment, and the records the dentist keeps about it, are handled by the clinic you choose, under that clinic’s own privacy practices.
+
+## Information we collect
+
+**Information you give us** by email, phone, text or WhatsApp:
+
+- Your name, email address, phone number and where you live (city, state or province)
+- How you’d like us to contact you
+- The treatment you’re interested in, your travel plans and anything else you choose to tell us
+- X-rays, treatment plans, photos or other dental records you choose to send us for a quote
+
+**Information collected automatically** when you visit our website: our web host keeps standard server logs (such as your IP address, browser type and the page you asked for) to deliver the site and keep it secure. This website doesn’t set cookies and doesn’t use advertising trackers.
+
+We don’t take payments on our website. You pay the clinic directly for your treatment, at your visit.
+
+## How we use your information
+
+- To answer your questions and prepare your free quote
+- To match you with a clinic and help plan your visit (appointments, travel and border crossing)
+- To follow up before and after your treatment
+- To send texts, if you agreed to receive them (see “Text messages” below)
+- To run, protect and improve our website
+- To meet legal requirements
+
+## Who we share your information with
+
+- **The dental clinics we work with.** To get you a quote and arrange your care, we send your name, contact details, x-rays, treatment plans and treatment questions to the partner clinic you choose. If you ask us to compare options, we may send them to more than one clinic.
+- **Service providers** that help us run our business, such as our website host, email and phone services. They may use your information only to provide their services to us.
+- **When the law requires it,** or to protect the rights, safety or property of our patients, our business or others.
+- **If our business is sold or merged,** your information may be transferred to the new owner, who must follow this policy.
+
+We never sell your personal information, and we don’t share your phone number or texting consent with anyone for their own marketing.
+
+## Health information
+
+X-rays, treatment plans and other dental records are health information. Send them only if you want a quote, and send only what’s needed. We use them only to get you a quote and arrange your treatment, we share them only with the clinic or clinics you’re considering, and we don’t keep copies longer than we need them.
+
+## Text messages
+
+If you agree to receive texts, we’ll text you about your quote, your treatment and your travel plans. Agreeing to texts isn’t required to get a quote or treatment. Message frequency varies, and message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help. You can also ask us to stop by email or phone. Read our [SMS privacy policy](/sms-privacy-policy) for details.
+
+## Links to other websites
+
+Our site links to other websites. We aren’t responsible for their privacy practices, so please read their policies.
+
+## How long we keep your information
+
+We keep your information only as long as we need it to help you, stay in touch with you and meet legal or business requirements. Then we delete it.
+
+## How we protect your information
+
+We use reasonable safeguards, including encrypted (secure) connections on our website and password-protected accounts. No method is completely secure, so we can’t promise absolute security.
+
+## Your choices
+
+You can ask us to tell you what information we have about you, correct it, delete it (unless we must keep it by law), or stop sending you texts or emails. Email [ask@beyondbordersdental.com](mailto:ask@beyondbordersdental.com) and we’ll respond within 30 days. Depending on where you live, you may have other privacy rights under your state’s or province’s law, and we’ll honor them.
+
+## Children
+
+Our services are for adults 18 and older. A parent or guardian may contact us on behalf of a child. We don’t knowingly collect information from children under 13, and we’ll delete it if we learn we have.
+
+## Changes to this policy
+
+We may update this policy from time to time. When we do, we’ll change the “last updated” date at the top.
+
+## Contact us
+
+Beyond Borders Dental, LLC · Email [ask@beyondbordersdental.com](mailto:ask@beyondbordersdental.com) · Phone and WhatsApp [720-954-8905](tel:+17209548905). See also our [terms and conditions](/terms).

@@ -1,0 +1,77 @@
+---
+/*
+  Treatment pages (/all-on-4-mexico), city pages (/los-algodones) and legal
+  pages (/terms), all at the top level as the redirect map requires. Text
+  comes from src/content/<kind>/<slug>.md.
+*/
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Facts from '../components/Facts.astro';
+import Faq from '../components/Faq.astro';
+import Disclosure from '../components/Disclosure.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { resolveRelated } from '../lib/routes';
+
+type Entry = CollectionEntry<'treatments'> | CollectionEntry<'cities'> | CollectionEntry<'legal'>;
+
+export async function getStaticPaths() {
+  const all: Entry[] = [
+    ...(await getCollection('treatments')),
+    ...(await getCollection('cities')),
+    ...(await getCollection('legal')),
+  ];
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const { Content } = await render(entry);
+const d = entry.data;
+const hub =
+  entry.collection === 'treatments' ? { name: 'Treatments', href: '/treatments' }
+  : entry.collection === 'cities' ? { name: 'Locations', href: '/locations' }
+  : null;
+const crumbs = [{ name: 'Home', href: '/' }, ...(hub ? [hub] : []), { name: 'name' in d ? d.name : d.title, href: `/${entry.id}` }];
+const related = 'related' in d ? await resolveRelated(d.related) : [];
+const reviewed = d.reviewed.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<BaseLayout title={d.seoTitle} description={d.description} crumbs={crumbs} draft={d.draft} noindex={entry.collection === 'legal'}>
+  {entry.collection === 'legal' ? (
+    <article class="sec">
+      <div class="wrap narrow">
+        <Crumbs items={crumbs} />
+        <h1>{d.title}</h1>
+        <p class="muted mt">Last updated: {'updated' in d ? d.updated : reviewed}</p>
+        <div class="prose mt2"><Content /></div>
+      </div>
+    </article>
+  ) : (
+    <>
+      <div class="sec">
+        <div class="wrap page">
+          <div>
+            <Crumbs items={crumbs} />
+            <h1>{d.title}</h1>
+            {'lead' in d && <p class="mt">{d.lead}</p>}
+            {d.photo && <Photo id={d.photo} top />}
+          </div>
+          {'glance' in d && <Facts items={d.glance} />}
+          <div class="body">
+            <div class="prose"><Content /></div>
+            <p class="muted small mt2">Prices and facts last checked {reviewed}.</p>
+            <div class="mt2"><Disclosure /></div>
+            <div class="mt2"><Faq items={d.faqs} title={entry.collection === 'cities' ? `Questions about ${'name' in d ? d.name : ''}` : 'Common questions'} /></div>
+            {related.length > 0 && (
+              <section class="mt2" aria-labelledby="rel">
+                <h2 id="rel">Related pages</h2>
+                <ul class="more mt">{related.map((r) => <li><a href={r.href}>{r.title}</a></li>)}</ul>
+              </section>
+            )}
+          </div>
+        </div>
+      </div>
+      <CtaBand title={entry.collection === 'cities' ? `Thinking about ${'name' in d ? d.name : ''}?` : undefined} />
+    </>
+  )}
+</BaseLayout>

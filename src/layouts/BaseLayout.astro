@@ -1,45 +1,49 @@
 ---
-import '../styles/global.css';
-import SEO from '../components/SEO.astro';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import font400 from '../assets/fonts/atkinson-400.woff2?url';
+import SEO, { type Crumb, type ArticleMeta } from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactBar from '../components/ContactBar.astro';
+import ThemePicker from '../components/ThemePicker.astro';
 import { SITE_ENV } from '../lib/site';
 
 interface Props {
+  /** Search title (see SEO.astro). */
   title: string;
-  description?: string;
-  image?: string;
+  description: string;
+  crumbs?: Crumb[];
+  article?: ArticleMeta;
+  /** Copy written without a source doc from Terri: shows a note on QA and draft builds only. */
+  draft?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, image } = Astro.props;
-const envLabel =
-  SITE_ENV === 'qa' ? 'QA preview' : SITE_ENV === 'preview' ? 'Draft preview' : null;
+const { title, description, crumbs, article, draft = false, noindex = false } = Astro.props;
+const isQA = SITE_ENV === 'qa';
+const envLabel = isQA ? 'QA preview' : SITE_ENV === 'preview' ? 'Draft preview' : null;
 ---
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO title={title} description={description} image={image} />
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+    <SEO title={title} description={description} crumbs={crumbs} article={article} noindex={noindex} />
+    {isQA && <script is:inline>try{var s=localStorage,p=s.getItem('bbd-palette'),m=s.getItem('bbd-mode'),d=document.documentElement.dataset;if(p)d.palette=p;if(m&&m!=='auto')d.mode=m}catch(e){}</script>}
   </head>
-  <body class="min-h-screen flex flex-col">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-brand focus:text-brand-contrast focus:px-4 focus:py-2 focus:rounded-card"
-    >
-      Skip to content
-    </a>
-    {
-      envLabel && (
-        <div class="bg-accent text-white text-center text-sm font-semibold py-1">
-          {envLabel}: not the live site
-        </div>
-      )
-    }
-    <main id="main" class="flex-1">
-      <slot />
-    </main>
-    <footer class="text-center text-sm text-muted py-6">
-      &copy; {new Date().getFullYear()} Beyond Borders Dental
-    </footer>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {envLabel && (
+      <div class="qa"><div class="wrap"><p>{envLabel}: not the live site</p>{isQA && <ThemePicker />}</div></div>
+    )}
+    {draft && envLabel && (
+      <div class="draft"><div class="wrap"><p><strong>Draft copy:</strong> written for this trial without a source doc. Terri needs to review it before launch.</p></div></div>
+    )}
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <ContactBar />
   </body>
 </html>

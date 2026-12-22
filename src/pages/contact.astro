@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { CONTACT } from '../data/content';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact' }];
+---
+<BaseLayout
+  title="Contact Beyond Borders Dental"
+  description="Questions about dental work in Mexico? Call, text or WhatsApp 720-954-8905 or email ask@beyondbordersdental.com. Monday to Friday, 9 a.m. to 6 p.m. Mountain Time."
+  crumbs={crumbs}
+>
+  <section class="sec">
+    <div class="wrap narrow">
+      <Crumbs items={crumbs} />
+      <h1>Contact us</h1>
+      <p class="mt">We’re here to answer your questions about dental care in Mexico, from your first question until you’re home and healed. A real person answers.</p>
+      <div class="btns">
+        <a class="btn btn-action" href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a>
+        <a class="btn btn-outline" href={CONTACT.smsHref}>Text us</a>
+        <a class="btn btn-outline" href={CONTACT.whatsappHref}>WhatsApp us</a>
+        <a class="btn btn-outline" href={CONTACT.emailHref}>Email us</a>
+      </div>
+
+      <h2 class="mt2">Ways to reach us</h2>
+      <div class="tbl"><table>
+        <tbody>
+          <tr><th scope="row"><strong>Call or text</strong></th><td><a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a></td></tr>
+          <tr><th scope="row"><strong>WhatsApp</strong></th><td><a href={CONTACT.whatsappHref}>{CONTACT.phoneDisplay}</a></td></tr>
+          <tr><th scope="row"><strong>Email</strong></th><td><a href={CONTACT.emailHref}>{CONTACT.email}</a></td></tr>
+          <tr><th scope="row"><strong>Hours</strong></th><td>{CONTACT.hours}</td></tr>
+          <tr><th scope="row"><strong>Location</strong></th><td>{CONTACT.based}. Our partner clinics are in <a href="/juarez">Ciudad Juárez</a>, <a href="/tijuana">Tijuana</a>, <a href="/los-algodones">Los Algodones</a>, <a href="/mexicali">Mexicali</a> and <a href="/playa-del-carmen">Playa del Carmen</a>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mt">We usually reply within 1–2 business days. If you email us, check your spam folder for our reply, and add {CONTACT.email} to your contacts.</p>
+
+      <h2 class="mt2">Ready for a price?</h2>
+      <p class="mt">Send us your x-rays or treatment plan. See <a href="/free-quote">how to get a free quote</a>.</p>
+
+      <h2 class="mt2">Already a patient?</h2>
+      <p class="mt">If you’re in treatment or recently home and have a concern, call or WhatsApp us at <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>, and we’ll contact your clinic for you. <strong>In a medical emergency, call 911 (in Mexico too).</strong></p>
+    </div>
+  </section>
+</BaseLayout>

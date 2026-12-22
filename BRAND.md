@@ -3,13 +3,17 @@
 > Placeholder. Fill in each section; `src/styles/tokens.css` must match it.
 
 ## Logo
-_TBD: files, minimum size, clear space, what not to do._
+Terri's tooth-and-implant mark, traced to SVG (`src/components/LogoMark.astro`;
+master copy in project files `logo/`). Drawn inline next to the name, in theme
+colors: purple = heading color, green = action color. Never as an image file
+on pages (see [standards/performance.md](standards/performance.md)). The
+traced source was a small JPG; ask Terri for a vector original.
 
 ## Colors
-_TBD: primary, accent, text, background (with hex values)._
+See [standards/themes.md](standards/themes.md).
 
 ## Type
-_TBD: heading font, body font, sizes._
+See [standards/typography.md](standards/typography.md).
 
 ## Spacing
 _TBD: spacing scale, max content width, corner radius._

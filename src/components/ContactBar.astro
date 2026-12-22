@@ -1,0 +1,9 @@
+---
+/* Always-visible Call / Text / Email bar on phones (Home A's bar, on every page). */
+import { CONTACT } from '../data/content';
+---
+<nav class="bar" aria-label="Contact us">
+  <a class="btn btn-action" href={CONTACT.phoneHref}>Call</a>
+  <a class="btn btn-outline" href={CONTACT.smsHref}>Text</a>
+  <a class="btn btn-outline" href={CONTACT.emailHref}>Email</a>
+</nav>

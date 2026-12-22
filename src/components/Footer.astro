@@ -1,0 +1,35 @@
+---
+import { NAV, CONTACT, DISCLOSURE, LEGAL_LINKS, CITY_CARDS } from '../data/content';
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>Talk with a real person</h2>
+        <ul>
+          <li><a href={CONTACT.phoneHref}>Call or text {CONTACT.phoneDisplay}</a></li>
+          <li><a href={CONTACT.whatsappHref}>WhatsApp {CONTACT.phoneDisplay}</a></li>
+          <li><a href={CONTACT.emailHref}>{CONTACT.email}</a></li>
+        </ul>
+        <p class="mt small">{CONTACT.hours}. {CONTACT.based}.</p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Pages</h2>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/free-quote">Free quote</a></li>
+          <li><a href="/reviews">Reviews</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Cities">
+        <h2>Cities</h2>
+        <ul>{CITY_CARDS.map((c) => <li><a href={`/${c.slug}`}>{c.name}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="fine">
+      <p>{DISCLOSURE} We're a referral service, not a dental clinic, and nothing on this site is medical advice.</p>
+      <p class="legal">{LEGAL_LINKS.map((l) => <a href={l.href}>{l.label}</a>)}<span>© {new Date().getFullYear()} Beyond Borders Dental, LLC</span></p>
+    </div>
+  </div>
+</footer>

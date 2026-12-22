@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Crumbs from '../components/Crumbs.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { CONTACT } from '../data/content';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Reviews', href: '/reviews' }];
+// Patients' own words, word for word. Add more only from Terri's records, with permission.
+const reviews = [
+  { q: 'Beyond Borders Dental has really helped me to get a great smile back.', by: 'Jerry R.' },
+  { q: 'My smile says it all.', by: 'Nicole C.' },
+  { q: 'We had a perfect, wonderful experience with the dental clinic.', by: 'Carl C. and Susan Y.' },
+];
+---
+<BaseLayout
+  title="Patient Reviews"
+  description="Read what patients say about their dental work in Mexico with Beyond Borders Dental: implants, crowns, bridges and dentures in Juárez, Los Algodones and beyond."
+  crumbs={crumbs}
+>
+  <section class="bg-card bline sec">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>What our patients say</h1>
+      <p class="mt">Real words from patients we’ve helped get dental care in Mexico, shared with their permission. First name and last initial only.</p>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="rv">
+    <div class="wrap">
+      <h2 id="rv" class="sr">Reviews</h2>
+      <div class="grid g3">{reviews.map((r) => <blockquote class="card rv"><p>“{r.q}”</p><footer>{r.by}</footer></blockquote>)}</div>
+      <div class="note mt2"><p>More reviews from our old site are being moved here. Each one is copied word for word, with clinic names removed.</p></div>
+      <h2 class="mt2">Had treatment with us?</h2>
+      <p class="mt">We’d love to hear how it went. Email your review to <a href={CONTACT.emailHref}>{CONTACT.email}</a>, and let us know if we may share it here.</p>
+    </div>
+  </section>
+  <CtaBand title="Have a question before you decide?" />
+</BaseLayout>
