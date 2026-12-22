@@ -6,13 +6,16 @@
 */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Banner from '../components/Banner.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Facts from '../components/Facts.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
 import Photo from '../components/Photo.astro';
+import ContactButtons from '../components/ContactButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { resolveRelated } from '../lib/routes';
+import { showBanner } from '../data/banners';
 
 type Entry = CollectionEntry<'treatments'> | CollectionEntry<'cities'> | CollectionEntry<'legal'>;
 
@@ -28,6 +31,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props as { entry: Entry };
 const { Content } = await render(entry);
 const d = entry.data;
+const banner = showBanner(`/${entry.id}`);
 const hub =
   entry.collection === 'treatments' ? { name: 'Treatments', href: '/treatments' }
   : entry.collection === 'cities' ? { name: 'Locations', href: '/locations' }
@@ -48,14 +52,22 @@ const reviewed = d.reviewed.toLocaleDateString('en-US', { month: 'long', year: '
     </article>
   ) : (
     <>
+      {banner && (
+        <Banner title={d.title} crumbs={crumbs} photo={d.photo} waiting="Photo of the town goes here">
+          {'lead' in d && <p class="mt">{d.lead}</p>}
+          <ContactButtons onBrand quote />
+        </Banner>
+      )}
       <div class="sec">
         <div class="wrap page">
-          <div>
-            <Crumbs items={crumbs} />
-            <h1>{d.title}</h1>
-            {'lead' in d && <p class="mt">{d.lead}</p>}
-            {d.photo && <Photo id={d.photo} top />}
-          </div>
+          {!banner && (
+            <div>
+              <Crumbs items={crumbs} />
+              <h1>{d.title}</h1>
+              {'lead' in d && <p class="mt">{d.lead}</p>}
+              {d.photo && <Photo id={d.photo} top />}
+            </div>
+          )}
           {'glance' in d && <Facts items={d.glance} />}
           <div class="body">
             <div class="prose"><Content /></div>

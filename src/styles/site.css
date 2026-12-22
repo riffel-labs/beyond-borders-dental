@@ -98,6 +98,14 @@ strong, b { font-weight: 700; }
   .split-even { grid-template-columns: 1fr 1fr; align-items: center; }
 }
 
+/* Banner at the top of a page (Banner.astro) */
+.banner { padding-block: 2rem; }
+.banner :is(.label, .byline, .byline strong, .crumbs [aria-current]), .banner .crumbs li::before { color: var(--color-brand-contrast); }
+.banner .photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin: 0; }
+.waiting { display: grid; place-items: center; padding: 1rem; text-align: center; background: var(--color-card); color: var(--color-ink); }
+@media (min-width: 48rem) { .banner { padding-block: 3rem; } }
+@media (min-width: 48rem) { .talk-wide .talk-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; } .talk-wide .talk-list li { border: 0; } }
+
 /* QA bar */
 .qa { background: var(--color-preview); color: var(--color-preview-ink); font-size: 0.875rem; }
 .qa .wrap { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; align-items: center; justify-content: space-between; padding-block: 0.3rem; }
