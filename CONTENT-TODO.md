@@ -13,6 +13,8 @@ None right now. Terri reviewed them all in December 2026.
   until we decide how health information is handled.
 - Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
   confirmed by Terri. Three more were left off on purpose; don't add them.
+- Dentures: a typical price in Mexico for partial dentures (left out for now),
+  and a sourced US price for traditional dentures. $500–1,750 looks low.
 - Can a dentist be named as medical reviewer on the guides? (Real name and
   credentials only.)
 - Logo and share image (next pass, when images come back).
