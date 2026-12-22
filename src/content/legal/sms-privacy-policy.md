@@ -2,8 +2,7 @@
 title: "SMS Privacy Policy"
 seoTitle: "SMS Privacy Policy"
 description: "How Beyond Borders Dental handles text messages: what we text about, how to opt out with STOP, and our promise never to share your number or consent for marketing."
-updated: "December 2026 (draft)"
-draft: true
+updated: "December 2026"
 ---
 
 This policy explains how Beyond Borders Dental, LLC handles text messages (SMS) with patients. It adds to our [privacy policy](/privacy-policy).
