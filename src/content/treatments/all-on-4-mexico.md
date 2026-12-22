@@ -141,7 +141,7 @@ Budget for flights and your hotel too. Even with travel, most patients save a la
 - **The number of implants and the brand**
 - **What the guarantee covers**
 
-That’s why our patients choose a full package: the price in your treatment plan is a price you can count on.
+That’s why our patients choose a full package: the price in your treatment plan is a price you can count on. Our guide to [comparing All-on-4 quotes](/guides/compare-all-on-4-quotes-mexico) has a list of questions to send every clinic.
 
 **When you pay.** Full-arch implant treatment (All-on-4, All-on-6 and snap-in dentures) is done in two phases, and you pay for each phase when it’s done, not the full amount up front.
 

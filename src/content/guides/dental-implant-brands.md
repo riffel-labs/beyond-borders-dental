@@ -12,7 +12,7 @@ faqs: [{"q": "Are implants in Mexico the same brands as in the US?", "a": "They 
 
 ## Why the brand matters
 
-An implant is a precision part that stays in your jaw for decades. The crown on top, the connector (abutment) and the screws all have to fit that exact system. If you ever need a repair, a new crown or a replacement screw years from now, your dentist needs parts that match.
+An implant is a precision part that stays in your jaw for decades. The crown on top, the connector (abutment) and the screws all have to fit that exact system. If you ever need a repair, a new crown or a replacement screw years from now, your dentist needs parts that match. That matters most if you want [another dentist to finish your implant](/guides/finish-dental-implant-another-dentist).
 
 That is why we care about the brand. A well-known system means:
 
