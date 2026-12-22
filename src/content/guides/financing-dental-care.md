@@ -5,7 +5,6 @@ description: "How payment works for dental work in Mexico: Zelle, cards and PayP
 summary: "How clinics take payment, paying implants in two phases, and ways to spread the cost."
 topic: "Costs"
 order: 55
-draft: true
 takeaways: ["You pay the clinic directly, for the work done at each visit. Our help is free.", "Implant cases are paid in two phases: surgery and temporary teeth first, permanent teeth 3 to 6 months later.", "Zelle is recommended; cards and PayPal can cost 6–8% more.", "To spread the cost, patients use outside lenders, savings or HSA and FSA funds, depending on their plan."]
 related: ["dental-insurance-mexico", "/prices", "/dental-implants-mexico", "dental-work-mexico-guide"]
 faqs: [{"q": "Do I have to pay everything up front?", "a": "No. You pay for the work done at each visit. Implant cases are paid in two phases, and a deposit is asked for only when special parts must be ordered for you."}, {"q": "Do the clinics offer payment plans?", "a": "Clinics are paid at each visit. To spread the cost, patients usually arrange their own financing before they travel, such as a personal loan."}, {"q": "Can I use my HSA or FSA?", "a": "Many plans allow dental treatment, but rules vary. Ask your plan administrator before you travel, and keep your itemized invoice."}]

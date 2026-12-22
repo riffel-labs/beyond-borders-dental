@@ -5,7 +5,6 @@ description: "Dental work in Playa del Carmen: the All-on-4 package from $11,500
 name: "Playa del Carmen"
 near: "Fly into Cancún, transfers included"
 order: 95
-draft: true
 lead: "A calm Caribbean town about an hour south of Cancún. Our partner clinic has its own lab and a fixed-price All-on-4 package, private airport transfers are included, and a private nurse can be booked for your recovery."
 glance: [{"label": "Airport", "value": "Cancún, about 1 hour"}, {"label": "Airport transfers", "value": "Private, included"}, {"label": "All-on-4 package", "value": "$11,500 per arch in Mexico"}, {"label": "In-house lab", "value": "Yes"}, {"label": "Recovery help", "value": "Private nurse, booked ahead"}]
 related: ["reasons-dental-work-playa-del-carmen", "is-playa-del-carmen-safe", "cancun-airport-to-playa-del-carmen", "/all-on-4-mexico"]

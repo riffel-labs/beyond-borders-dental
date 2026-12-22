@@ -5,7 +5,6 @@ description: "Dental work in Tijuana, just across from San Diego: 2026 prices fo
 name: "Tijuana"
 near: "Across from San Diego, California"
 order: 70
-draft: true
 lead: "Quality dental care just across the border from San Diego, at about half the US price. Our Tijuana partner clinic has 3D CT scans and full diagnostics, and our help is free for patients."
 glance: [{"label": "Nearest airport", "value": "San Diego (SAN)"}, {"label": "How you cross", "value": "On foot or by car at San Ysidro"}, {"label": "Equipment", "value": "3D CT scan and full diagnostics"}, {"label": "Pickup", "value": "Met at the border or your hotel"}]
 related: ["/all-on-4-mexico", "/dental-implants-mexico", "/los-algodones", "dental-work-mexico-guide"]

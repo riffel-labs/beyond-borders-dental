@@ -5,7 +5,6 @@ description: "Which dental implant brands our partner clinics in Mexico use, why
 summary: "Neodent, Straumann and Nobel Biocare, and why the brand matters years from now."
 topic: "Implants"
 order: 70
-draft: true
 takeaways: ["Our partner clinics mainly use Neodent implants, and Straumann or Nobel Biocare when a case calls for it.", "An established brand matters most years later: any dentist can find parts for it.", "Ask any clinic, at home or abroad, which brand it uses and get it written on your plan."]
 related: ["dental-implants-101", "types-of-dental-implants", "/dental-implants-mexico", "clearchoice-vs-mexico"]
 faqs: [{"q": "Are implants in Mexico the same brands as in the US?", "a": "They can be. Our partner clinics use Neodent, Straumann and Nobel Biocare, brands that US dentists use too."}, {"q": "Can my dentist at home work on an implant placed in Mexico?", "a": "Yes, if it's a widely used brand. Ask your clinic for the brand and part details before you leave Mexico, and keep them with your records."}, {"q": "Is a more expensive brand always better?", "a": "Not always. What matters most is an established system with research behind it, parts that are easy to get, and a dentist who plans your case carefully."}]
