@@ -1,0 +1,44 @@
+---
+/*
+  The quote form. Plain HTML, no JavaScript: it posts to functions/api/quote.js,
+  which passes it to Freshsales and comes back to #sent or #not-sent.
+  Option wording that says "CRM value" must match the Freshsales lists exactly.
+*/
+import { CONTACT } from '../data/content';
+
+const treatments = ['Dental implants', 'All-on-4 or a full set of teeth', 'Crowns or bridges', 'Veneers', 'Dentures', 'Root canal', 'Something else', 'Not sure'];
+const cities = ['Los Algodones', 'Mexicali', 'Juárez', 'Tijuana', 'Playa del Carmen', 'Not Sure']; // CRM values
+const when = [['ASAP', 'As soon as possible'], ['3 Months', 'In about 3 months'], ['6 Months', 'In about 6 months'], ['Not Sure', 'Not sure']]; // CRM values first
+const reach = [['Yes - call or text me', 'Call or text me'], ['Yes - email me', 'Email me'], ["I'll Contact You", 'I’ll contact you']]; // CRM values first
+---
+<div class="card notice" id="sent" tabindex="-1" role="status">
+  <h2>Thank you! We got your request.</h2>
+  <p class="mt">We’ll be in touch, usually within 1–2 business days. Have x-rays or a treatment plan? Send them by email or WhatsApp below.</p>
+</div>
+<div class="card notice" id="not-sent" tabindex="-1" role="alert">
+  <h2>Sorry, your request didn’t go through</h2>
+  <p class="mt">Go back one page to check your answers and try again. Or call or text us at <a href={CONTACT.phoneHref}>{CONTACT.phoneDisplay}</a>, or email <a href={CONTACT.emailHref}>{CONTACT.email}</a>.</p>
+</div>
+<form class="form" action="/api/quote" method="post">
+  <p>Only your name and email are required.</p>
+  <div class="grid g2">
+    <label>First name (required)<input name="first_name" autocomplete="given-name" maxlength="80" required /></label>
+    <label>Last name (required)<input name="last_name" autocomplete="family-name" maxlength="80" required /></label>
+    <label>Email (required)<input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30" /></label>
+    <label>City<input name="city" autocomplete="address-level2" maxlength="80" /></label>
+    <label>State or province<input name="state" autocomplete="address-level1" maxlength="80" /></label>
+    <label>Country<input name="country" autocomplete="country-name" maxlength="80" /></label>
+    <label>What dental work do you need?<select name="treatment"><option value="">Choose one</option>{treatments.map((t) => <option>{t}</option>)}</select></label>
+    <label>X-rays or a CT scan in the past 6 months?<select name="xrays"><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+    <label>A treatment plan in the past 6 months?<select name="plan"><option value="">Choose one</option><option>Yes</option><option>No</option></select></label>
+    <label>Where would you like to go?<select name="where"><option value="">Choose one</option>{cities.map((c) => <option value={c}>{c === 'Not Sure' ? 'Not sure' : c}</option>)}</select></label>
+    <label>How soon?<select name="when"><option value="">Choose one</option>{when.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
+  </div>
+  <label>How should we reach you?<select name="reach"><option value="">Choose one</option>{reach.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
+  <label>Anything else we should know? Please don’t include medical details.<textarea name="notes" rows="4" maxlength="1000"></textarea></label>
+  <label class="sr" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <label class="tick"><input type="checkbox" name="opt_in" /><span>I agree to receive calls, texts and emails about my dental request. This is optional, and I can opt out at any time.</span></label>
+  <button class="btn btn-action" type="submit">Send my request</button>
+  <p class="small muted">We use your information only to help you and to share it with the clinics you’re considering. We never sell it. See our <a href="/privacy-policy">privacy policy</a>.</p>
+</form>

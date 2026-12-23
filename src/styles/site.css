@@ -236,6 +236,18 @@ td.mx { font-weight: 700; }
 .faq details[open] summary::after { content: "−"; }
 .faq details > div { padding-bottom: 1rem; }
 
+/* Quote form */
+.form { display: grid; gap: 1.25rem; }
+.form label { display: block; font-weight: 700; }
+.form label.sr { position: absolute; }
+.form :is(input:not([type="checkbox"]), select, textarea) { display: block; width: 100%; min-height: 3rem; margin-top: 0.3rem; padding: 0.5rem 0.75rem; font: inherit; font-weight: 400; color: var(--color-ink); background: var(--color-card); border: 2px solid var(--color-muted); border-radius: var(--radius-card); }
+.form .g2 { align-items: end; }
+.form label.tick { display: flex; gap: 0.75rem; align-items: start; font-weight: 400; }
+.tick input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0.1rem 0 0; accent-color: var(--color-action); }
+.form button { justify-self: start; font-family: inherit; cursor: pointer; }
+.notice { display: none; margin-bottom: 2rem; border: 2px solid var(--color-action); }
+.notice:target { display: block; }
+
 /* Long text from Markdown */
 .prose > * + * { margin-top: 1rem; }
 .prose h2 { margin-top: 2.5rem; }

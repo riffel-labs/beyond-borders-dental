@@ -1,12 +1,12 @@
 ---
 /*
-  The quote "form" for now: send x-rays by email or WhatsApp. No upload form
-  until Jason and Terri decide how x-rays are handled (a form that takes
-  health records conflicts with CLAUDE.md's "no forms that collect health
-  information"). See CONTENT-TODO.md.
+  The quote form goes to Freshsales (functions/api/quote.js). X-rays and
+  treatment plans still come by email or WhatsApp: the form takes no files and
+  no medical details. See CONTENT-TODO.md.
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Banner from '../components/Banner.astro';
+import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
 import { CONTACT } from '../data/content';
@@ -29,12 +29,19 @@ const faqs = [
   crumbs={crumbs}
 >
   <Banner title="Get your free quote" crumbs={crumbs}>
-    <p class="mt">Send us your x-rays or treatment plan, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
+    <p class="mt">Tell us what you need, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
   </Banner>
 
-  <section class="sec" aria-labelledby="send">
+  <section class="sec" aria-labelledby="ask">
     <div class="wrap narrow">
-      <h2 id="send">Send your x-rays in one of two ways</h2>
+      <h2 id="ask">Tell us what you need</h2>
+      <div class="mt"><QuoteForm /></div>
+    </div>
+  </section>
+
+  <section class="bg-card bline sec" aria-labelledby="send">
+    <div class="wrap narrow">
+      <h2 id="send">Have x-rays? Send them in one of two ways</h2>
       <div class="grid g2 mt2">
         <div class="card">
           <h3>By email</h3>

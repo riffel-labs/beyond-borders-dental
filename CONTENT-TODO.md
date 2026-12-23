@@ -9,8 +9,11 @@ None right now. Terri reviewed them all in December 2026.
 ## Decisions needed
 - Legal pages: Terri approved all four in December 2026. A lawyer wrote the
   terms.
-- Free quote: patients email or WhatsApp their x-rays for now. No upload form
-  until we decide how health information is handled.
+- Free quote: the form goes to Freshsales (`functions/api/quote.js`). It takes
+  no files and no medical details; patients still email or WhatsApp x-rays.
+  Before publishing: Jason to update the "no forms that collect health
+  information" rule in `CLAUDE.md` to match, and Terri to approve the two
+  privacy policy sentences about the form.
 - Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
   confirmed by Terri. Three more were left off on purpose; don't add them.
 - Dentures: a typical price in Mexico for partial dentures (left out for now).
