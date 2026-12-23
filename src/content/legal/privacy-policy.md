@@ -13,7 +13,7 @@ We don’t examine patients or provide dental treatment. Your treatment, and the
 
 ## Information we collect
 
-**Information you give us** by email, phone, text or WhatsApp:
+**Information you give us** through the quote form on this website, or by email, phone, text or WhatsApp:
 
 - Your name, email address, phone number and where you live (city, state or province)
 - How you’d like us to contact you
@@ -36,7 +36,7 @@ We don’t take payments on our website. You pay the clinic directly for your tr
 ## Who we share your information with
 
 - **The dental clinics we work with.** To get you a quote and arrange your care, we send your name, contact details, x-rays, treatment plans and treatment questions to the partner clinic you choose. If you ask us to compare options, we may send them to more than one clinic.
-- **Service providers** that help us run our business, such as our website host, email and phone services. They may use your information only to provide their services to us.
+- **Service providers** that help us run our business, such as our website host, email and phone services, and Freshsales, the customer contact system that stores requests from our quote form. They may use your information only to provide their services to us.
 - **When the law requires it,** or to protect the rights, safety or property of our patients, our business or others.
 - **If our business is sold or merged,** your information may be transferred to the new owner, who must follow this policy.
 
