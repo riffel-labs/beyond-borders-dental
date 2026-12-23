@@ -34,7 +34,7 @@ const FIELDS = {
 };
 
 /** Must be answered. Keep the same as "required" in QuoteForm.astro. */
-const REQUIRED = ['first_name', 'last_name', 'email', 'phone', 'state', 'treatment', 'xrays', 'plan', 'where', 'when', 'reach', 'opt_in'];
+const REQUIRED = ['first_name', 'last_name', 'email', 'phone', 'city', 'state', 'country', 'treatment', 'xrays', 'plan', 'where', 'when', 'reach', 'opt_in'];
 
 const back = (request, id) => Response.redirect(new URL(`/free-quote#${id}`, request.url).href, 303);
 /** "720-954-8905" -> "+17209548905". Anything that isn't a 10-digit US or Canadian number stays as typed. */
@@ -56,16 +56,13 @@ export async function onRequestPost({ request, env }) {
   if (get('website')) return back(request, 'sent');
   if (REQUIRED.some((k) => !get(k)) || get('phone').replace(/\D/g, '').length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get('email'))) return back(request, 'not-sent');
 
-  // Freshsales has one permission box. It holds the required one (phone and email);
-  // the answer about texts goes with the notes so there's a record of it.
   const values = Object.fromEntries(Object.keys(FIELDS).map((k) => [k, get(k).slice(0, FIELDS[k][1])]));
   values.phone = phone(values.phone);
-  values.notes = `${values.notes}\n\n[Website form] OK to text: ${get('texts') ? 'Yes' : 'No'}`.trim();
 
   const out = new FormData();
   for (const [k, v] of Object.entries(HIDDEN)) out.append(k, v);
   for (const [k, [name]] of Object.entries(FIELDS)) out.append(name, values[k]);
-  out.append('opt_in', 'on');
+  out.append('opt_in', 'on'); // Required above: permission to call, text and email.
 
   try {
     const r = await fetch(env.QUOTE_TEST_URL || FRESHSALES, { method: 'POST', body: out, redirect: 'manual', signal: AbortSignal.timeout(15000) });
