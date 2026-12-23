@@ -94,8 +94,11 @@ standards only when Jason asks.
 - Never make up testimonials, reviews, clinic names, credentials, or photos.
   Only use what she provides, and ask her to confirm she has permission for
   patient photos and quotes.
-- No forms that collect health information. Contact is by phone, email, or
-  WhatsApp link only.
+- One form only: the quote form (`src/components/QuoteForm.astro`), which goes to
+  Freshsales. It may ask for contact details, travel preferences, the treatment
+  they're interested in, and yes/no whether they have recent x-rays or a
+  treatment plan. Never medical history, medications, symptoms, age or file
+  uploads: x-rays come by email or WhatsApp. (Jason, Dec 23, 2026)
 - Never put passwords, keys, or tokens in the repo. It is public.
 
 ## Project facts
