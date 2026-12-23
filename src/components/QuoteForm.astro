@@ -38,7 +38,8 @@ const reach = [['Yes - call or text me', 'Call or text me'], ['Yes - email me', 
   <label>How should we reach you?<select name="reach"><option value="">Choose one</option>{reach.map(([v, t]) => <option value={v}>{t}</option>)}</select></label>
   <label>Anything else we should know? Please don’t include medical details.<textarea name="notes" rows="4" maxlength="1000"></textarea></label>
   <label class="sr" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
-  <label class="tick"><input type="checkbox" name="opt_in" /><span>I agree to receive calls, texts and emails about my dental request. This is optional, and I can opt out at any time.</span></label>
+  <label class="tick"><input type="checkbox" name="opt_in" /><span>I agree to receive calls, texts and emails from Beyond Borders Dental about my dental request. This is optional and isn’t required to get a quote.</span></label>
+  <p class="small muted">Message frequency varies. Message and data rates may apply. Reply STOP to stop texts, or HELP for help. See our <a href="/sms-privacy-policy">SMS privacy policy</a>.</p>
   <button class="btn btn-action" type="submit">Send my request</button>
   <p class="small muted">We use your information only to help you and to share it with the clinics you’re considering. We never sell it. See our <a href="/privacy-policy">privacy policy</a>.</p>
 </form>
