@@ -11,9 +11,9 @@ None right now. Terri reviewed them all in December 2026.
   terms.
 - Free quote: the form goes to Freshsales (`functions/api/quote.js`). It takes
   no files and no medical details; patients still email or WhatsApp x-rays.
-  Before publishing: Jason to update the "no forms that collect health
-  information" rule in `CLAUDE.md` to match, and Terri to approve the two
-  privacy policy sentences about the form.
+  Jason approved the form, the `CLAUDE.md` rule and the privacy updates on
+  Dec 23, 2026. Before publishing: a test request from QA must show up in
+  Freshsales. The lawyer who wrote the terms should see the privacy updates.
 - Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
   confirmed by Terri. Three more were left off on purpose; don't add them.
 - Dentures: a typical price in Mexico for partial dentures (left out for now).
