@@ -11,8 +11,8 @@ None right now. Terri reviewed them all in December 2026.
   terms.
 - Free quote: the form goes to Freshsales (`functions/api/quote.js`). It takes
   no files and no medical details; patients still email or WhatsApp x-rays.
-  Jason approved the form and the privacy updates on Dec 23, 2026. Before
-  publishing: a test request from QA must show up in Freshsales, and the
+  Jason approved the form and the privacy updates on Dec 23, 2026. A
+  test from QA reached Freshsales that day. Before publishing: the
   matching `CLAUDE.md` rule needs Jason's approval on GitHub. The lawyer who wrote the terms should see the privacy updates.
 - Reviews: done. 34 moved from the old site Dec 22, 2026, with permission
   confirmed by Terri. Three more were left off on purpose; don't add them.
