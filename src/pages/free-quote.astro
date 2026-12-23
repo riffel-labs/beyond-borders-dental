@@ -6,6 +6,7 @@
 */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Banner from '../components/Banner.astro';
+import QuoteResult from '../components/QuoteResult.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import Faq from '../components/Faq.astro';
 import Disclosure from '../components/Disclosure.astro';
@@ -28,8 +29,9 @@ const faqs = [
   description="Send your x-rays or treatment plan by email or WhatsApp and get a free, clear plan and price from a dentist we know personally in Mexico. No referral fee to patients."
   crumbs={crumbs}
 >
+  <QuoteResult />
   <Banner title="Get your free quote" crumbs={crumbs}>
-    <p class="mt">Tell us what you need, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price, usually within 1–2 business days. It’s free, with no obligation.</p>
+    <p class="mt">Tell us what you need, and we’ll match you with a dentist we know personally in Mexico and send you a clear plan and price. It’s free, with no obligation.</p>
   </Banner>
 
   <section class="sec" aria-labelledby="ask">

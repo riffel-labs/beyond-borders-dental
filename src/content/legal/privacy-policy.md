@@ -50,7 +50,7 @@ X-rays, treatment plans and other dental records are health information. Send th
 
 ## Text messages
 
-If you agree to receive texts, for example by ticking the box on our quote form, we’ll text you about your quote, your treatment and your travel plans. Agreeing to texts isn’t required to get a quote or treatment. Message frequency varies, and message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help. You can also ask us to stop by email or phone. Read our [SMS privacy policy](/sms-privacy-policy) for details.
+If you agree to receive texts, for example by ticking the texting box on our quote form, we’ll text you about your quote, your treatment and your travel plans. Agreeing to texts isn’t required to get a quote or treatment. Message frequency varies, and message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help. You can also ask us to stop by email or phone. Read our [SMS privacy policy](/sms-privacy-policy) for details.
 
 ## Links to other websites
 

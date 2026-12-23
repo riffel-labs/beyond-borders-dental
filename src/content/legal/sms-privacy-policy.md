@@ -13,7 +13,7 @@ If you agree to receive texts from us, we text you about your quote, your treatm
 
 ## Your consent
 
-- You can agree by ticking the box on our [quote form](/free-quote), or by telling us you’d like texts. The box is never ticked for you.
+- You can agree by ticking the texting box on our [quote form](/free-quote), or by telling us you’d like texts. The box is never ticked for you.
 - Agreeing to texts is optional and isn’t required to get a quote or treatment.
 - Message frequency varies. Message and data rates may apply.
 - You can reach us by phone, email or WhatsApp instead at any time.
