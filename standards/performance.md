@@ -11,8 +11,8 @@ weak signal**. We get there by controlling exactly what every page downloads.
 | Font files, all pages together | 2 files | 2 files, **24 KB** total |
 | Photos | 0 to 2 per page | 6 per page, 150 KB each, 300 KB together ([images.md](images.md)) |
 | Video, audio, maps, widgets, other SVG | none, except the inline logo mark | the checks flag any other one |
-| JavaScript on the live site | none | any `<script>` other than JSON-LD is flagged |
-| Requests to other websites (CDNs, Google Fonts, trackers) | none | the checks flag any |
+| JavaScript on the live site | none, except Google Analytics | any other `<script>` than that and JSON-LD is flagged |
+| Requests to other websites (CDNs, Google Fonts, trackers) | none, except Google Analytics | the checks flag any |
 
 **Never cut content to hit a number.** If a real page goes over 50 KB, that
 is a warning to look for waste (repeated markup, unused CSS), not a reason to
@@ -32,7 +32,12 @@ flagged as advice, never a stop; raising it is Jason's call.
   takes its colors from the theme (purple = heading, green = action),
   dark mode included. `check:pages` allows exactly one `<svg class="mark">`
   per page and nothing else.
-- **No JavaScript on the live site.** Menus and FAQ answers use the browser's
+- **One script: Google Analytics** (Dec 30, 2026, Jason), so we can count calls,
+  texts, WhatsApp, emails and quote forms. `src/components/Analytics.astro`
+  adds it to the launched site only and loads Google's file after the first
+  tap or scroll, or after 5 seconds, so it doesn't delay the page. No other
+  trackers, and no advertising features.
+- **No other JavaScript on the live site.** Menus and FAQ answers use the browser's
   built-in `<details>` element. The theme picker script exists only on QA.
 - **No Tailwind, no CSS framework.** All styles are hand-written in
   `src/styles/site.css` using the color roles in `tokens.css`. Add a rule

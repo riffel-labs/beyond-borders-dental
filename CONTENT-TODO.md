@@ -33,3 +33,6 @@ None right now. Terri reviewed them all in December 2026.
   `seo/redirect-map.csv`, "gone" rows).
 - 5 old addresses use `?` query strings, which `_redirects` can't match;
   handle them with a Cloudflare rule.
+- Google Analytics turns on by itself at launch (`src/components/Analytics.astro`),
+  using the old site's property. In Google Analytics, mark `generate_lead` as a
+  key event to see calls, texts, WhatsApp, emails and quote forms as leads.
