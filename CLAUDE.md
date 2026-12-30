@@ -6,15 +6,16 @@ is not a developer. She talks to you in plain English. You do the technical work
 and explain what you did in plain, friendly language: no jargon, no code in
 your replies unless she asks.
 
-Right now the site is a **trial**. Her real site stays where it is; this one
-lives only at the pages.dev addresses below and is hidden from search engines.
+This is her **real, public site** at https://beyondbordersdental.com, and
+Google can see it. Whatever reaches `main` is live for patients within minutes.
+Only the `qa` and other previews are hidden from search engines.
 
 ## Where things show up
 
 | Branch | Who sees it | Address |
 |---|---|---|
 | `qa` | Preview for checking changes | https://qa.beyond-borders-dental.pages.dev |
-| `main` | The "live" site | https://beyond-borders-dental.pages.dev |
+| `main` | The live site | https://beyondbordersdental.com |
 | any other branch | Its own preview | shown in the GitHub Actions run summary |
 
 A push to a branch deploys it automatically in about two minutes.
@@ -86,8 +87,8 @@ standards only when Jason asks.
 - Words live in `src/content/` (guides, treatments, cities, legal, as
   Markdown) and `src/data/content.ts` (contact, prices, steps, menus).
   Never name a clinic. Prices always say "in Mexico".
-- Never set `SITE_LAUNCHED` or remove `noindex`. Only her son (the repo owner)
-  does that.
+- Never change `SITE_LAUNCHED`, `LAUNCH_APPROVED` or `SITE_URL`: a wrong value
+  hides the whole site from Google. Only her son (the repo owner) does that.
 
 ## Content rules (important for a dental referral business)
 
