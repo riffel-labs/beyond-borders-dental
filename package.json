@@ -19,7 +19,7 @@
     "pages:baseline": "node scripts/page-baseline.mjs",
     "photo:add": "node scripts/add-photo.mjs",
     "redirects": "node scripts/build-redirects.mjs",
-    "check:all": "astro check && npm run check:contrast && astro build && npm run check:seo && npm run check:pages && npm run check:content && npm run check:browser"
+    "check:all": "node scripts/check-all.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",

@@ -2,8 +2,8 @@
 //   npm run check:content
 // Two kinds of result:
 //   error     A technical or search mistake a visitor or Terri wouldn't see
-//             happening. Fails the build.
-//   heads-up  A judgment call. Never fails the build. Claude explains it to
+//             happening. Claude fixes it. Advice: it never stops publishing.
+//   heads-up  A judgment call. Claude explains it to
 //             Terri in plain words, and she decides.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';

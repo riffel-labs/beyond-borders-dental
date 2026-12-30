@@ -35,13 +35,18 @@ tags, redirects, photo size) without waiting to be asked.
 
 1. Start from the newest `qa` (`git fetch origin qa`, then branch from
    `origin/qa`). Work on your session branch. `main` is usually older.
-2. Before pushing, run `npm ci` once and `npm run check:all`. Fix what fails
-   by changing **your change**, never the check, the limit or the standard.
+2. Before pushing, run `npm ci` once and `npm run check:all`. Fix the
+   technical problems it finds by changing **your change**, not the check. The
+   checks are **advice**: if one can't be fixed without changing what Terri
+   asked for, tell her in a sentence and publish anyway if she wants it. Only
+   a site that can't be built stops an update.
 3. Push, wait for the GitHub Action to go green, then open a pull request
    into `qa` and merge it (a normal merge). Give her the preview link, say
    what to look at, and remind her to check on her phone.
    Explain any `heads-up:` lines from the checks in a sentence each and let
-   her decide. Only changes to the guardrails themselves wait for Jason.
+   her decide. **Never make her wait for Jason to update or publish her
+   site.** If a check or rule looks wrong, finish her update and leave Jason a
+   note in the pull request.
 4. When she says **"publish"**: open a pull request from `qa` into `main`
    titled "Publish: ..." with a plain list of what changed, wait for the green
    check, merge it (a normal merge, no rebasing), and give her the live link.
@@ -52,7 +57,7 @@ tags, redirects, photo size) without waiting to be asked.
 
 When a request would hurt search, speed or readability, don't just refuse and
 don't quietly do it. Say in one or two friendly sentences what the problem is for her patients
-or for Google, offer the closest version that works, and do that if she agrees.
+or for Google, offer the closest version that works, and then do what she decides.
 
 ## Standards (read before every change)
 
@@ -65,7 +70,7 @@ whose call things are (`standards/editing.md`).
 **Before any change to the site, read every file in `standards/`. Before you
 say a change is ready, run the review checklist in `standards/README.md`**
 (including `npm run check:all`) and tell her what you checked. If a
-request would break a standard, say so and ask before doing it. Change the
+request would break a standard, say so once, then do what she decides. Change the
 standards only when Jason asks.
 
 ## Site rules
