@@ -4,7 +4,7 @@ Added Dec 21, 2026 (Jason). Large images are the most common way a site gets
 slow, and slow pages rank worse. A good photo still builds trust, so use few
 and make them count.
 
-## Limits (the build fails above these)
+## Limits (the checks flag anything above these)
 
 | What | Limit |
 |---|---|

@@ -27,7 +27,7 @@ Measured with Google PageSpeed Insights, **mobile**, on the deployed page.
 | Cumulative Layout Shift (page jumps) | **0** | 0.1 |
 | Total Blocking Time | **0 ms** | 200 ms |
 
-- A change that drops any page below a target is not ready.
+- If a change drops a page below a target, fix it or tell Terri what it costs.
 - No client-side JavaScript unless truly needed (see `CLAUDE.md`).
 - Photos through the `Photo` component ([images.md](images.md)), which sets
   width and height (prevents layout shift). The top image of a page (the LCP image) loads eagerly with
@@ -96,11 +96,11 @@ they help Google understand and display pages and support trust.
 
 - Short, lowercase, words joined by hyphens, in the words patients search:
   `/los-algodones`, `/guides/dental-implants-101`. No trailing slash:
-  `/prices`, never `/prices/` (the build rejects links with one).
+  `/prices`, never `/prices/` (the checks flag links with one).
 - Once launched, an address never changes. If one must, add a permanent
   (301) redirect in the same change: edit `seo/redirect-map.csv`, run
   `npm run redirects` (writes `public/_redirects`). `npm run check:pages`
-  fails if a redirect points nowhere or hides a real page.
+  flags it if a redirect points nowhere or hides a real page.
 - Legal pages (privacy, terms, cancellation) are `noindex, follow` after
   launch: findable from the footer, not in search results.
 - Every page is in the sitemap (automatic at launch) and linked from at least
