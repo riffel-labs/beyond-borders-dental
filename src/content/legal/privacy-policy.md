@@ -2,7 +2,7 @@
 title: "Privacy Policy"
 seoTitle: "Privacy Policy"
 description: "How Beyond Borders Dental collects, uses and shares your information, including x-rays you send us for a quote, and the choices you have about it."
-updated: "December 23, 2026"
+updated: "December 30, 2026"
 ---
 
 Beyond Borders Dental, LLC (“Beyond Borders Dental,” “we” or “us”) is a dental referral service based in Colorado. We connect patients from the US and Canada with dentists in Mexico. This policy explains what information we collect, how we use it, who we share it with and the choices you have. It applies to this website and to the emails, calls, texts and WhatsApp messages you exchange with us.
@@ -29,7 +29,7 @@ We don’t take payments on our website. You pay the clinic directly for your tr
 - To answer your questions and prepare your free quote
 - To match you with a clinic and help plan your visit (appointments, travel and border crossing)
 - To follow up before and after your treatment
-- To send texts, if you agreed to receive them (see “Text messages” below)
+- To call, text or email you about your request, if you agreed to it (see “Text messages” below)
 - To run, protect and improve our website
 - To meet legal requirements
 
@@ -50,7 +50,9 @@ X-rays, treatment plans and other dental records are health information. Send th
 
 ## Text messages
 
-If you agree to receive texts, for example by ticking the box on our quote form, we’ll text you about your quote, your treatment and your travel plans. Agreeing to texts isn’t required to get a quote or treatment: our quote form asks for it, but you can call or email us for a quote instead. Message frequency varies, and message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help. You can also ask us to stop by email or phone. Read our [SMS privacy policy](/sms-privacy-policy) for details.
+To send our quote form, you must tick the box that lets us call, text and email you about your dental request. We ask for this because we can’t prepare your quote without being able to reach you. If you’d rather not receive texts, call or email us for a quote instead of using the form. If you agree to texts, we’ll text you about your quote, your treatment and your travel plans.
+
+Message frequency varies, and message and data rates may apply. Reply STOP at any time to stop receiving texts, or HELP for help. You can also ask us to stop by email or phone. Read our [SMS privacy policy](/sms-privacy-policy) for details.
 
 ## Links to other websites
 
