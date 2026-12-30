@@ -5,7 +5,7 @@ by GitHub Actions.
 
 | Environment | Branch | URL | Indexed by search engines |
 |---|---|---|---|
-| Production | `main` | https://beyondbordersdental.com | Yes |
+| Production | `main` | https://beyond-borders-dental.pages.dev | No (until launch) |
 | QA | `qa` | https://qa.beyond-borders-dental.pages.dev | No |
 | Preview | any other | `<branch>.beyond-borders-dental.pages.dev` | No |
 
@@ -33,11 +33,11 @@ Pages → Edit only) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Search engine indexing
 
-Production is indexable; QA and previews are always `noindex` with
-`robots.txt: Disallow: /`. Production needs both `LAUNCH_APPROVED = true` in
-`astro.config.mjs` and the repo variable `SITE_LAUNCHED=true`. To hide the site
-again, set the variable to `false` and re-run the latest deploy of `main`.
-`SITE_URL` in `astro.config.mjs` is the public address.
+Every environment is `noindex` with `robots.txt: Disallow: /` until launch.
+To launch: set `LAUNCH_APPROVED = true` in `astro.config.mjs` and the repo variable `SITE_LAUNCHED=true`
+(`gh variable set SITE_LAUNCHED --body true`), then redeploy `main`. Only
+production becomes indexable, and a sitemap is added. Also update `SITE_URL` in
+`astro.config.mjs` if a custom domain is attached.
 
 ## Branch rules
 
