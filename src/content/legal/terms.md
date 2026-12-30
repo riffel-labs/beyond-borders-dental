@@ -2,7 +2,7 @@
 title: "Terms and Conditions"
 seoTitle: "Terms and Conditions"
 description: "The terms for using Beyond Borders Dental’s free dental referral service and website: what we do, what the clinic does, quotes, payment and your responsibilities."
-updated: "December 2026"
+updated: "December 30, 2026"
 ---
 
 These terms apply to your use of this website and the free referral service of Beyond Borders Dental, LLC (“Beyond Borders Dental,” “we” or “us”). By using them, you agree to these terms.
@@ -14,6 +14,10 @@ We’re a referral service based in Colorado, not a dental clinic. We connect pa
 ## How we’re paid
 
 Our service is free to patients. Our partner clinics pay us for each patient we refer, and you pay the clinic the same price you would if you booked with them directly.
+
+## Contacting you about your request
+
+When you send our quote form, you agree that we may call, text and email you about your dental request. The form can’t be sent without this, because we need to be able to reach you. You can reply STOP to any text to stop receiving texts. If you’d rather not agree, call or email us for a quote instead. See our [SMS privacy policy](/sms-privacy-policy).
 
 ## Quotes and treatment plans
 
