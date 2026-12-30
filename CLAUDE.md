@@ -87,7 +87,7 @@ standards only when Jason asks.
 - Words live in `src/content/` (guides, treatments, cities, legal, as
   Markdown) and `src/data/content.ts` (contact, prices, steps, menus).
   Never name a clinic. Prices always say "in Mexico".
-- Never change `SITE_LAUNCHED`, `LAUNCH_APPROVED` or `SITE_URL`: a wrong value
+- Never change `LAUNCH_APPROVED` or `SITE_URL`: a wrong value
   hides the whole site from Google. Only her son (the repo owner) does that.
 
 ## Content rules (important for a dental referral business)
