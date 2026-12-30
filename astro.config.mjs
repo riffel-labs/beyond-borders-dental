@@ -16,13 +16,13 @@ const SITE_ENV = process.env.SITE_ENV ?? 'preview';
 // Two switches, both needed: the GitHub variable can be changed by anyone who
 // can push, so LAUNCH_APPROVED (this file, locked to Jason in
 // .github/CODEOWNERS) is the one that really protects the launch.
-const LAUNCH_APPROVED = false;
+const LAUNCH_APPROVED = true;
 const SITE_LAUNCHED = process.env.SITE_LAUNCHED === 'true';
 const INDEXABLE = SITE_ENV === 'prod' && SITE_LAUNCHED && LAUNCH_APPROVED;
 
-// The public address of the site. Change this one value when a real domain
-// is attached.
-const SITE_URL = 'https://beyond-borders-dental.pages.dev';
+// The public address of the site: page addresses for Google, the sitemap and
+// link previews all use it.
+const SITE_URL = 'https://beyondbordersdental.com';
 
 /**
  * Only the QA build needs every color theme (for the theme picker). Every
