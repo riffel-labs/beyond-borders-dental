@@ -14,8 +14,8 @@ Old address,New address,Response,Page
 /request-a-quote/,/free-quote,301,Free quote form
 /save-on-dental-care-in-mexico/,/prices,301,Prices
 /affordable-dental-services-mexico/,/prices,301,Prices
-/high-quality-affordable-dental-care/,/prices,301,Prices
-/dental-tourism/dental-prices-and-quality/,/prices,301,Prices
+/high-quality-affordable-dental-care/,/guides/is-dental-work-in-mexico-safe,301,Is dental work in Mexico safe?
+/dental-tourism/dental-prices-and-quality/,/guides/compare-all-on-4-quotes-mexico,301,Comparing quotes: what a low price leaves out
 /dental-packages-in-mexico/,/all-on-4-mexico,301,All-on-4 and All-on-6 packages
 /about-us/,/about,301,About us
 /dental-referral-services/,/about,301,About us
@@ -107,16 +107,16 @@ Old address,New address,Response,Page
 /dental-procedures/what-happens-when-you-delay-wisdom-teeth-removal/,(gone),410,Retired post
 /tooth-extractions/what-happens-when-you-delay-wisdom-teeth-removal/,(gone),410,Retired post
 /periodontal-treatment/periodontal-disease/,(gone),410,Retired post
-/tag/full-mouth-reconstruction/,/guides,301,Blog tag page
-/category/dental-tourism/,/guides,301,Blog category page
+/tag/full-mouth-reconstruction/,/all-on-4-mexico,301,Blog tag page
+/category/dental-tourism/,/guides/dental-work-mexico-guide,301,Blog category page
 /tag/dental-bonding/,/guides,301,Blog tag page
-/category/implants/,/guides,301,Blog category page
+/category/implants/,/dental-implants-mexico,301,Blog category page
 /category/prosthodontics/,/guides,301,Blog category page
-/tag/endosteal-implants/,/guides,301,Blog tag page
-/tag/reputable-dentists/,/guides,301,Blog tag page
+/tag/endosteal-implants/,/guides/types-of-dental-implants,301,Blog tag page
+/tag/reputable-dentists/,/guides/is-dental-work-in-mexico-safe,301,Blog tag page
 /category/periodontal-treatment/,/guides,301,Blog category page
 /tag/delta-dental-pro/,/guides,301,Blog tag page
-/tag/dentalimplantmanufacturers/,/guides,301,Blog tag page
+/tag/dentalimplantmanufacturers/,/guides/dental-implant-brands,301,Blog tag page
 /category/oral-surgery/,/guides,301,Blog category page
 /category/neuromuscular-dentistry/,/guides,301,Blog category page
 /category/general-dentistry/,/guides,301,Blog category page
@@ -137,10 +137,10 @@ Old address,New address,Response,Page
 /dental-tourism/financing-dental-care/,/guides/financing-dental-care,301,Financing (not rewritten yet)
 /implants/biocare-zirkonzahn-cad-cam/,/guides/dental-implant-brands,301,Implant brands (not rewritten yet)
 /root-canal-in-mexico/,/root-canal-mexico,301,Root canals (not rewritten yet)
-/category/cosmetic-dentistry/,/guides,301,Blog category page
-/category/implants/page/1/,/guides,301,Blog category page
-/category/implants/page/2/,/guides,301,Blog category page
-/category/root-canal-treatment/,/guides,301,Blog category page
+/category/cosmetic-dentistry/,/dental-veneers-mexico,301,Blog category page
+/category/implants/page/1/,/dental-implants-mexico,301,Blog category page
+/category/implants/page/2/,/dental-implants-mexico,301,Blog category page
+/category/root-canal-treatment/,/root-canal-mexico,301,Blog category page
 /category/surgical-dentistry/,/guides,301,Blog category page
 /category/tooth-extractions/,/guides,301,Blog category page
 /dental-blog-posts/page/1/,/guides,301,"Blog home (page 2, 3...)"
@@ -151,61 +151,61 @@ Old address,New address,Response,Page
 /page/2/?page_id=18,/guides,301,"Blog home (page 2, 3...)"
 /page/3/?page_id=18,/guides,301,"Blog home (page 2, 3...)"
 /page/4/?page_id=18,/guides,301,"Blog home (page 2, 3...)"
-/tag/affordable-dentistry/,/guides,301,Blog tag page
-/tag/all-on-4s/,/guides,301,Blog tag page
-/tag/all-on-6s/,/guides,301,Blog tag page
-/tag/all-on-x-technology/,/guides,301,Blog tag page
-/tag/allon4s/,/guides,301,Blog tag page
+/tag/affordable-dentistry/,/prices,301,Blog tag page
+/tag/all-on-4s/,/all-on-4-mexico,301,Blog tag page
+/tag/all-on-6s/,/all-on-4-mexico,301,Blog tag page
+/tag/all-on-x-technology/,/all-on-4-mexico,301,Blog tag page
+/tag/allon4s/,/all-on-4-mexico,301,Blog tag page
 /tag/amalgam-removal/,/guides/mercury-filling-removal-mexico,301,Blog tag page
-/tag/biocare/,/guides,301,Blog tag page
+/tag/biocare/,/guides/dental-implant-brands,301,Blog tag page
 /tag/biocompatible-dentistry/,/guides,301,Blog tag page
-/tag/cadcam-systems/,/guides,301,Blog tag page
-/tag/clearchoice-reviews/,/guides,301,Blog tag page
-/tag/cosmeticdentistry/,/guides,301,Blog tag page
-/tag/crown-placement/,/guides,301,Blog tag page
-/tag/crown-procedure/,/guides,301,Blog tag page
-/tag/crown-repair/,/guides,301,Blog tag page
-/tag/crown-treatment/,/guides,301,Blog tag page
-/tag/dental-cap/,/guides,301,Blog tag page
-/tag/dental-care-mexico/,/guides,301,Blog tag page
-/tag/dental-crown-types/,/guides,301,Blog tag page
-/tag/dental-crowns/,/guides,301,Blog tag page
-/tag/dental-financing/,/guides,301,Blog tag page
-/tag/dental-implant-types/,/guides,301,Blog tag page
-/tag/dental-implants-in-mexico/,/guides,301,Blog tag page
-/tag/dental-implants-mexico/,/guides,301,Blog tag page
-/tag/dental-implants/,/guides,301,Blog tag page
-/tag/dental-referral-service/,/guides,301,Blog tag page
-/tag/dental-surgery-post-care/,/guides,301,Blog tag page
+/tag/cadcam-systems/,/guides/dental-implant-brands,301,Blog tag page
+/tag/clearchoice-reviews/,/guides/clearchoice-vs-mexico,301,Blog tag page
+/tag/cosmeticdentistry/,/dental-veneers-mexico,301,Blog tag page
+/tag/crown-placement/,/dental-crowns-mexico,301,Blog tag page
+/tag/crown-procedure/,/dental-crowns-mexico,301,Blog tag page
+/tag/crown-repair/,/dental-crowns-mexico,301,Blog tag page
+/tag/crown-treatment/,/dental-crowns-mexico,301,Blog tag page
+/tag/dental-cap/,/dental-crowns-mexico,301,Blog tag page
+/tag/dental-care-mexico/,/guides/dental-work-mexico-guide,301,Blog tag page
+/tag/dental-crown-types/,/dental-crowns-mexico,301,Blog tag page
+/tag/dental-crowns/,/dental-crowns-mexico,301,Blog tag page
+/tag/dental-financing/,/guides/financing-dental-care,301,Blog tag page
+/tag/dental-implant-types/,/guides/types-of-dental-implants,301,Blog tag page
+/tag/dental-implants-in-mexico/,/dental-implants-mexico,301,Blog tag page
+/tag/dental-implants-mexico/,/dental-implants-mexico,301,Blog tag page
+/tag/dental-implants/,/dental-implants-mexico,301,Blog tag page
+/tag/dental-referral-service/,/about,301,Blog tag page
+/tag/dental-surgery-post-care/,/how-it-works,301,Blog tag page
 /tag/dental-technology/,/guides,301,Blog tag page
-/tag/dental-tourism-mexico/,/guides,301,Blog tag page
-/tag/dental-tourism/,/guides,301,Blog tag page
-/tag/dentalcarereviews/,/guides,301,Blog tag page
+/tag/dental-tourism-mexico/,/guides/dental-work-mexico-guide,301,Blog tag page
+/tag/dental-tourism/,/guides/dental-work-mexico-guide,301,Blog tag page
+/tag/dentalcarereviews/,/reviews,301,Blog tag page
 /tag/dentalveneers/,/dental-veneers-mexico,301,Blog tag page
 /tag/digital-dentistry/,/guides,301,Blog tag page
 /tag/healthy-gums/,/guides,301,Blog tag page
 /tag/healthy-oral-health/,/guides,301,Blog tag page
-/tag/invisalign/,/guides,301,Blog tag page
-/tag/invisible-braces/,/guides,301,Blog tag page
+/tag/invisalign/,/guides/braces-vs-invisalign,301,Blog tag page
+/tag/invisible-braces/,/guides/braces-vs-invisalign,301,Blog tag page
 /tag/mercury-free-metal-free/,/guides/mercury-filling-removal-mexico,301,Blog tag page
-/tag/miniatureimplants/,/guides,301,Blog tag page
-/tag/minidentalimplants/,/guides,301,Blog tag page
+/tag/miniatureimplants/,/guides/types-of-dental-implants,301,Blog tag page
+/tag/minidentalimplants/,/guides/types-of-dental-implants,301,Blog tag page
 /tag/missleadingmarketing/,/guides,301,Blog tag page
-/tag/orthodontics/,/guides,301,Blog tag page
-/tag/pain-management/,/guides,301,Blog tag page
-/tag/patient-testimonials/,/guides,301,Blog tag page
-/tag/patientexperiences/,/guides,301,Blog tag page
+/tag/orthodontics/,/guides/braces-vs-invisalign,301,Blog tag page
+/tag/pain-management/,/how-it-works,301,Blog tag page
+/tag/patient-testimonials/,/reviews,301,Blog tag page
+/tag/patientexperiences/,/reviews,301,Blog tag page
 /tag/periodontal-disease/,/guides,301,Blog tag page
 /tag/periodontitis/,/guides,301,Blog tag page
-/tag/postoperative-care/,/guides,301,Blog tag page
+/tag/postoperative-care/,/how-it-works,301,Blog tag page
 /tag/questionableadvertising/,/guides,301,Blog tag page
-/tag/root-canal-therapy/,/guides,301,Blog tag page
-/tag/smilemakeover/,/guides,301,Blog tag page
-/tag/snap-in-dentures/,/guides,301,Blog tag page
-/tag/tooth-infections/,/guides,301,Blog tag page
-/tag/tooth-pain/,/guides,301,Blog tag page
-/tag/trusted-dental-providers/,/guides,301,Blog tag page
-/tag/vetted-dental-clinics/,/guides,301,Blog tag page
+/tag/root-canal-therapy/,/root-canal-mexico,301,Blog tag page
+/tag/smilemakeover/,/dental-veneers-mexico,301,Blog tag page
+/tag/snap-in-dentures/,/dentures-mexico,301,Blog tag page
+/tag/tooth-infections/,/root-canal-mexico,301,Blog tag page
+/tag/tooth-pain/,/root-canal-mexico,301,Blog tag page
+/tag/trusted-dental-providers/,/guides/is-dental-work-in-mexico-safe,301,Blog tag page
+/tag/vetted-dental-clinics/,/guides/is-dental-work-in-mexico-safe,301,Blog tag page
 /general-dentistry/braces-vs-invisalign/,/guides/braces-vs-invisalign,301,Braces vs. Invisalign
 /general-dentistry/tmj-disorder/,(gone),410,Retired post
 /tooth-extractions/impacted-wisdom-tooth-risks/,(gone),410,Retired post
@@ -220,3 +220,20 @@ Old address,New address,Response,Page
 /restorative-dentisty/50-things-to-know/,/guides/dental-work-mexico-guide,301,Complete guide to dental work in Mexico
 /is-the-lowest-price-the-best-price/,/guides/compare-all-on-4-quotes-mexico,301,Comparing quotes
 /important-considerations-for-getting-all-on-4-permanent-dentures/,/all-on-4-mexico,301,All-on-4 page
+/dental-implants/,/guides/dental-implants-101,301,Dental Implants 101
+/implants/dental-implants-101-2/,/guides/dental-implants-101,301,Dental Implants 101
+/uncategorized/dental-implant-cost-in-2026/,/dental-implants-mexico,301,Dental implant cost
+/oral-maxillofacial-surgery/impacted-wisdom-tooth-risks/,(gone),410,Retired post
+/blog/,/guides,301,Blog home
+/home/,/,301,Home
+/testimonials/,/reviews,301,Reviews
+/implants/,/dental-implants-mexico,301,Blog category page
+/root-canal-treatment/,/root-canal-mexico,301,Blog category page
+/cosmetic-dentistry/,/dental-veneers-mexico,301,Blog category page
+/dental-tourism/,/guides/dental-work-mexico-guide,301,Blog category page
+/general-dentistry/,/treatments,301,Blog category page
+/surgical-dentistry/,/treatments,301,Blog category page
+/tooth-extractions/,/treatments,301,Blog category page
+/periodontal-treatment/,/treatments,301,Blog category page
+/category/*,/guides,301,Any other blog category page (keep last)
+/tag/*,/guides,301,Any other blog tag page (keep last)
