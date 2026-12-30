@@ -13,7 +13,7 @@ Old address,New address,Response,Page
 /contact-us/,/contact,301,Contact
 /request-a-quote/,/free-quote,301,Free quote form
 /save-on-dental-care-in-mexico/,/prices,301,Prices
-/affordable-dental-services-mexico/,/prices,301,Prices
+/affordable-dental-services-mexico/,/guides/dental-work-mexico-guide,301,Complete guide to dental work in Mexico
 /high-quality-affordable-dental-care/,/guides/is-dental-work-in-mexico-safe,301,Is dental work in Mexico safe?
 /dental-tourism/dental-prices-and-quality/,/guides/compare-all-on-4-quotes-mexico,301,Comparing quotes: what a low price leaves out
 /dental-packages-in-mexico/,/all-on-4-mexico,301,All-on-4 and All-on-6 packages
@@ -131,7 +131,7 @@ Old address,New address,Response,Page
 /implants/dental-implant-cost-in-2026/,/dental-implants-mexico,301,"Dental implant costs in Mexico, 2026"
 /implants/mini-implants/,/guides/dental-implants-101,301,Dental implants 101
 /surgical-dentistry/postoperative-care/,/how-it-works,301,How it works
-/top-dental-care-in-mexico/,/prices,301,Prices
+/top-dental-care-in-mexico/,/locations,301,Choose your city
 /dental-implants/dental-implant-types/,/guides/types-of-dental-implants,301,Types of dental implants
 /implants/dental-implant-types-2/,/guides/types-of-dental-implants,301,Types of dental implants
 /dental-tourism/financing-dental-care/,/guides/financing-dental-care,301,Financing (not rewritten yet)
@@ -235,5 +235,41 @@ Old address,New address,Response,Page
 /surgical-dentistry/,/treatments,301,Blog category page
 /tooth-extractions/,/treatments,301,Blog category page
 /periodontal-treatment/,/treatments,301,Blog category page
+/implants/dental-implant-manufacturers/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/dental-procedures/dental-implant-manufacturers/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/dental-tourism/comparing-various-dental-implant-manufacturers/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/implant-guided-cad-cam-dental-technology/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/restorative-dentisty/implant-guided-cad-cam-dental-technology/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/biocare-zirkonzahn-cad-cam/,/guides/dental-implant-brands,301,Shown by Google (Search Console Dec 30)
+/dental-insurance/dental-insurance/,/guides/dental-insurance-mexico,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/5-key-information-and-considerations-about-getting-dental-implants-in-2025/,/guides/dental-implants-101,301,Shown by Google (Search Console Dec 30)
+/restorative-dentisty/5-key-information-and-considerations-about-getting-dental-implants-in-2025/,/guides/dental-implants-101,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/mini-implants/,/guides/dental-implants-101,301,Shown by Google (Search Console Dec 30)
+/uncategorized/dental-implants-essential-insights/,/guides/dental-implants-101,301,Shown by Google (Search Console Dec 30)
+/dental-implants/8495/,/guides/dental-implants-101,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/dental-implant-types/,/guides/types-of-dental-implants,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/implant-restorations/,/guides/types-of-dental-implants,301,Shown by Google (Search Console Dec 30)
+/restorative-dentisty/mercury-amalgam-removal-2/,/guides/mercury-filling-removal-mexico,301,Shown by Google (Search Console Dec 30)
+/orthodontics/braces-vs-invisalign/,/guides/braces-vs-invisalign,301,Shown by Google (Search Console Dec 30)
+/restorative-dentisty/dental-bridges-mexico/,/dental-crowns-mexico,301,Shown by Google (Search Console Dec 30)
+/prosthodontics/all-on-4s-in-mexico/,/all-on-4-mexico,301,Shown by Google (Search Console Dec 30)
+/dental-procedures/veneers-in-mexico/,/dental-veneers-mexico,301,Shown by Google (Search Console Dec 30)
+/price-quote/,/free-quote,301,Shown by Google (Search Console Dec 30)
+/inquiry-submission-confirmation/,/contact,301,Shown by Google (Search Console Dec 30)
+/dental-before-and-after-pictures/,/reviews,301,Shown by Google (Search Console Dec 30)
+/travel/,/locations,301,Shown by Google (Search Console Dec 30)
+/blog-welcome-message/,/guides,301,Shown by Google (Search Console Dec 30)
+/wp-content/uploads/2024/02/Implants-101-Blog-Post-01.png,/guides/dental-implants-101,301,Image with Google clicks
+/2016/*,/guides,301,Old blog date pages
+/2017/*,/guides,301,Old blog date pages
+/2018/*,/guides,301,Old blog date pages
+/2019/*,/guides,301,Old blog date pages
+/2020/*,/guides,301,Old blog date pages
+/2021/*,/guides,301,Old blog date pages
+/2022/*,/guides,301,Old blog date pages
+/2023/*,/guides,301,Old blog date pages
+/2024/*,/guides,301,Old blog date pages
+/2025/*,/guides,301,Old blog date pages
+/2026/*,/guides,301,Old blog date pages
 /category/*,/guides,301,Any other blog category page (keep last)
 /tag/*,/guides,301,Any other blog tag page (keep last)
