@@ -106,6 +106,26 @@ standards only when Jason asks.
   uploads: x-rays come by email or WhatsApp. (Jason, Dec 23, 2026)
 - Never put passwords, keys, or tokens in the repo. It is public.
 
+## Google numbers (Search Console and Analytics)
+
+When Terri asks how the site is doing, which pages or searches bring people,
+or whether Google sees a page, look it up yourself: `npm run google -- help`
+lists what you can ask. Don't send her to Google's own tools.
+
+- Answer in plain words with the one or two numbers that matter. "Clicks" are
+  visits from Google, "shown" is how often a page appeared in results, and
+  "position" is its place in them (1 is the top).
+- Search Console runs about two days behind. Analytics starts Dec 15, 2026.
+- Google visits fell sharply in early 2026, on the old site. Look at `trend`
+  before blaming or crediting a recent change.
+- Small numbers jump around. Don't call a trend from a handful of clicks.
+- It only reads. The sign-in behind it could change things at Google: don't,
+  unless Jason asks.
+- `GOOGLE_SIGNIN_B64` is a password. Never print it, write it to a file or put
+  it in chat. This repo is public, so never commit the numbers either.
+- If it says there is no sign-in, or Google refused it, tell her Jason needs to
+  reconnect it, and carry on with the rest of what she asked.
+
 ## Project facts
 
 - Astro 7 (static, Markdown via Sätteri), hand-written CSS (no Tailwind), TypeScript strict. Node version in `.nvmrc`.
