@@ -27,6 +27,8 @@ None right now. Terri reviewed them all in December 2026.
 - Before switching the domain, export every address Google knows from Search
   Console and compare it with `seo/redirect-map.csv`. Dec 22, 2026: several
   indexed pages were missing from the map and have been added.
+- `SITE_URL` in `astro.config.mjs` still says pages.dev. Change it to the real
+  domain, or canonical links and the sitemap point to the trial address.
 - 16 old addresses have no new home and will 404 on purpose (see
   `seo/redirect-map.csv`, "gone" rows).
 - 5 old addresses use `?` query strings, which `_redirects` can't match;
