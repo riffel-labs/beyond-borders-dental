@@ -20,7 +20,9 @@ We don’t examine patients or provide dental treatment. Your treatment, and the
 - The treatment you’re interested in, whether you have recent x-rays or a treatment plan, your travel plans and anything else you choose to tell us
 - X-rays, treatment plans, photos or other dental records you choose to send us for a quote
 
-**Information collected automatically** when you visit our website: our web host keeps standard server logs (such as your IP address, browser type and the page you asked for) to deliver the site and keep it secure. This website doesn’t set cookies and doesn’t use advertising trackers.
+**Information collected automatically** when you visit our website: our web host keeps standard server logs (such as your IP address, browser type and the page you asked for) to deliver the site and keep it secure.
+
+We also use Google Analytics to count visits, see which pages people read, and see how often people tap to call, text, email or WhatsApp us or send our quote form. It sets cookies and gives Google information such as the pages you visit, your device and browser type, and your approximate location. We don’t send Google what you type in our quote form, and we don’t use Google’s advertising features. To opt out, turn on Global Privacy Control in your browser, block cookies, or use [Google’s opt-out add-on](https://tools.google.com/dlpage/gaoptout).
 
 We don’t take payments on our website. You pay the clinic directly for your treatment, at your visit.
 
@@ -36,7 +38,7 @@ We don’t take payments on our website. You pay the clinic directly for your tr
 ## Who we share your information with
 
 - **The dental clinics we work with.** To get you a quote and arrange your care, we send your name, contact details, x-rays, treatment plans and treatment questions to the partner clinic you choose. If you ask us to compare options, we may send them to more than one clinic. These clinics are in Mexico, so your information is sent there and handled under Mexican law.
-- **Service providers** that help us run our business, such as our website host, email and phone services, and Freshsales, the customer contact system that stores requests from our quote form. They may use your information only to provide their services to us, and may store it in the United States or other countries.
+- **Service providers** that help us run our business, such as our website host, Google Analytics, email and phone services, and Freshsales, the customer contact system that stores requests from our quote form. They may use your information only to provide their services to us, and may store it in the United States or other countries.
 - **When the law requires it,** or to protect the rights, safety or property of our patients, our business or others.
 - **If our business is sold or merged,** your information may be transferred to the new owner, who must follow this policy.
 

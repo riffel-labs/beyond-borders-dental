@@ -64,7 +64,7 @@ or for Google, offer the closest version that works, and then do what she decide
 The `standards/` folder holds the locked rules: color themes
 (`standards/themes.md`), typography (`standards/typography.md`), SEO
 (`standards/seo.md`), page weight (`standards/performance.md`: 50 KB goal,
-75 KB hard limit per page, no live-site JavaScript), photos
+75 KB hard limit per page, no live-site JavaScript but Google Analytics), photos
 (`standards/images.md`), writing pages that rank (`standards/content.md`) and
 whose call things are (`standards/editing.md`).
 **Before any change to the site, read every file in `standards/`. Before you

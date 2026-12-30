@@ -1,5 +1,7 @@
 export const SITE_ENV = __SITE_ENV__;
 export const INDEXABLE = __INDEXABLE__;
+/** Google Analytics property, the same one the old site uses. Public, not a secret. */
+export const GA_ID = 'G-PR0TM5LHYL';
 
 export const SITE = {
   name: 'Beyond Borders Dental',

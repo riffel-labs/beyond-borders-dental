@@ -89,7 +89,9 @@ for (const file of pages) {
     if (!/^\/_astro\/[\w.-]+\.woff2$/.test(u)) errors.push(`${page}: CSS loads something other than our own font: ${u}`);
   }
   const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].filter((m) => !/application\/ld\+json/.test(m[1]));
-  if (ENV !== 'qa' && scripts.length) errors.push(`${page}: has JavaScript (only the QA build may, for the theme picker)`);
+  const extra = scripts.filter((m) => !/\bid="ga"/.test(m[1])); // Google Analytics, launched site only
+  if (ENV !== 'qa' && extra.length) errors.push(`${page}: has JavaScript (only the QA theme picker and Google Analytics are allowed)`);
+  if (scripts.length - extra.length > 1) errors.push(`${page}: loads Google Analytics more than once`);
 
   for (const m of html.matchAll(/\shref="(\/[^"]*)"/g)) {
     const href = m[1];

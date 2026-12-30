@@ -1,0 +1,27 @@
+---
+/*
+  Google Analytics, on the launched site only: every trial, QA and preview
+  build leaves it out. It is the one script allowed on the live site
+  (standards/performance.md).
+  - Loads after the visitor's first tap, scroll or key press, or 5 seconds
+    after the page is ready, so it never slows the page from opening.
+  - Counts leads as "generate_lead" with a method: call, text, whatsapp, email
+    or quote_form. Never sends what people type.
+  - No advertising features. Skipped if the browser asks not to be tracked
+    (Global Privacy Control).
+*/
+import { INDEXABLE, GA_ID } from '../lib/site';
+const js = `(function(){var w=window,d=document,on;if(navigator.globalPrivacyControl)return;
+w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}
+function lead(m){g('event','generate_lead',{method:m})}
+g('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+g('js',new Date());g('config','${GA_ID}',{allow_google_signals:false,allow_ad_personalization_signals:false});
+function load(){if(on)return;on=1;var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';d.head.appendChild(s)}
+['pointerdown','keydown','scroll'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})});
+w.addEventListener('load',function(){setTimeout(load,5000)});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;
+var m=/^tel:/.test(h)?'call':/^sms:/.test(h)?'text':/^mailto:/.test(h)?'email':/^https:\\/\\/wa\\.me\\//.test(h)?'whatsapp':'';if(m)lead(m)});
+if(location.pathname==='/free-quote'&&location.hash==='#sent'){try{if(sessionStorage.getItem('bbd-sent'))return;sessionStorage.setItem('bbd-sent','1')}catch(e){}lead('quote_form')}
+})()`;
+---
+{INDEXABLE && <script is:inline id="ga" set:html={js} />}
