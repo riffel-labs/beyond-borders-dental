@@ -17,6 +17,7 @@
     "check:content": "node scripts/check-content.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "pages:baseline": "node scripts/page-baseline.mjs",
+    "google": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA scripts/google-data.mjs",
     "photo:add": "node scripts/add-photo.mjs",
     "redirects": "node scripts/build-redirects.mjs",
     "check:all": "node scripts/check-all.mjs"
