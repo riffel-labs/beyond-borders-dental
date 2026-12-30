@@ -6,7 +6,7 @@ by GitHub Actions.
 | Environment | Branch | URL | Indexed by search engines |
 |---|---|---|---|
 | Production | `main` | https://beyondbordersdental.com | Yes |
-| QA | `qa` | https://qa.beyond-borders-dental.pages.dev | No |
+| QA | `qa` | https://qa.beyondbordersdental.com | No |
 | Preview | any other | `<branch>.beyond-borders-dental.pages.dev` | No |
 
 ## Local development

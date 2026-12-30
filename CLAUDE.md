@@ -14,7 +14,7 @@ Only the `qa` and other previews are hidden from search engines.
 
 | Branch | Who sees it | Address |
 |---|---|---|
-| `qa` | Preview for checking changes | https://qa.beyond-borders-dental.pages.dev |
+| `qa` | Preview for checking changes | https://qa.beyondbordersdental.com |
 | `main` | The live site | https://beyondbordersdental.com |
 | any other branch | Its own preview | shown in the GitHub Actions run summary |
 

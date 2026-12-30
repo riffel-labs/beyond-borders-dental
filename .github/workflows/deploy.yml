@@ -2,7 +2,7 @@ name: Build and deploy
 
 # Every push to any branch builds the site and deploys it to Cloudflare Pages:
 #   main          -> production  https://beyondbordersdental.com
-#   qa            -> QA          https://qa.beyond-borders-dental.pages.dev
+#   qa            -> QA          https://qa.beyondbordersdental.com
 #   anything else -> its own preview URL (shown in the run summary)
 on:
   push:
@@ -69,6 +69,7 @@ jobs:
         run: |
           case "${GITHUB_REF_NAME}" in
             main) alias="https://beyondbordersdental.com" ;;
+            qa)   alias="https://qa.beyondbordersdental.com" ;;
             *)    alias="https://$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28).${PROJECT_NAME}.pages.dev" ;;
           esac
           {
