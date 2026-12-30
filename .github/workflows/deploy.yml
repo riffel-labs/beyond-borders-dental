@@ -1,7 +1,7 @@
 name: Build and deploy
 
 # Every push to any branch builds the site and deploys it to Cloudflare Pages:
-#   main          -> production  https://beyond-borders-dental.pages.dev
+#   main          -> production  https://beyondbordersdental.com
 #   qa            -> QA          https://qa.beyond-borders-dental.pages.dev
 #   anything else -> its own preview URL (shown in the run summary)
 on:
@@ -39,17 +39,7 @@ jobs:
           esac
 
       - run: npm ci
-      - run: npx astro check
-      - run: npm run check:contrast
       - run: npx astro build
-        env:
-          # Flip to 'true' (repo variable) only when the site is launched for real.
-          SITE_LAUNCHED: ${{ vars.SITE_LAUNCHED || 'false' }}
-
-      - run: npm run check:seo
-      - run: npm run check:pages
-      - run: npm run check:content
-      - run: npm run check:browser
 
       - name: Deploy to Cloudflare Pages
         id: deploy
@@ -69,10 +59,16 @@ jobs:
           url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' deploy.log | tail -n1)
           echo "url=$url" >> "$GITHUB_OUTPUT"
 
+      # After the deploy on purpose: checks advise, they never hold up the site.
+      - name: Advice (never blocks)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm run check:all -- --built
+
       - name: Summary
         run: |
           case "${GITHUB_REF_NAME}" in
-            main) alias="https://${PROJECT_NAME}.pages.dev" ;;
+            main) alias="https://beyondbordersdental.com" ;;
             *)    alias="https://$(echo "$GITHUB_REF_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9-]+/-/g; s/^-+|-+$//g' | cut -c1-28).${PROJECT_NAME}.pages.dev" ;;
           esac
           {

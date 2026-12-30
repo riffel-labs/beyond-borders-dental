@@ -14,7 +14,7 @@ change here.
 | [performance.md](performance.md) | Page weight budgets (50 KB goal, 75 KB limit), fonts, no JavaScript |
 | [images.md](images.md) | Photos: which are allowed, permission, size, how to add one |
 | [content.md](content.md) | Writing pages that rank: titles, headings, links, redirects, trust |
-| [editing.md](editing.md) | Whose call is it: what Terri decides, what the build stops, heads-ups |
+| [editing.md](editing.md) | Whose call is it: what Terri decides, what Claude fixes, heads-ups |
 
 The target is **WCAG 2.2 level AA** everywhere, and AAA where these
 documents say so. Our visitors are mostly middle-aged and older, so when in
@@ -30,7 +30,7 @@ Before you say a change is ready, check it against each standard:
    `tokens.css`, no white or black outside the exceptions in
    [themes.md](themes.md).
 3. Every color pairing you used is one of the tested pairs in
-   [themes.md](themes.md). Run `npm run check:contrast`; it must pass.
+   [themes.md](themes.md). Run `npm run check:contrast`.
 4. Look at the change in **every theme, in light and dark mode**, on a phone
    width (390px) and a desktop width. On the QA site, use the picker in the
    top bar.
@@ -51,7 +51,11 @@ Before you say a change is ready, check it against each standard:
 12. In your reply, say which standards you checked and anything that does not
    comply yet.
 
-Automatic checks in the deploy workflow: `astro check`,
+**The checks are advice** (Jason, Dec 30, 2026). Fix what they find, but they
+never stop Terri from updating or publishing. Only a site that can't be built
+does.
+
+Automatic checks in the deploy workflow, run after the site is published: `astro check`,
 `npm run check:contrast`, `npm run check:seo`, `npm run check:pages`,
 `npm run check:content` and `npm run check:browser`.
 `npm run check:all` runs them all locally. Everything else is a manual review.

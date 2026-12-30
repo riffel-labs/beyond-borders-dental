@@ -1,6 +1,6 @@
 // Checks every built page in dist/ against standards/seo.md (section 2-4).
 // Run after `npm run build`:  npm run check:seo
-// Errors fail the build. Warnings list known gaps from the
+// Errors are advice (check-all.mjs). Warnings list known gaps from the
 // "Not yet compliant" section of the standard.
 import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';

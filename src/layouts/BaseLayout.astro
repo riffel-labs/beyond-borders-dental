@@ -6,6 +6,7 @@ import SEO, { type Crumb, type ArticleMeta } from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ContactBar from '../components/ContactBar.astro';
+import Analytics from '../components/Analytics.astro';
 import ThemePicker from '../components/ThemePicker.astro';
 import { SITE_ENV } from '../lib/site';
 
@@ -45,5 +46,6 @@ const envLabel = isQA ? 'QA preview' : SITE_ENV === 'preview' ? 'Draft preview' 
     <main id="main"><slot /></main>
     <Footer />
     <ContactBar />
+    <Analytics />
   </body>
 </html>

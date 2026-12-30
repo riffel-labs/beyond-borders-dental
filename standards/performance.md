@@ -3,21 +3,21 @@
 Locked Dec 20, 2026 (Jason). The site must be **fast on a cheap phone on a
 weak signal**. We get there by controlling exactly what every page downloads.
 
-## Budgets (enforced by `npm run check:pages`)
+## Budgets (checked by `npm run check:pages`)
 
-| What | Goal | Hard limit (build fails) |
+| What | Goal | Limit (the checks flag it) |
 |---|---|---|
 | One page (HTML with all CSS inside, before compression) | **under 50 KB** | **75 KB** |
 | Font files, all pages together | 2 files | 2 files, **24 KB** total |
 | Photos | 0 to 2 per page | 6 per page, 150 KB each, 300 KB together ([images.md](images.md)) |
-| Video, audio, maps, widgets, other SVG | none, except the inline logo mark | any other one fails the build |
-| JavaScript on the live site | none | any `<script>` other than JSON-LD fails |
-| Requests to other websites (CDNs, Google Fonts, trackers) | none | any one fails the build |
+| Video, audio, maps, widgets, other SVG | none, except the inline logo mark | the checks flag any other one |
+| JavaScript on the live site | none, except Google Analytics | any other `<script>` than that and JSON-LD is flagged |
+| Requests to other websites (CDNs, Google Fonts, trackers) | none, except Google Analytics | the checks flag any |
 
 **Never cut content to hit a number.** If a real page goes over 50 KB, that
 is a warning to look for waste (repeated markup, unused CSS), not a reason to
-delete words. Only the 75 KB hard limit stops a build, and raising it is
-Jason's call.
+delete words. The 75 KB limit is
+flagged as advice, never a stop; raising it is Jason's call.
 
 ## How a page is built
 
@@ -32,7 +32,12 @@ Jason's call.
   takes its colors from the theme (purple = heading, green = action),
   dark mode included. `check:pages` allows exactly one `<svg class="mark">`
   per page and nothing else.
-- **No JavaScript on the live site.** Menus and FAQ answers use the browser's
+- **One script: Google Analytics** (Dec 30, 2026, Jason), so we can count calls,
+  texts, WhatsApp, emails and quote forms. `src/components/Analytics.astro`
+  adds it to the launched site only and loads Google's file after the first
+  tap or scroll, or after 5 seconds, so it doesn't delay the page. No other
+  trackers, and no advertising features.
+- **No other JavaScript on the live site.** Menus and FAQ answers use the browser's
   built-in `<details>` element. The theme picker script exists only on QA.
 - **No Tailwind, no CSS framework.** All styles are hand-written in
   `src/styles/site.css` using the color roles in `tokens.css`. Add a rule
@@ -76,4 +81,4 @@ LCP under 1.0 s, INP under 100 ms, CLS 0.
    (nothing off the screen, text at least 17 px, buttons at least 44 px), then
    Google Lighthouse on five key pages plus up to five new ones. Accessibility,
    best practices and SEO 100, speed at least 95 (target 100).
-4. No new fonts, scripts or outside requests: the build stops them.
+4. No new fonts, scripts or outside requests: the checks flag them.

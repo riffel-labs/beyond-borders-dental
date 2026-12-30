@@ -17,9 +17,10 @@
     "check:content": "node scripts/check-content.mjs",
     "check:browser": "node scripts/check-browser.mjs",
     "pages:baseline": "node scripts/page-baseline.mjs",
+    "google": "NODE_USE_ENV_PROXY=1 node --disable-warning=UNDICI-EHPA scripts/google-data.mjs",
     "photo:add": "node scripts/add-photo.mjs",
     "redirects": "node scripts/build-redirects.mjs",
-    "check:all": "astro check && npm run check:contrast && astro build && npm run check:seo && npm run check:pages && npm run check:content && npm run check:browser"
+    "check:all": "node scripts/check-all.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",

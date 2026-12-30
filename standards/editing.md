@@ -12,9 +12,12 @@ text, publishing. No approval needed. Claude's job is to do it **well**: take
 what she asks for and build it to these standards without making her think
 about them.
 
-## The build stops these
+## Claude fixes these
 
-Claude fixes them itself and mentions it only if it changes what she asked for.
+The checks report them as `error:` lines. Claude fixes them itself and mentions
+it only if it changes what she asked for. They are **advice**: the site is
+published either way, and only a site that can't be built stops an update
+(Jason, Dec 30, 2026).
 
 | Mistake | Checked by |
 |---|---|
@@ -27,7 +30,8 @@ Claude fixes them itself and mentions it only if it changes what she asked for.
 
 If she asks for something on this list, say what it would cost her in one or
 two plain sentences and offer the version that gets her the same result. A
-video becomes a photo or a link; a big gallery becomes the best three.
+video becomes a photo or a link; a big gallery becomes the best three. If she
+still wants hers, do it.
 
 ## Claude gives a heads-up on these
 
@@ -41,6 +45,7 @@ so the new state is remembered.
 
 `standards/`, `scripts/`, `.github/`, `CLAUDE.md`, `package.json`,
 `astro.config.mjs`, and the invisible search and photo plumbing
-(`SEO.astro`, `Photo.astro`, `robots.txt.ts`) need Jason's approval on GitHub
-(`.github/CODEOWNERS`). Never loosen a check to get a change through. If a
-check is wrong, tell Terri that Jason needs to look at it.
+(`SEO.astro`, `Photo.astro`, `robots.txt.ts`) are Jason's to change
+(`.github/CODEOWNERS`). Never loosen a check to get a change through; there is
+no need, because checks don't block. If one is wrong, finish Terri's update and
+leave Jason a note in the pull request. She never waits for him.
