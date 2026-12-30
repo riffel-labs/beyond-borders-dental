@@ -40,9 +40,6 @@ jobs:
 
       - run: npm ci
       - run: npx astro build
-        env:
-          # Flip to 'true' (repo variable) only when the site is launched for real.
-          SITE_LAUNCHED: ${{ vars.SITE_LAUNCHED || 'false' }}
 
       - name: Deploy to Cloudflare Pages
         id: deploy

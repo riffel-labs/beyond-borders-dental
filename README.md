@@ -34,9 +34,9 @@ Pages → Edit only) and `CLOUDFLARE_ACCOUNT_ID`.
 ## Search engine indexing
 
 Production is indexable; QA and previews are always `noindex` with
-`robots.txt: Disallow: /`. Production needs both `LAUNCH_APPROVED = true` in
-`astro.config.mjs` and the repo variable `SITE_LAUNCHED=true`. To hide the site
-again, set the variable to `false` and re-run the latest deploy of `main`.
+`robots.txt: Disallow: /`. The one switch is `LAUNCH_APPROVED` in
+`astro.config.mjs`: set it to `false` and publish to hide the site again.
+`public/_headers` keeps the production copy at pages.dev out of Google too.
 `SITE_URL` in `astro.config.mjs` is the public address.
 
 ## Branch rules
